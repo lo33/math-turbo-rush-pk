@@ -607,7 +607,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         <div class="result-detail-toggles">
           <button id="toggle-poster-btn" class="btn-detail-toggle" type="button" style="display:none;">🖼️ 查看炫耀海報</button>
-          <button id="toggle-standings-btn" class="btn-detail-toggle" type="button">📊 完整名次表</button>
+          <button id="toggle-standings-btn" class="btn-detail-toggle" type="button">📊 本場單局名次</button>
         </div>
 
         <div id="poster-wrap" class="poster-wrap">
@@ -617,6 +617,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         </div>
 
         <div id="standings-wrap" class="standings-wrap">
+          <div style="font-size:11.5px;color:#94a3b8;text-align:center;margin-bottom:6px;font-weight:700;">⏱️ 本場單局對戰成績（PK 總榜採已破關各關「累計總秒數」）</div>
           <table class="standings-table">
             <thead>
               <tr>
@@ -651,7 +652,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         <div class="pk-board-card">
           <div class="pk-board-head">
-            <div class="pk-board-head-title" id="pk-board-head-title">🏆 即時排行榜（關卡數高優先 → 總秒數少勝）</div>
+            <div class="pk-board-head-title" id="pk-board-head-title">🏆 即時排行榜（已破關數高優先 → 累計總秒數少勝）</div>
             <div class="pk-board-head-meta" id="pk-board-count">0 位車手參戰</div>
           </div>
           <div class="pk-board-list" id="pk-lobby-board-list"></div>
@@ -2681,7 +2682,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.pkLobbyStatusPill.textContent = '🔥 限時踢館開放中';
         ui.pkCountdownBox.className = 'pk-countdown-box';
         ui.pkCountdownBox.textContent = `⏳ 距離封館結算還剩：${formatCountdown(remMs)}`;
-        ui.pkBoardHeadTitle.textContent = '🏆 即時排行榜（過關數高優先 → 總秒數少勝）';
+        ui.pkBoardHeadTitle.textContent = '🏆 即時排行榜（已破關數高優先 → 累計總秒數少勝）';
         ui.pkChampionBanner.classList.remove('visible');
         ui.pkJoinRaceBtn.style.display = 'block';
         ui.pkExpiredNewBtn.style.display = 'none';
@@ -2703,7 +2704,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
               </div>
               <div class="pk-row-right">
                 <span class="pk-stage-tag">Stage ${r.stage}</span>
-                <span class="pk-time-val">${Number(r.time).toFixed(1)}s</span>
+                <span class="pk-time-val" title="各關累計總秒數">累計 ${Number(r.time).toFixed(1)}s</span>
               </div>
             </div>
           `;
@@ -3703,7 +3704,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.togglePosterBtn.classList.remove('active');
       ui.standingsWrap.classList.remove('visible');
       ui.toggleStandingsBtn.classList.remove('active');
-      ui.toggleStandingsBtn.textContent = '📊 完整名次表';
+      ui.toggleStandingsBtn.textContent = '📊 本場單局名次';
       if (showVictoryCelebration) {
         ui.awardTauntBox.classList.add('visible');
         ui.awardTitleText.textContent = award.title;
@@ -3792,15 +3793,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             if (res.updated) {
               ui.pkSubmitStatus.className = 'pk-submit-status visible success';
               if (isCleared) {
-                ui.pkSubmitStatus.textContent = `🏆 破關成功！已更新「${activePkTrack.name}」排行榜成績！目前第 ${res.rank} 名（Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s）`;
+                ui.pkSubmitStatus.textContent = `🏆 破關成功！已更新「${activePkTrack.name}」PK 總榜！目前第 ${res.rank} 名（已破 Stage ${myBoardEntry.stage}｜各關累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
               } else if (prevPkEntry) {
-                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但同一關卡秒數有進步！已更新「${activePkTrack.name}」排行榜秒數（Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s，目前第 ${res.rank} 名）`;
+                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但本關秒數有進步！已更新「${activePkTrack.name}」PK 總榜（Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s，目前第 ${res.rank} 名）`;
               } else {
-                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但已登錄「${activePkTrack.name}」排行榜！目前第 ${res.rank} 名（Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s）`;
+                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但已登錄「${activePkTrack.name}」PK 總榜！目前第 ${res.rank} 名（Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
               }
             } else {
               ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
-              ui.pkSubmitStatus.textContent = `😅 可惜了，這次秒數沒有變好，再加油！（目前「${activePkTrack.name}」第 ${res.rank} 名：Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s）`;
+              ui.pkSubmitStatus.textContent = `😅 可惜了，這次秒數沒有變好，再加油！（目前「${activePkTrack.name}」PK 總榜第 ${res.rank} 名：Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
             }
           } else if (res && res.duplicateName) {
             ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
@@ -4735,7 +4736,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       const open = ui.standingsWrap.classList.toggle('visible');
       ui.toggleStandingsBtn.classList.toggle('active', open);
-      ui.toggleStandingsBtn.textContent = open ? '📊 收起名次表' : '📊 完整名次表';
+      ui.toggleStandingsBtn.textContent = open ? '📊 收起單局名次' : '📊 本場單局名次';
     });
 
     ui.savePosterBtn.addEventListener('click', () => {
