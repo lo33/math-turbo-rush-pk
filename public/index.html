@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="description" content="Math Turbo Rush — 10-Stage Championship arcade arithmetic racing game. Finish 1st to unlock each stage, upgrade your car, trigger EMP & Nitro power-ups, and become Grand Champion." />
-  <title>Math Turbo Rush — 10-Stage Championship</title>
+  <meta name="description" content="極速心算賽車 Math Turbo Rush — 10關制霸街機心算競速！換檔衝刺、EMP干擾、黑金戰報海報 QR Code 一鍵揪好友 PK！" />
+  <title>極速心算賽車 Math Turbo Rush — 10關制霸 PK 賽道</title>
   <style>
 :root { --bg-deep: #0b1120; --bg-panel: rgba(15, 23, 42, 0.92); --bg-card: rgba(30, 41, 59, 0.94); --border-subtle: rgba(148, 163, 184, 0.25); --text-main: #f8fafc; --text-muted: #94a3b8; --accent-blue: #38bdf8; --accent-gold: #facc15; --accent-orange: #f97316; --accent-green: #22c55e; --accent-red: #ef4444; --accent-nitro: #d946ef; --font-display: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
@@ -304,7 +304,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .btn-create-pk:active { transform: translateY(2px); box-shadow: 0 1px 0 #312e81; }
 #create-track-modal { position: fixed; inset: 0; z-index: 9985; display: none; align-items: center; justify-content: center; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(8px); padding: 16px; pointer-events: auto; }
 #create-track-modal.active { display: flex; }
-.create-track-box { position: relative; z-index: 9986; width: 100%; max-width: 440px; background: linear-gradient(165deg, #0f172a 0%, #1e1b4b 100%); border: 2px solid #38bdf8; border-radius: 22px; padding: 20px 18px; box-shadow: 0 0 36px rgba(56, 189, 248, 0.3), 0 24px 60px rgba(0, 0, 0, 0.78); pointer-events: auto; max-height: 92dvh; overflow-y: auto; }
+.create-track-box { position: relative; z-index: 9986; width: 100%; max-width: 440px; background: linear-gradient(165deg, #0f172a 0%, #1e1b4b 100%); border: 2px solid #38bdf8; border-radius: 22px; padding: 15px 16px; box-shadow: 0 0 36px rgba(56, 189, 248, 0.3), 0 24px 60px rgba(0, 0, 0, 0.78); pointer-events: auto; max-height: 94dvh; overflow-y: auto; }
 .create-track-title { font-size: 20px; font-weight: 900; color: #f8fafc; text-align: center; margin-bottom: 4px; }
 .create-track-sub { font-size: 12px; color: #94a3b8; text-align: center; margin-bottom: 14px; line-height: 1.45; }
 .pk-field-label { font-size: 12px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.04em; margin-bottom: 6px; display: block; }
@@ -361,6 +361,24 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .pk-submit-status.visible { display: block; }
 .pk-submit-status.success { background: rgba(34, 197, 94, 0.18); border-color: rgba(74, 222, 128, 0.6); color: #bbf7d0; }
 .pk-submit-status.expired { background: rgba(245, 158, 11, 0.18); border-color: rgba(250, 204, 21, 0.6); color: #fde68a; }
+.ghost-gap-pill { display: none; font-family: var(--font-mono); font-size: 11.5px; font-weight: 900; padding: 5px 10px; border-radius: 10px; border: 1.5px solid rgba(56, 189, 248, 0.55); background: rgba(15, 23, 42, 0.9); color: #bae6fd; }
+.ghost-gap-pill.visible { display: flex; align-items: center; gap: 5px; }
+.ghost-gap-pill.ahead { border-color: #4ade80; color: #86efac; background: rgba(20, 83, 45, 0.65); }
+.ghost-gap-pill.behind { border-color: #fb923c; color: #fed7aa; background: rgba(124, 45, 18, 0.65); }
+.pk-quick-join-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: rgba(30, 41, 59, 0.65); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 12px; padding: 7px 11px; margin-bottom: 10px; }
+.pk-quick-join-label { font-size: 12px; font-weight: 800; color: #7dd3fc; display: flex; align-items: center; gap: 5px; }
+.pk-quick-join-form { display: flex; align-items: center; gap: 6px; }
+.pk-code-input { width: 108px; background: rgba(15, 23, 42, 0.95); border: 1.5px solid rgba(56, 189, 248, 0.5); border-radius: 9px; padding: 5px 8px; color: #fde047; font-family: var(--font-mono); font-size: 13px; font-weight: 900; text-transform: uppercase; text-align: center; letter-spacing: 0.08em; outline: none; -webkit-user-select: text; user-select: text; }
+.pk-code-input:focus { border-color: #facc15; }
+.pk-code-go-btn { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border: 1px solid #7dd3fc; border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
+.brain-grade-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 12px; font-family: var(--font-mono); font-size: 20px; font-weight: 900; background: linear-gradient(135deg, #facc15, #f97316); color: #0f172a; box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35); }
+.brain-grade-badge.grade-a { background: linear-gradient(135deg, #38bdf8, #3b82f6); color: #fff; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35); }
+.brain-grade-badge.grade-b { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; box-shadow: none; }
+.btn-web-share { width: 100%; background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #ffffff; border: 1.5px solid #f9a8d4; border-radius: 13px; padding: 11px 16px; font-size: 13.5px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #701a75; transition: transform 0.1s ease, filter 0.15s ease; }
+.btn-web-share:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.btn-web-share:active { transform: translateY(2px); box-shadow: 0 1px 0 #701a75; }
+.name-input-row { display: flex; gap: 8px; margin-bottom: 14px; align-items: stretch; }
+.name-input-row .name-input { margin-bottom: 0; flex: 1; }
 </style>
 </head>
 <body>
@@ -369,7 +387,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     <canvas id="celebration-canvas"></canvas>
 
     <!-- Persistent Mute / Sound Test Button -->
-    <button id="mute-btn" type="button" aria-label="Sound ON (Click to Mute)" title="Sound ON (Click to Mute)">🔊</button>
+    <button id="mute-btn" type="button" aria-label="音效開啟（點擊靜音）" title="音效開啟（點擊靜音）">🔊</button>
 
     <!-- Countdown Banner -->
     <div id="countdown-banner" aria-live="polite">3</div>
@@ -379,66 +397,67 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       <div class="hud-top">
         <div class="progress-bar-panel">
           <div class="progress-header">
-            <span class="stage-tag" id="hud-stage-label">STAGE 1 • SUNNY ROOKIE</span>
+            <span class="stage-tag" id="hud-stage-label">第 1 關 • 陽光新手村</span>
             <span class="dist-text" id="hud-distance">0m / 1,200m</span>
           </div>
           <div class="track-minimap" id="track-minimap">
             <div class="track-minimap-fill" id="minimap-fill"></div>
             <div class="track-finish-flag"></div>
-            <div class="minimap-pin" id="pin-ai-0" title="AI 1"></div>
-            <div class="minimap-pin" id="pin-ai-1" title="AI 2"></div>
-            <div class="minimap-pin" id="pin-ai-2" title="AI 3"></div>
-            <div class="minimap-pin ghost" id="pin-ghost" title="Ghost Challenger"></div>
-            <div class="minimap-pin player" id="pin-player" title="You"></div>
+            <div class="minimap-pin" id="pin-ai-0" title="電腦 1"></div>
+            <div class="minimap-pin" id="pin-ai-1" title="電腦 2"></div>
+            <div class="minimap-pin" id="pin-ai-2" title="電腦 3"></div>
+            <div class="minimap-pin ghost" id="pin-ghost" title="好友殘影"></div>
+            <div class="minimap-pin player" id="pin-player" title="你"></div>
           </div>
         </div>
 
         <div class="telemetry-row">
           <div class="hud-pill">
-            <span class="rank-badge" id="hud-rank">1ST</span>
+            <span class="rank-badge" id="hud-rank">第 1 名</span>
             <span class="rank-sub">/ 4</span>
           </div>
           <div class="hud-pill">
-            <span class="speed-val" id="hud-speed">SPEED: 0 KM/H</span>
+            <span class="speed-val" id="hud-speed">時速 0 KM/H</span>
           </div>
-          <div class="hud-pill hud-racer-pill" id="hud-racer-pill" title="Current Racer">
+          <div class="ghost-gap-pill" id="hud-ghost-gap">👻 領先 +0m</div>
+          <div class="hud-pill hud-racer-pill" id="hud-racer-pill" title="目前車手">
             <span>🏎️</span>
-            <span class="hud-racer-name" id="hud-racer-name">Racer #1</span>
+            <span class="hud-racer-name" id="hud-racer-name">極速菜鳥</span>
           </div>
-          <div class="hud-pill combo-pill" id="hud-combo">🔥 3x COMBO</div>
-        </div>
-
-        <div class="powerup-row">
-          <button id="powerup-btn" type="button" title="Combo Power-Up (Press F or Tap)">⚡ POWER-UP: 0/4</button>
-          <div id="hazard-alert">⚠️ ROADBLOCK! SOLVE TO DODGE!</div>
+          <div class="hud-pill combo-pill" id="hud-combo">🔥 3連擊</div>
         </div>
       </div>
 
       <div class="math-console-wrap">
+        <div class="powerup-row">
+          <button id="powerup-btn" type="button" title="連擊道具 (按 F 或點擊)">⚡ 道具充能：0/4</button>
+          <div id="hazard-alert">⚠️ 前方路障！答對即可閃避！</div>
+        </div>
+
         <!-- Manual Gear Shift Selector -->
-        <div class="gear-bar" role="group" aria-label="Manual Gear Shift">
+        <div class="gear-bar" role="group" aria-label="手動換檔">
           <button class="gear-btn g1 active" type="button" data-gear="1" id="gear-btn-1">
-            <span class="gear-title">GEAR 1</span>
-            <span class="gear-sub">+ / − CRUISE</span>
+            <span class="gear-title">1 檔</span>
+            <span class="gear-sub">+ / − 巡航</span>
           </button>
           <button class="gear-btn g2" type="button" data-gear="2" id="gear-btn-2">
-            <span class="upshift-tag">SHIFT UP!</span>
-            <span class="gear-title">GEAR 2</span>
-            <span class="gear-sub">× / ÷ 1.5x BOOST</span>
+            <span class="upshift-tag">升檔加速!</span>
+            <span class="gear-title">2 檔</span>
+            <span class="gear-sub">× / ÷ 1.5倍速</span>
           </button>
           <button class="gear-btn g3" type="button" data-gear="3" id="gear-btn-3">
-            <span class="upshift-tag">MEGA NITRO!</span>
-            <span class="gear-title">GEAR 3</span>
-            <span class="gear-sub">MIXED • NITRO</span>
+            <span class="upshift-tag">超級氮氣!</span>
+            <span class="gear-title">3 檔</span>
+            <span class="gear-sub">混合題 • 極限衝刺</span>
           </button>
         </div>
 
         <div class="math-console lv1" id="math-console">
           <div class="math-header">
-            <span class="tier-badge lv1" id="tier-badge">GEAR 1 • + / −</span>
-            <span class="shift-shortcut-hint">[SHIFT / SPACE] GEAR • [F] ITEM</span>
+            <span class="tier-badge lv1" id="tier-badge">1 檔 • 加減巡航</span>
+            <span class="shift-shortcut-hint">[Shift / 空白鍵] 換檔 • [F] 放道具</span>
             <div class="throttle-meter">
-              <span id="throttle-label">THROTTLE</span>
+              <span id="throttle-label">油門</span>
               <div class="throttle-bar-bg">
                 <div class="throttle-bar-fill" id="throttle-fill"></div>
               </div>
@@ -456,19 +475,19 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     </div>
 
     <!-- 10-STAGE CHAMPIONSHIP SELECT SCREEN -->
-    <section id="stage-screen" class="screen-overlay active" aria-label="10-Stage Championship">
+    <section id="stage-screen" class="screen-overlay active" aria-label="10關制霸錦標賽">
       <div class="panel-shell">
         <div class="top-bar-header">
           <div>
-            <h1 class="brand-title">MATH <span>TURBO</span> RUSH</h1>
-            <div class="brand-sub">10-STAGE CHAMPIONSHIP • FINISH 1ST TO UNLOCK NEXT STAGE</div>
+            <h1 class="brand-title">極速<span>心算</span>賽車</h1>
+            <div class="brand-sub">10 關制霸錦標賽 • 奪得第 1 名即可解鎖下一關</div>
           </div>
           <div class="wallet-bar">
             <div class="player-greet-pill" id="player-greet-pill">
-              <span id="player-greet-text">👋 Hi, Racer #1</span>
-              <button id="edit-name-btn" class="edit-name-btn" type="button" title="Edit Racer Name" aria-label="Edit Racer Name">✏️</button>
+              <span id="player-greet-text">👋 嗨，極速菜鳥</span>
+              <button id="edit-name-btn" class="edit-name-btn" type="button" title="修改車手代號" aria-label="修改車手代號">✏️</button>
             </div>
-            <div class="crown-pill" id="champion-crown-pill">👑 GRAND CHAMPION</div>
+            <div class="crown-pill" id="champion-crown-pill">👑 宇宙全破車神</div>
             <div class="coin-pill" id="stage-coins-pill">🪙 0</div>
           </div>
         </div>
@@ -481,9 +500,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           <button id="pk-strip-lobby-btn" class="pk-strip-btn" type="button">🏆 回 PK 大廳</button>
         </div>
 
+        <div id="pk-quick-join-bar" class="pk-quick-join-bar">
+          <div class="pk-quick-join-label">⚔️ 有好友的 PK 賽道碼？輸入 6 碼直接踢館：</div>
+          <div class="pk-quick-join-form">
+            <input id="pk-quick-code-input" class="pk-code-input" type="text" maxlength="12" placeholder="例：AKINA8" autocomplete="off" />
+            <button id="pk-quick-join-btn" class="pk-code-go-btn" type="button">踢館 🏁</button>
+          </div>
+        </div>
+
         <div id="room-board-panel" class="room-board-panel">
           <div class="room-board-head">
-            <div class="room-board-title">🏆 好友心算賽車王 Room 排行榜</div>
+            <div class="room-board-title">🏆 好友心算賽車王 戰績榜</div>
             <div class="room-board-sub" id="room-board-count">0 位車手參戰</div>
           </div>
           <div class="room-board-list" id="room-board-list"></div>
@@ -493,61 +520,61 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         <div class="stage-brief-bar">
           <div class="brief-info">
-            <div class="brief-title" id="brief-stage-title">STAGE 1: SUNNY ROOKIE (1,200m)</div>
-            <div class="brief-desc" id="brief-stage-desc">Rookie AI • Basic add/sub warm-up.</div>
+            <div class="brief-title" id="brief-stage-title">第 1 關：陽光新手村 (1,200m)</div>
+            <div class="brief-desc" id="brief-stage-desc">新手電腦陪跑 • 個位/二位加減法熱身。</div>
           </div>
           <div class="brief-car-chip" id="brief-car-chip">
             <span id="brief-car-dot" class="score-card-car-dot" style="background:#f43f5e"></span>
-            <span id="brief-car-name">Blaze GT</span>
+            <span id="brief-car-name">草莓烈焰 GT</span>
           </div>
         </div>
 
         <div class="start-actions">
-          <button id="start-stage-btn" class="btn-primary" type="button">START STAGE 1</button>
-          <button id="open-garage-btn" class="btn-secondary" type="button">🔧 GARAGE &amp; CARS</button>
+          <button id="start-stage-btn" class="btn-primary" type="button">開始第 1 關 🏁</button>
+          <button id="open-garage-btn" class="btn-secondary" type="button">🔧 車庫與改裝</button>
         </div>
 
         <div class="stage-footer-row">
-          <span>Controls: <kbd>1-4</kbd> / <kbd>Q-R</kbd> Answer • <kbd>Shift</kbd>/<kbd>Space</kbd> Gear • <kbd>F</kbd> Power-Up</span>
-          <button id="reset-progress-btn" class="btn-reset-link" type="button">Reset Progress</button>
+          <span>快捷鍵：<kbd>1-4</kbd> / <kbd>Q-R</kbd> 作答 • <kbd>Shift</kbd>/<kbd>空白鍵</kbd> 換檔加速 • <kbd>F</kbd> 放道具</span>
+          <button id="reset-progress-btn" class="btn-reset-link" type="button">重置紀錄</button>
         </div>
       </div>
     </section>
 
     <!-- GARAGE: CAR SELECT & UPGRADES SCREEN -->
-    <section id="garage-screen" class="screen-overlay" aria-label="Garage and Upgrades">
+    <section id="garage-screen" class="screen-overlay" aria-label="極速車庫與改裝">
       <div class="panel-shell">
         <div class="top-bar-header">
           <div>
-            <h2 class="brand-title" style="font-size:clamp(20px,3.8vw,30px);">TURBO <span>GARAGE</span></h2>
-            <div class="brand-sub">SELECT CAR &amp; UPGRADE PERFORMANCE</div>
+            <h2 class="brand-title" style="font-size:clamp(20px,3.8vw,30px);">極速<span>車庫</span></h2>
+            <div class="brand-sub">選擇你的專屬戰車 ＆ 強化引擎性能</div>
           </div>
           <div class="wallet-bar">
             <div class="player-greet-pill" id="garage-racer-pill">
-              <span>🏎️ <span id="garage-racer-name">Racer #1</span></span>
+              <span>🏎️ <span id="garage-racer-name">極速菜鳥</span></span>
             </div>
             <div class="coin-pill" id="garage-coins-pill">🪙 0</div>
           </div>
         </div>
 
-        <div class="garage-section-title">1. CHOOSE YOUR VEHICLE</div>
+        <div class="garage-section-title">1. 選擇戰車</div>
         <div class="cars-grid" id="cars-grid"></div>
 
-        <div class="garage-section-title">2. PERFORMANCE UPGRADES (APPLIES TO ALL CARS)</div>
+        <div class="garage-section-title">2. 性能改裝（全車款通用）</div>
         <div class="upgrades-grid" id="upgrades-grid"></div>
 
         <div class="start-actions">
-          <button id="garage-race-btn" class="btn-primary" type="button">RACE SELECTED STAGE</button>
-          <button id="watch-ad-btn" class="btn-ad" type="button">▶ Watch Ad to Unlock Unicorn Rocket</button>
-          <button id="garage-back-btn" class="btn-secondary" type="button">◀ STAGE SELECT</button>
+          <button id="garage-race-btn" class="btn-primary" type="button">出戰第 1 關 🏁</button>
+          <button id="watch-ad-btn" class="btn-ad" type="button">▶ 看 1 秒廣告解鎖「獨角獸火箭」🦄</button>
+          <button id="garage-back-btn" class="btn-secondary" type="button">◀ 返回選關</button>
         </div>
       </div>
     </section>
 
     <!-- RESULT SCREEN + EXAGGERATED AWARD + BLACK-GOLD TAUNT POSTER -->
-    <section id="result-screen" class="screen-overlay" aria-label="Race Results" style="z-index: 50;">
+    <section id="result-screen" class="screen-overlay" aria-label="賽事結算" style="z-index: 50;">
       <div class="panel-shell" style="max-width: 650px;">
-        <div id="res-banner-msg" class="result-banner-msg cleared">STAGE CLEAR! 🏆 NEXT STAGE UNLOCKED</div>
+        <div id="res-banner-msg" class="result-banner-msg cleared">第 1 關破關！🏆 已解鎖第 2 關</div>
 
         <div id="award-taunt-box" class="award-taunt-box">
           <div class="award-title" id="award-title-text">【新手村算術暴君】</div>
@@ -557,32 +584,35 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         <div class="score-card">
           <div class="score-card-stripe"></div>
           <div class="score-card-top">
-            <div>
-              <div class="score-card-rank" id="res-rank-title">1ST PLACE 🏆</div>
-              <div class="score-card-substage" id="res-stage-sub">STAGE 1 • SUNNY ROOKIE (1,200m)</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div id="res-brain-grade" class="brain-grade-badge">S</div>
+              <div>
+                <div class="score-card-rank" id="res-rank-title">第 1 名 🏆</div>
+                <div class="score-card-substage" id="res-stage-sub">第 1 關 • 陽光新手村 (1,200m)</div>
+              </div>
             </div>
             <div class="score-card-car-pill">
               <span class="score-card-car-dot" id="res-car-dot"></span>
-              <span id="res-car-name">BLAZE GT</span>
+              <span id="res-car-name">草莓烈焰 GT</span>
             </div>
           </div>
 
           <div class="score-metrics-grid">
             <div class="metric-cell">
-              <div class="metric-label">TIME</div>
+              <div class="metric-label">完賽時間</div>
               <div class="metric-value" id="res-time">32.40s</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-label">AVG / Q</div>
+              <div class="metric-label">平均每題</div>
               <div class="metric-value" id="res-top-speed">0.78s</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-label">ACCURACY</div>
+              <div class="metric-label">準確率</div>
               <div class="metric-value" id="res-accuracy">96%</div>
             </div>
             <div class="metric-cell">
-              <div class="metric-label">MAX COMBO</div>
-              <div class="metric-value" id="res-max-combo">9x</div>
+              <div class="metric-label">最高連擊</div>
+              <div class="metric-value" id="res-max-combo">9 連擊</div>
             </div>
           </div>
 
@@ -594,26 +624,29 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           </div>
         </div>
 
-        <div class="coins-earned-strip" id="res-coins-earned">+180 COINS EARNED 🪙</div>
+        <div class="coins-earned-strip" id="res-coins-earned">+180 金幣入手 🪙</div>
         <div id="pk-submit-status" class="pk-submit-status"></div>
 
         <div class="share-actions-stack">
-          <button id="create-pk-btn" class="btn-create-pk" type="button">🏁 建立專屬限時 PK 賽道</button>
+          <button id="create-pk-btn" class="btn-create-pk" type="button">🏁 建立限時 PK 賽道（含 QR 戰帖）</button>
           <div class="share-split-row" id="res-share-split" style="display:none;">
-            <button id="share-score-btn" class="btn-challenge-share" type="button" style="padding:12px 10px;font-size:13.5px;">🔗 複製純網址</button>
+            <button id="share-score-btn" class="btn-challenge-share" type="button" style="padding:12px 10px;font-size:13.5px;">🔗 複製戰帖網址</button>
             <button id="share-line-btn" class="btn-line-share" type="button">💬 傳到 LINE 嗆聲</button>
           </div>
         </div>
 
         <div class="result-detail-toggles">
-          <button id="toggle-poster-btn" class="btn-detail-toggle" type="button" style="display:none;">🖼️ 查看炫耀海報</button>
+          <button id="toggle-poster-btn" class="btn-detail-toggle" type="button">🖼️ 查看戰報海報 (含QR碼)</button>
           <button id="toggle-standings-btn" class="btn-detail-toggle" type="button">📊 本場單局名次</button>
         </div>
 
         <div id="poster-wrap" class="poster-wrap">
-          <img id="poster-img" alt="Champion Taunt Poster" />
-          <div class="poster-tip">📸 手機可長按海報儲存分享</div>
-          <button id="save-poster-btn" class="btn-save-poster" type="button" style="display:none;">📸 下載黑金炫耀海報 (SAVE PNG)</button>
+          <img id="poster-img" alt="戰報海報" />
+          <div class="poster-tip">📸 手機可長按海報儲存，或直接截圖發限動／群組！</div>
+          <div class="share-split-row" style="width:100%;">
+            <button id="save-poster-btn" class="btn-save-poster" type="button">📸 下載海報 PNG</button>
+            <button id="web-share-btn" class="btn-web-share" type="button" style="display:none;">📤 一鍵分享給好友</button>
+          </div>
         </div>
 
         <div id="standings-wrap" class="standings-wrap">
@@ -621,11 +654,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           <table class="standings-table">
             <thead>
               <tr id="standings-thead-row">
-                <th>Pos</th>
-                <th>Racer</th>
-                <th>Car</th>
-                <th>關卡</th>
-                <th>Time</th>
+                <th>名次</th>
+                <th>車手</th>
+                <th>車款</th>
+                <th>狀態</th>
+                <th>秒數</th>
               </tr>
             </thead>
             <tbody id="res-standings-body"></tbody>
@@ -637,14 +670,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     </section>
 
     <!-- DEDICATED TIME-LIMITED PK TRACK LOBBY (?track=CODE) -->
-    <section id="pk-lobby-screen" class="screen-overlay" aria-label="PK Track Lobby" style="z-index: 48;">
+    <section id="pk-lobby-screen" class="screen-overlay" aria-label="PK 賽道大廳" style="z-index: 48;">
       <div class="panel-shell pk-lobby-shell">
         <div id="pk-lobby-hero" class="pk-lobby-hero">
           <div class="pk-lobby-pills">
             <span class="pk-pill code" id="pk-lobby-code">#AKINA8</span>
             <span class="pk-pill live" id="pk-lobby-status-pill">🔥 限時踢館開放中</span>
             <span class="pk-pill local" id="pk-lobby-storage-pill" style="display:none;">💻 本機模擬模式</span>
-            <span class="pk-pill racer" id="pk-lobby-racer-pill">🏎️ 車手：<span id="pk-lobby-racer-name">Racer #1</span></span>
+            <span class="pk-pill racer" id="pk-lobby-racer-pill">🏎️ 車手：<span id="pk-lobby-racer-name">極速菜鳥</span></span>
           </div>
           <h2 class="pk-lobby-title" id="pk-lobby-title">🏁 載入 PK 賽道中...</h2>
           <div id="pk-countdown-box" class="pk-countdown-box">⏳ 距離封館結算還剩：--時 --分 --秒</div>
@@ -677,8 +710,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     <!-- SIMULATED REWARDED AD MODAL -->
     <div id="ad-modal" role="dialog" aria-modal="true" aria-labelledby="ad-title">
       <div class="ad-box">
-        <div class="ad-title" id="ad-title">REWARDED AD PREVIEW</div>
-        <p class="ad-desc">Simulating PlatformSDK rewarded ad (1.0s)...<br />Unlocking Unicorn Rocket Car! 🦄</p>
+        <div class="ad-title" id="ad-title">🎁 獎勵解鎖中</div>
+        <p class="ad-desc">正在召喚傳說級隱藏戰車（1 秒）...<br />即將解鎖「獨角獸彩虹火箭」🦄！</p>
         <div class="ad-progress-track">
           <div class="ad-progress-fill" id="ad-progress-fill"></div>
         </div>
@@ -689,12 +722,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     <div id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
       <div class="name-box">
         <div class="name-badge-icon">🏎️✨</div>
-        <div class="name-title" id="name-modal-title">DRIVER REGISTRATION</div>
-        <p class="name-desc" id="name-modal-desc">Pick a cute racer nickname (max 12 chars) for your car tag &amp; trophy card!</p>
+        <div class="name-title" id="name-modal-title">車手登錄</div>
+        <p class="name-desc" id="name-modal-desc">取個響亮的賽車代號（最多 12 字），會印在車頂與戰報海報上！</p>
         <div id="line-ua-hint" class="line-ua-hint">⚠️ 若無法跳出鍵盤，請點右下角「⋯」選擇用 Safari 或 Chrome 開啟</div>
         <div id="name-error-msg" class="name-error-msg">⚠️ 這個賽道已經有一樣的名字了，請換一個暱稱！</div>
-        <input id="player-name-input" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="Enter your racer name..." />
-        <button id="save-name-btn" class="btn-primary" type="button" style="width:100%;">GO! 🏁</button>
+        <div class="name-input-row">
+          <input id="player-name-input" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="輸入你的車手代號..." />
+          <button id="roll-player-name-btn" class="dice-btn" type="button" title="隨機產生爆笑車手代號" aria-label="隨機產生車手代號">🎲</button>
+        </div>
+        <button id="save-name-btn" class="btn-primary" type="button" style="width:100%;">出發飆車！🏁</button>
       </div>
     </div>
 
@@ -1446,80 +1482,80 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
      * ========================================================================= */
     const STAGES = [
       {
-        id: 1, name: 'Sunny Rookie', lengthM: 1200, tag: 'WARM-UP',
-        desc: 'Rookie AI cruise • Basic single/double-digit add & sub.',
-        aiSpeedScale: 0.72, aiCadenceScale: 1.28, aiErrorScale: 1.45,
+        id: 1, name: '陽光新手村', lengthM: 1200, tag: '熱身賽',
+        desc: '新手電腦陪跑 • 個位／二位加減法熱身。',
+        aiSpeedScale: 0.67, aiCadenceScale: 1.36, aiErrorScale: 1.5,
         dragMult: 0.85, hazardIntervalSec: 0, startSprint: false, endSprint: false,
         mathProfile: 's1', coinBonus: 90,
         theme: { accent: '#4ade80', grass1: '#4ade80', grass2: '#22c55e', road1: '#475569', road2: '#64748b', kerb1: '#fb7185', kerb2: '#ffffff', prop: 'tree', clouds: true }
       },
       {
-        id: 2, name: 'Harbor Breeze', lengthM: 1500, tag: 'COASTAL',
-        desc: 'Steady beginner AI • 2-digit add/sub with occasional roadblocks.',
-        aiSpeedScale: 0.80, aiCadenceScale: 1.18, aiErrorScale: 1.25,
+        id: 2, name: '海風海岸線', lengthM: 1500, tag: '海濱道',
+        desc: '穩健初階電腦 • 二位數加減法，偶爾出現路障！',
+        aiSpeedScale: 0.78, aiCadenceScale: 1.20, aiErrorScale: 1.25,
         dragMult: 0.92, hazardIntervalSec: 16, startSprint: false, endSprint: false,
         mathProfile: 's2', coinBonus: 120,
         theme: { accent: '#38bdf8', grass1: '#38bdf8', grass2: '#0ea5e9', road1: '#475569', road2: '#64748b', kerb1: '#fde047', kerb2: '#ffffff', prop: 'lamp', clouds: true }
       },
       {
-        id: 3, name: 'City Expressway', lengthM: 1800, tag: 'EXPRESS',
-        desc: 'Brisk AI • Add/Sub + times tables (Gear 2 pays off big!).',
-        aiSpeedScale: 0.87, aiCadenceScale: 1.08, aiErrorScale: 1.1,
+        id: 3, name: '都會高架橋', lengthM: 1800, tag: '高架速道',
+        desc: '節奏加快 • 加減＋九九乘法（切「2檔」超好超車！）',
+        aiSpeedScale: 0.86, aiCadenceScale: 1.08, aiErrorScale: 1.1,
         dragMult: 1.0, hazardIntervalSec: 15, startSprint: false, endSprint: false,
         mathProfile: 's3', coinBonus: 150,
         theme: { accent: '#60a5fa', grass1: '#86efac', grass2: '#4ade80', road1: '#334155', road2: '#475569', kerb1: '#facc15', kerb2: '#ffffff', prop: 'grandstand', clouds: true }
       },
       {
-        id: 4, name: 'Desert Mirage', lengthM: 2000, tag: 'MID-TIER',
-        desc: 'Intermediate AI with straightaway surges • Advanced mul (e.g. 14×6).',
-        aiSpeedScale: 0.94, aiCadenceScale: 1.0, aiErrorScale: 0.95,
+        id: 4, name: '沙漠海市蜃樓', lengthM: 2000, tag: '中階挑戰',
+        desc: '直線暴衝型電腦 • 進階乘法登場（例如 14×6）。',
+        aiSpeedScale: 0.93, aiCadenceScale: 1.0, aiErrorScale: 0.95,
         dragMult: 1.04, hazardIntervalSec: 14, startSprint: false, endSprint: false,
         mathProfile: 's4', coinBonus: 185,
         theme: { accent: '#fbbf24', grass1: '#fde68a', grass2: '#fcd34d', road1: '#57534e', road2: '#78716c', kerb1: '#fb923c', kerb2: '#fffbeb', prop: 'cactus', clouds: true }
       },
       {
-        id: 5, name: 'Neon Tokyo', lengthM: 2200, tag: 'MINI-BOSS',
-        desc: 'Fast-launch Night Boss AI • Mul/Div mix — use EMP/Shield & Gear 2/3!',
+        id: 5, name: '霓虹東京夜', lengthM: 2200, tag: '夜戰魔王',
+        desc: '起跑暴衝夜戰魔王 • 乘除混合，善用 EMP 震波與 2/3 檔！',
         aiSpeedScale: 1.01, aiCadenceScale: 0.93, aiErrorScale: 0.82,
         dragMult: 1.08, hazardIntervalSec: 13, startSprint: true, endSprint: false,
         mathProfile: 's5', coinBonus: 240,
         theme: { accent: '#f0abfc', grass1: '#312e81', grass2: '#3730a3', road1: '#1e293b', road2: '#334155', kerb1: '#f472b6', kerb2: '#67e8f9', prop: 'neon', clouds: false }
       },
       {
-        id: 6, name: 'Alpine Switchback', lengthM: 2400, tag: 'MOUNTAIN',
-        desc: 'Upper-mid AI • Stronger coasting drag & more frequent roadblocks.',
+        id: 6, name: '阿爾卑斯髮夾彎', lengthM: 2400, tag: '山道彎',
+        desc: '中高階電腦 • 山道阻力較大，路障更密集！',
         aiSpeedScale: 1.06, aiCadenceScale: 0.89, aiErrorScale: 0.72,
         dragMult: 1.24, hazardIntervalSec: 10.5, startSprint: false, endSprint: false,
         mathProfile: 's6', coinBonus: 280,
         theme: { accent: '#7dd3fc', grass1: '#bae6fd', grass2: '#e0f2fe', road1: '#475569', road2: '#64748b', kerb1: '#38bdf8', kerb2: '#ffffff', prop: 'pine', clouds: true }
       },
       {
-        id: 7, name: 'Cyber Tunnel', lengthM: 2600, tag: 'HIGH-TECH',
-        desc: 'Near-flawless High AI • Introduces 2-step mixed ops (7×8+14).',
+        id: 7, name: '賽博光速隧道', lengthM: 2600, tag: '高科技',
+        desc: '近乎零失誤電腦 • 兩步驟四則混合題登場（如 7×8+14）。',
         aiSpeedScale: 1.12, aiCadenceScale: 0.84, aiErrorScale: 0.45,
         dragMult: 1.16, hazardIntervalSec: 10.5, startSprint: false, endSprint: false,
         mathProfile: 's7', coinBonus: 325,
         theme: { accent: '#22d3ee', grass1: '#0e7490', grass2: '#155e75', road1: '#1e293b', road2: '#334155', kerb1: '#22d3ee', kerb2: '#f0f9ff', prop: 'neon', clouds: false }
       },
       {
-        id: 8, name: 'Volcano Canyon', lengthM: 2800, tag: 'ELITE',
-        desc: 'High Elite AI • Lava canyon heat with tough mul/div & mixed ops.',
+        id: 8, name: '熔岩火山峽谷', lengthM: 2800, tag: '菁英賽',
+        desc: '高階菁英電腦 • 高難度乘除與四則混合題型！',
         aiSpeedScale: 1.18, aiCadenceScale: 0.79, aiErrorScale: 0.35,
         dragMult: 1.20, hazardIntervalSec: 9.5, startSprint: true, endSprint: false,
         mathProfile: 's8', coinBonus: 380,
         theme: { accent: '#fb923c', grass1: '#7f1d1d', grass2: '#991b1b', road1: '#27272a', road2: '#3f3f46', kerb1: '#fb923c', kerb2: '#fef08a', prop: 'lava', clouds: false }
       },
       {
-        id: 9, name: 'Stratosphere Bridge', lengthM: 3000, tag: 'MASTER',
-        desc: 'Master AI sprints in the final 500m • High-speed mixed ops & combos.',
+        id: 9, name: '平流層跨海大橋', lengthM: 3000, tag: '大師級',
+        desc: '大師級電腦終點 500m 暴衝 • 靠連擊與 3 檔氮氣守住第 1！',
         aiSpeedScale: 1.23, aiCadenceScale: 0.75, aiErrorScale: 0.28,
         dragMult: 1.22, hazardIntervalSec: 9.5, startSprint: false, endSprint: true,
         mathProfile: 's9', coinBonus: 450,
         theme: { accent: '#a78bfa', grass1: '#60a5fa', grass2: '#3b82f6', road1: '#334155', road2: '#475569', kerb1: '#facc15', kerb2: '#ffffff', prop: 'lamp', clouds: true }
       },
       {
-        id: 10, name: 'World Champion Apex', lengthM: 3500, tag: 'FINAL BOSS',
-        desc: 'Legendary Champion AI • Ultimate all-ops finale for the Grand Crown!',
+        id: 10, name: '世界冠軍巔峰', lengthM: 3500, tag: '最終魔王',
+        desc: '傳說級冠軍電腦 • 全題型終極決戰，搶下宇宙車神皇冠！',
         aiSpeedScale: 1.29, aiCadenceScale: 0.71, aiErrorScale: 0.20,
         dragMult: 1.25, hazardIntervalSec: 9.0, startSprint: true, endSprint: true,
         mathProfile: 's10', coinBonus: 650,
@@ -1533,33 +1569,33 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     const METERS_TO_KMH_FACTOR = 3.6;
 
     const UPGRADE_DEFS = [
-      { key: 'engine', name: 'Engine ECU', desc: '+10 KM/H Top Speed / Lv', costs: [120, 220, 360, 540, 780] },
-      { key: 'turbo', name: 'Twin Turbo', desc: '+8% Boost Power / Lv', costs: [120, 220, 360, 540, 780] },
-      { key: 'grip', name: 'Aero & Grip', desc: '-8% Drag & Stall / Lv', costs: [120, 220, 360, 540, 780] }
+      { key: 'engine', name: '引擎電腦 ECU', desc: '每級 +10 KM/H 極速上限', costs: [120, 220, 360, 540, 780] },
+      { key: 'turbo', name: '雙渦輪增壓', desc: '每級 +8% 答對加速爆發', costs: [120, 220, 360, 540, 780] },
+      { key: 'grip', name: '空力抓地胎', desc: '每級 -8% 滑行減速與熄火懲罰', costs: [120, 220, 360, 540, 780] }
     ];
 
     const CAR_CATALOG = [
       {
-        id: 'blaze', name: 'Blaze GT', role: 'Strawberry Coupe', roleColor: '#fb7185',
-        perk: 'Balanced strawberry-red chibi racer with steady top speed.',
+        id: 'blaze', name: '草莓烈焰 GT', role: '均衡型跑車', roleColor: '#fb7185',
+        perk: '極速與加速最穩健的草莓紅跑車，新手老手都好開！',
         locked: false, bodyColor: '#f43f5e', accentColor: '#ffffff', trimColor: '#9f1239', style: 'gt',
         physics: { baseMaxKmh: 268, boostLv1: 56, boostLv2: 84, boostLv3: 146, dragRate: 0.26, stallDropRatio: 0.40 }
       },
       {
-        id: 'viper', name: 'Nitro Viper', role: 'Kitty-Ear Burst', roleColor: '#fde047',
-        perk: 'Lightning-yellow kitty racer! Explosive Nitro with heart & star sparks.',
+        id: 'viper', name: '閃電貓耳超跑', role: '極速爆發型', roleColor: '#fde047',
+        perk: '2/3 檔氮氣爆發力最強！伴隨愛心與星星特效狂飆！',
         locked: false, bodyColor: '#facc15', accentColor: '#fef9c3', trimColor: '#ca8a04', style: 'viper',
         physics: { baseMaxKmh: 288, boostLv1: 52, boostLv2: 112, boostLv3: 180, dragRate: 0.39, stallDropRatio: 0.45 }
       },
       {
-        id: 'shield', name: 'Shield Cruiser', role: 'Mint Toy Jeep', roleColor: '#5eead4',
-        perk: 'Chubby mint-blue SUV! 50% reduced Stall penalty & cozy grip.',
+        id: 'shield', name: '薄荷裝甲吉普', role: '容錯防熄火型', roleColor: '#5eead4',
+        perk: '答錯熄火懲罰直接減半！抓地力超穩，不怕手滑按錯！',
         locked: false, bodyColor: '#2dd4bf', accentColor: '#e0f2fe', trimColor: '#0f766e', style: 'cruiser',
         physics: { baseMaxKmh: 258, boostLv1: 58, boostLv2: 87, boostLv3: 138, dragRate: 0.18, stallDropRatio: 0.20 }
       },
       {
-        id: 'prototype', name: 'Unicorn Rocket', role: 'Secret Hypercar', roleColor: '#d8b4fe',
-        perk: 'Ad Unlock • Dreamy purple unicorn rocket with rainbow tail flame! 🦄',
+        id: 'prototype', name: '獨角獸彩虹火箭', role: '隱藏傳說神車', roleColor: '#d8b4fe',
+        perk: '看廣告免費解鎖 • 夢幻紫色獨角獸，噴射彩虹尾焰的超強神車！🦄',
         locked: SafeStorage.get('mtr_proto_unlocked') !== '1',
         bodyColor: '#a855f7', accentColor: '#f5d0fe', trimColor: '#6b21a8', style: 'proto',
         physics: { baseMaxKmh: 296, boostLv1: 64, boostLv2: 108, boostLv3: 174, dragRate: 0.20, stallDropRatio: 0.28 }
@@ -1987,12 +2023,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function getPlayerName() {
       const n = (progress.playerName || '').trim();
-      return n.length > 0 ? n.slice(0, 12) : 'Racer #1';
+      return n.length > 0 ? n.slice(0, 12) : '極速菜鳥';
     }
 
     function syncPlayerNameUI() {
       const name = getPlayerName();
-      if (ui.playerGreetText) ui.playerGreetText.textContent = `👋 Hi, ${name}`;
+      if (ui.playerGreetText) ui.playerGreetText.textContent = `👋 嗨，${name}`;
       if (ui.hudRacerName) ui.hudRacerName.textContent = name;
       if (ui.garageRacerName) ui.garageRacerName.textContent = name;
       if (ui.pkLobbyRacerName) ui.pkLobbyRacerName.textContent = name;
@@ -2069,7 +2105,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       nameModalDesc: document.getElementById('name-modal-desc'),
       lineUaHint: document.getElementById('line-ua-hint'),
       playerNameInput: document.getElementById('player-name-input'),
+      rollPlayerNameBtn: document.getElementById('roll-player-name-btn'),
       saveNameBtn: document.getElementById('save-name-btn'),
+      pkQuickCodeInput: document.getElementById('pk-quick-code-input'),
+      pkQuickJoinBtn: document.getElementById('pk-quick-join-btn'),
       roomBoardPanel: document.getElementById('room-board-panel'),
       roomBoardCount: document.getElementById('room-board-count'),
       roomBoardList: document.getElementById('room-board-list'),
@@ -2104,6 +2143,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ],
       hudRank: document.getElementById('hud-rank'),
       hudSpeed: document.getElementById('hud-speed'),
+      hudGhostGap: document.getElementById('hud-ghost-gap'),
       hudCombo: document.getElementById('hud-combo'),
       powerupBtn: document.getElementById('powerup-btn'),
       hazardAlert: document.getElementById('hazard-alert'),
@@ -2127,6 +2167,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       posterWrap: document.getElementById('poster-wrap'),
       posterImg: document.getElementById('poster-img'),
       savePosterBtn: document.getElementById('save-poster-btn'),
+      webShareBtn: document.getElementById('web-share-btn'),
       togglePosterBtn: document.getElementById('toggle-poster-btn'),
       toggleStandingsBtn: document.getElementById('toggle-standings-btn'),
       standingsWrap: document.getElementById('standings-wrap'),
@@ -2138,6 +2179,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       challengeModalTaunt: document.getElementById('challenge-modal-taunt'),
       acceptChallengeBtn: document.getElementById('accept-challenge-btn'),
       declineChallengeBtn: document.getElementById('decline-challenge-btn'),
+      resBrainGrade: document.getElementById('res-brain-grade'),
       resRankTitle: document.getElementById('res-rank-title'),
       resStageSub: document.getElementById('res-stage-sub'),
       resCarDot: document.getElementById('res-car-dot'),
@@ -2201,6 +2243,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     let activeChallenge = null;
     let ghostCar = null;
     let lastPosterDataUrl = '';
+    let lastPosterInfo = null;
     let celebrationActive = false;
     let confettiList = [];
     let spotlightAngle = 0;
@@ -2296,23 +2339,230 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       return curY;
     }
 
+    /* =========================================================================
+     * 5.5 COMPACT PURE-JS QR CODE GENERATOR (Versions 1-5, EC Level L, Byte Mode)
+     * ========================================================================= */
+    const QR_GF_EXP = new Uint8Array(512);
+    const QR_GF_LOG = new Uint8Array(256);
+    (function initQrGalois() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x = x << 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    })();
+
+    function qrGfMul(a, b) {
+      return (a === 0 || b === 0) ? 0 : QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    }
+
+    function qrRsEncode(dataBytes, ecLen) {
+      let gen = [1];
+      for (let i = 0; i < ecLen; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        const factor = QR_GF_EXP[i];
+        for (let j = 0; j < gen.length; j++) {
+          next[j] ^= gen[j];
+          next[j + 1] ^= qrGfMul(gen[j], factor);
+        }
+        gen = next;
+      }
+      const res = new Array(dataBytes.length + ecLen).fill(0);
+      for (let i = 0; i < dataBytes.length; i++) res[i] = dataBytes[i];
+      for (let i = 0; i < dataBytes.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) {
+            res[i + j] ^= qrGfMul(gen[j], coef);
+          }
+        }
+      }
+      return res.slice(dataBytes.length);
+    }
+
+    function generateQrMatrix(text) {
+      const bytes = Array.from(new TextEncoder().encode(String(text || 'https://example.com')));
+      const specs = [
+        { ver: 1, size: 21, data: 19, ec: 7, align: [] },
+        { ver: 2, size: 25, data: 34, ec: 10, align: [6, 18] },
+        { ver: 3, size: 29, data: 55, ec: 15, align: [6, 22] },
+        { ver: 4, size: 33, data: 80, ec: 20, align: [6, 26] },
+        { ver: 5, size: 37, data: 108, ec: 26, align: [6, 30] }
+      ];
+      let spec = specs.find((s) => bytes.length + 2 <= s.data);
+      if (!spec) {
+        spec = specs[specs.length - 1];
+        bytes.length = spec.data - 2;
+      }
+      const n = spec.size;
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(0b0100, 4); // Byte mode
+      pushBits(bytes.length, 8);
+      bytes.forEach((b) => pushBits(b, 8));
+      for (let i = 0; i < 4 && bits.length < spec.data * 8; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const dataBytes = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let v = 0;
+        for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+        dataBytes.push(v);
+      }
+      const pads = [0xec, 0x11];
+      let pi = 0;
+      while (dataBytes.length < spec.data) {
+        dataBytes.push(pads[pi % 2]);
+        pi++;
+      }
+      const ecBytes = qrRsEncode(dataBytes, spec.ec);
+      const allBytes = dataBytes.concat(ecBytes);
+      const allBits = [];
+      allBytes.forEach((b) => { for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1); });
+
+      const mat = Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+      const isFunc = Array.from({ length: n }, () => new Uint8Array(n));
+      const setMod = (r, c, val, fn = true) => {
+        if (r < 0 || r >= n || c < 0 || c >= n) return;
+        mat[r][c] = val ? 1 : 0;
+        if (fn) isFunc[r][c] = 1;
+      };
+      const drawFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const r = r0 + dr, c = c0 + dc;
+            if (r < 0 || r >= n || c < 0 || c >= n) continue;
+            const on = (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) &&
+              (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setMod(r, c, on, true);
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, n - 7);
+      drawFinder(n - 7, 0);
+
+      for (let i = 8; i < n - 8; i++) {
+        setMod(6, i, i % 2 === 0, true);
+        setMod(i, 6, i % 2 === 0, true);
+      }
+      if (spec.align.length >= 2) {
+        const ac = spec.align[1];
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const on = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+            setMod(ac + dr, ac + dc, on, true);
+          }
+        }
+      }
+      setMod(n - 8, 8, 1, true);
+      // Reserve format info cells
+      for (let i = 0; i < 9; i++) {
+        if (i !== 6) { isFunc[8][i] = 1; isFunc[i][8] = 1; }
+      }
+      for (let i = 0; i < 8; i++) {
+        isFunc[8][n - 1 - i] = 1;
+        isFunc[n - 1 - i][8] = 1;
+      }
+
+      // Place data bits in zig-zag
+      let bitIdx = 0;
+      let up = true;
+      for (let right = n - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let step = 0; step < n; step++) {
+          const r = up ? n - 1 - step : step;
+          for (let d = 0; d < 2; d++) {
+            const c = right - d;
+            if (!isFunc[r][c]) {
+              const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+              mat[r][c] = bit;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Use Mask 0: (r + c) % 2 === 0
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (!isFunc[r][c] && ((r + c) % 2 === 0)) mat[r][c] ^= 1;
+        }
+      }
+      // Write Format Info for EC Level L (01), Mask 0 -> 0x77c4
+      const fmt = 0x77c4;
+      for (let i = 0; i < 15; i++) {
+        const bit = (fmt >> i) & 1;
+        if (i < 6) mat[i][8] = bit;
+        else if (i < 8) mat[i + 1][8] = bit;
+        else mat[n - 15 + i][8] = bit;
+
+        if (i < 8) mat[8][n - 1 - i] = bit;
+        else if (i < 9) mat[8][7] = bit;
+        else mat[8][14 - i] = bit;
+      }
+      return mat;
+    }
+
+    function drawQrOnCanvas(ctx, text, x, y, size) {
+      const mat = generateQrMatrix(text);
+      const n = mat.length;
+      const pad = 8;
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(x, y, size, size, 10);
+      ctx.fill();
+      const cell = (size - pad * 2) / n;
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (mat[r][c] === 1) {
+            ctx.fillRect(
+              Math.floor(x + pad + c * cell),
+              Math.floor(y + pad + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    const DEFEAT_AWARDS = [
+      { title: '【差點超車的殘念車神】', quote: '「絕對不是算得慢，一定是剛剛手機螢幕太滑按錯！」' },
+      { title: '【佛系巡航觀光客】', quote: '「我不是開得慢，我只是在欣賞沿途風景…誰來幫我報仇！」' },
+      { title: '【算術引擎熄火中】', quote: '「數學老師在背後看得很火大，群組裡誰敢來幫我踢館？」' }
+    ];
+
+    function getBrainGrade(prVal, isCleared) {
+      if (isCleared && prVal >= 95) return { grade: 'SSS', cls: '' };
+      if (isCleared && prVal >= 85) return { grade: 'S', cls: '' };
+      if (isCleared || prVal >= 70) return { grade: 'A', cls: 'grade-a' };
+      return { grade: 'B', cls: 'grade-b' };
+    }
+
     function generateTauntPoster(info) {
       const pCanvas = document.createElement('canvas');
       pCanvas.width = 720;
-      pCanvas.height = 960;
+      pCanvas.height = 1000;
       const p = pCanvas.getContext('2d');
+      const isWin = info.isWin !== false;
 
-      // Black-Gold Esports Background
-      const bg = p.createRadialGradient(360, 340, 40, 360, 480, 620);
-      bg.addColorStop(0, '#2c1e05');
+      // Esports Background (Black-Gold for Win, Crimson-Dark for Revenge/Defeat)
+      const bg = p.createRadialGradient(360, 340, 40, 360, 500, 650);
+      bg.addColorStop(0, isWin ? '#2c1e05' : '#3b0a14');
       bg.addColorStop(0.45, '#11131f');
       bg.addColorStop(1, '#05060b');
       p.fillStyle = bg;
-      p.fillRect(0, 0, 720, 960);
+      p.fillRect(0, 0, 720, 1000);
 
-      // Gold Lightning Bolts
+      // Lightning Bolts
       p.save();
-      p.strokeStyle = 'rgba(250, 204, 21, 0.32)';
+      p.strokeStyle = isWin ? 'rgba(250, 204, 21, 0.32)' : 'rgba(248, 113, 113, 0.32)';
       p.lineWidth = 4;
       [[60, 140, 130, 250, 95, 265, 165, 390], [660, 130, 585, 240, 625, 258, 545, 380]].forEach((pts) => {
         p.beginPath();
@@ -2322,91 +2572,122 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       });
       p.restore();
 
-      // Gold Frame Border
-      p.strokeStyle = '#facc15';
+      // Outer Frame Border
+      p.strokeStyle = isWin ? '#facc15' : '#f87171';
       p.lineWidth = 6;
-      p.strokeRect(18, 18, 684, 924);
+      p.strokeRect(18, 18, 684, 964);
 
-      // Top Red Warning Banner
-      p.fillStyle = '#dc2626';
+      // Top Banner
+      p.fillStyle = isWin ? '#dc2626' : '#991b1b';
       p.fillRect(21, 21, 678, 72);
       p.fillStyle = '#ffffff';
       p.font = '900 26px system-ui, sans-serif';
       p.textAlign = 'center';
-      p.fillText(`🏆 冠軍戰報：${info.playerName} 稱霸本關！`, 360, 66);
+      p.fillText(
+        isWin ? `🏆 冠軍戰報：${info.playerName} 稱霸本關！` : `🔥 翻車求救：${info.playerName} 請求支援！`,
+        360,
+        66
+      );
 
-      // Stage Champion Badge
-      p.fillStyle = 'rgba(250, 204, 21, 0.16)';
-      p.strokeStyle = '#facc15';
+      // Stage + Brain Grade Badge
+      p.fillStyle = isWin ? 'rgba(250, 204, 21, 0.16)' : 'rgba(248, 113, 113, 0.16)';
+      p.strokeStyle = isWin ? '#facc15' : '#f87171';
       p.lineWidth = 2.5;
       p.beginPath();
-      p.roundRect(170, 114, 380, 46, 23);
+      p.roundRect(140, 112, 440, 44, 22);
       p.fill();
       p.stroke();
-      p.fillStyle = '#fde047';
-      p.font = '900 22px ui-monospace, monospace';
-      p.fillText(info.stageId === 10 ? '👑 GRAND CHAMPION • STAGE 10' : `🏆 STAGE ${info.stageId} CHAMPION`, 360, 145);
+      p.fillStyle = isWin ? '#fde047' : '#fecaca';
+      p.font = '900 20px ui-monospace, monospace';
+      p.fillText(`第 ${info.stageId} 關 • 腦力評級 ${info.grade || 'S'} • ${info.rankText || '第 1 名'}`, 360, 141);
 
       // Exaggerated Title
       p.fillStyle = '#ffffff';
-      p.font = '900 34px system-ui, sans-serif';
-      p.fillText(info.awardTitle, 360, 208);
+      p.font = '900 33px system-ui, sans-serif';
+      p.fillText(info.awardTitle, 360, 204);
 
-      // Golden Spotlight Halo + Chibi Champion Car Close-Up
-      const halo = p.createRadialGradient(360, 355, 15, 360, 355, 135);
-      halo.addColorStop(0, 'rgba(250, 204, 21, 0.42)');
-      halo.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      // Spotlight Halo + Chibi Car Close-Up
+      const halo = p.createRadialGradient(360, 336, 15, 360, 336, 128);
+      halo.addColorStop(0, isWin ? 'rgba(250, 204, 21, 0.42)' : 'rgba(248, 113, 113, 0.35)');
+      halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
       p.fillStyle = halo;
       p.beginPath();
-      p.arc(360, 355, 135, 0, Math.PI * 2);
+      p.arc(360, 336, 128, 0, Math.PI * 2);
       p.fill();
 
-      drawCar(p, 360, 352, 118, 162, info.carSpec, { flameTier: 3, flameIntensity: 0.95, wheelie: 0.35 });
+      drawCar(p, 360, 334, 112, 154, info.carSpec, { flameTier: isWin ? 3 : 1, flameIntensity: isWin ? 0.95 : 0.45, wheelie: isWin ? 0.35 : 0 });
 
       // 4 Key Flex Stat Cards
       const stats = [
         ['完賽時間', `${info.timeStr}s`],
         ['平均反應', `${info.avgStr} 秒/題`],
-        ['最高連擊', `${info.maxCombo}x COMBO`],
+        ['最高連擊', `${info.maxCombo} 連擊`],
         ['全球大腦 PR', `超越 ${info.prStr}% 人類`]
       ];
       stats.forEach(([lbl, val], i) => {
         const col = i % 2, row = Math.floor(i / 2);
         const bx = 48 + col * 320;
-        const by = 486 + row * 116;
+        const by = 452 + row * 106;
         p.fillStyle = 'rgba(24, 24, 27, 0.92)';
-        p.strokeStyle = 'rgba(250, 204, 21, 0.55)';
+        p.strokeStyle = isWin ? 'rgba(250, 204, 21, 0.55)' : 'rgba(248, 113, 113, 0.45)';
         p.lineWidth = 2;
         p.beginPath();
-        p.roundRect(bx, by, 304, 98, 16);
+        p.roundRect(bx, by, 304, 90, 16);
         p.fill();
         p.stroke();
 
         p.fillStyle = '#94a3b8';
-        p.font = '700 18px system-ui, sans-serif';
-        p.fillText(lbl, bx + 152, by + 34);
-        p.fillStyle = i === 3 ? '#fde047' : '#ffffff';
-        p.font = '900 30px ui-monospace, monospace';
-        p.fillText(val, bx + 152, by + 76);
+        p.font = '700 17px system-ui, sans-serif';
+        p.fillText(lbl, bx + 152, by + 31);
+        p.fillStyle = i === 3 ? (isWin ? '#fde047' : '#fca5a5') : '#ffffff';
+        p.font = '900 28px ui-monospace, monospace';
+        p.fillText(val, bx + 152, by + 70);
       });
 
       // Exaggerated Quote Box
-      p.fillStyle = 'rgba(250, 204, 21, 0.1)';
+      p.fillStyle = isWin ? 'rgba(250, 204, 21, 0.1)' : 'rgba(248, 113, 113, 0.12)';
       p.beginPath();
-      p.roundRect(48, 728, 624, 88, 14);
+      p.roundRect(48, 678, 624, 84, 14);
       p.fill();
-      p.fillStyle = '#fef3c7';
-      p.font = '700 20px system-ui, sans-serif';
-      wrapPosterText(p, info.awardQuote, 360, 764, 580, 30);
+      p.fillStyle = isWin ? '#fef3c7' : '#fee2e2';
+      p.font = '700 19px system-ui, sans-serif';
+      wrapPosterText(p, info.awardQuote, 360, 712, 580, 28);
 
-      // Bottom Taunt Footer
-      p.fillStyle = '#facc15';
-      p.font = '900 23px system-ui, sans-serif';
-      wrapPosterText(p, '「我用這台車把對手甩到不見車尾燈，你敢點連結來破我的紀錄嗎？」', 360, 862, 620, 32);
+      // Viral QR Code + Room Code Footer Card
+      p.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      p.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+      p.lineWidth = 2;
+      p.beginPath();
+      p.roundRect(48, 782, 624, 152, 16);
+      p.fill();
+      p.stroke();
 
+      const qrUrl = info.shareUrl || window.location.origin + window.location.pathname;
+      drawQrOnCanvas(p, qrUrl, 66, 796, 124);
+
+      p.textAlign = 'left';
+      p.fillStyle = '#fde047';
+      p.font = '900 22px system-ui, sans-serif';
+      p.fillText(isWin ? '🔥 敢不敢來破我的紀錄？' : '🆘 誰來幫我把電腦電爆！', 210, 828);
+
+      if (info.pkCode) {
+        p.fillStyle = '#7dd3fc';
+        p.font = '900 24px ui-monospace, monospace';
+        p.fillText(`PK 賽道碼：#${info.pkCode}`, 210, 866);
+      } else {
+        p.fillStyle = '#7dd3fc';
+        p.font = '800 19px system-ui, sans-serif';
+        p.fillText('📱 掃描左側 QR Code 直接開戰', 210, 866);
+      }
+
+      p.fillStyle = '#cbd5e1';
+      p.font = '700 16px system-ui, sans-serif';
+      p.fillText('極速心算賽車 • 免費免下載即開即飆', 210, 904);
+
+      p.textAlign = 'center';
       p.fillStyle = 'rgba(148, 163, 184, 0.75)';
-      p.font = '700 15px ui-monospace, monospace';
-      p.fillText(`MATH TURBO RUSH • ${info.carSpec.name.toUpperCase()}`, 360, 926);
+      p.font = '700 14px ui-monospace, monospace';
+      p.fillText(`MATH TURBO RUSH • ${info.carSpec.name}`, 360, 964);
 
       return pCanvas.toDataURL('image/png');
     }
@@ -2435,29 +2716,32 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const isTop = idx === 0;
         const isMe = r.name === myName;
         const rankStr = isTop ? '👑' : `#${idx + 1}`;
+        const stageText = r.uncleared ? `挑戰 S${r.stage}` : `已破 S${r.stage}`;
         return `
           <div class="room-row ${isTop ? 'top1' : ''} ${isMe ? 'me' : ''}">
             <span class="room-rank">${rankStr}</span>
             <span class="room-name">${escapeHtml(r.name)}${isMe ? ' (你)' : ''}</span>
-            <span class="room-stage">Stage ${r.stage}</span>
+            <span class="room-stage">${stageText}</span>
             <span class="room-time">${r.time.toFixed(1)}s</span>
           </div>
         `;
       }).join('');
     }
 
-    function upsertRoomRecord(name, stage, totalTimeSec) {
-      const cleanName = String(name || 'Racer #1').trim().slice(0, 12) || 'Racer #1';
+    function upsertRoomRecord(name, stage, totalTimeSec, uncleared = false) {
+      const cleanName = String(name || '極速菜鳥').trim().slice(0, 12) || '極速菜鳥';
       const cleanStage = Math.max(1, Math.min(10, parseInt(stage, 10) || 1));
       const cleanTime = Math.max(1, Number((Number(totalTimeSec) || 30).toFixed(1)));
       const idx = roomLeaderboard.findIndex((r) => r.name === cleanName);
       if (idx >= 0) {
         const prev = roomLeaderboard[idx];
-        if (cleanStage > prev.stage || (cleanStage === prev.stage && cleanTime < prev.time)) {
-          roomLeaderboard[idx] = { name: cleanName, stage: cleanStage, time: cleanTime };
+        const prevCleared = !prev.uncleared;
+        const nowCleared = !uncleared;
+        if ((nowCleared && !prevCleared) || (nowCleared === prevCleared && (cleanStage > prev.stage || (cleanStage === prev.stage && cleanTime < prev.time)))) {
+          roomLeaderboard[idx] = { name: cleanName, stage: cleanStage, time: cleanTime, uncleared };
         }
       } else {
-        roomLeaderboard.push({ name: cleanName, stage: cleanStage, time: cleanTime });
+        roomLeaderboard.push({ name: cleanName, stage: cleanStage, time: cleanTime, uncleared });
       }
       sortRoomBoard(roomLeaderboard);
       if (roomLeaderboard.length > 20) roomLeaderboard.length = 20;
@@ -2475,9 +2759,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         }
       }
       if (maxCleared > 0) {
-        return { stage: maxCleared, time: Number(sumBest.toFixed(1)) };
+        return { stage: maxCleared, time: Number(sumBest.toFixed(1)), uncleared: false };
       }
-      return { stage: currentStageId, time: Number(currentRaceSec.toFixed(1)) };
+      return { stage: currentStageId, time: Number(currentRaceSec.toFixed(1)), uncleared: true };
     }
 
     function getClientId() {
@@ -2505,6 +2789,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }) || null;
     }
 
+    const FUNNY_RACER_NAMES = [
+      '秋名山心算王', '九九乘法暴君', '不踩煞車的貓', '手速過熱中',
+      '計算機殺手', '氮氣噴太猛', '數學老師驕傲', '漂移小精靈',
+      '極速小籠包', '超車不眨眼', '算術鬼才', '尾燈看不到'
+    ];
+
     function openNameModal(prefill = true, isRoomKickIn = false, duplicateMsg = '') {
       ui.lineUaHint.classList.toggle('visible', isLineInAppBrowser());
       if (duplicateMsg) {
@@ -2519,8 +2809,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           ? `準備挑戰「${activePkTrack.name}」！請輸入不重複的暱稱開戰！`
           : '已載入好友排行榜！輸入你的暱稱即可挑戰冠軍幽靈車！';
       } else {
-        ui.nameModalTitle.textContent = 'DRIVER REGISTRATION';
-        ui.nameModalDesc.textContent = 'Pick a cute racer nickname (max 12 chars) for your car tag & trophy card!';
+        ui.nameModalTitle.textContent = '🏎️ 車手登錄';
+        ui.nameModalDesc.textContent = '取個響亮的賽車代號（最多 12 字），會印在車頂與戰報海報上！';
       }
       ui.playerNameInput.value = prefill ? (progress.playerName || '') : '';
       ui.nameModal.classList.add('active');
@@ -2531,7 +2821,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.unlock();
       SoundFX.click();
       const raw = (ui.playerNameInput.value || '').trim().slice(0, 12);
-      const finalName = raw.length > 0 ? raw : 'Racer #1';
+      const finalName = raw.length > 0 ? raw : '極速菜鳥';
       const dup = findDuplicateNameEntry(finalName);
       if (dup) {
         SoundFX.stall();
@@ -2681,6 +2971,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         : `✅ 賽道建立成功${res.isLocal ? '（本機模擬）' : ''}！請按下方按鈕複製網址或傳 LINE`;
       ui.pkCreatedPanel.classList.add('visible');
       ui.confirmCreateTrackBtn.textContent = '✅ 已建立（可再建新局）';
+      if (ui.cancelCreateTrackBtn) ui.cancelCreateTrackBtn.textContent = '關閉';
+      if (typeof lastPosterInfo === 'object' && lastPosterInfo) {
+        lastPosterInfo.shareUrl = trackUrl;
+        lastPosterInfo.pkCode = res.track.code;
+        lastPosterDataUrl = generateTauntPoster(lastPosterInfo);
+        if (ui.posterImg) ui.posterImg.src = lastPosterDataUrl;
+      }
       SoundFX.unlockSound();
     }
 
@@ -2968,7 +3265,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         card.innerHTML = `
           <div class="stage-accent-bar" style="background:${st.theme.accent}"></div>
           <div class="stage-top-row">
-            <span class="stage-num">STAGE ${st.id}</span>
+            <span class="stage-num">第 ${st.id} 關</span>
             <span class="stage-status">${statusIcon}</span>
           </div>
           <div class="stage-name">${st.name}</div>
@@ -2990,25 +3287,25 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       });
 
       const car = getSelectedCarSpec();
-      ui.briefStageTitle.textContent = `STAGE ${currentStage.id}: ${currentStage.name.toUpperCase()} (${currentStage.lengthM.toLocaleString()}m)`;
+      ui.briefStageTitle.textContent = `第 ${currentStage.id} 關：${currentStage.name} (${currentStage.lengthM.toLocaleString()}m)`;
       ui.briefStageDesc.textContent = currentStage.desc;
       ui.briefCarDot.style.background = car.bodyColor;
       ui.briefCarName.textContent = car.name;
-      ui.startStageBtn.textContent = `START STAGE ${currentStage.id}`;
+      ui.startStageBtn.textContent = `開始第 ${currentStage.id} 關 🏁`;
     }
 
     function renderGarage() {
       syncPlayerNameUI();
       ui.garageCoinsPill.textContent = `🪙 ${progress.coins.toLocaleString()}`;
-      ui.garageRaceBtn.textContent = `START STAGE ${selectedStageId}`;
+      ui.garageRaceBtn.textContent = `出戰第 ${selectedStageId} 關 🏁`;
 
       ui.carsGrid.innerHTML = '';
       CAR_CATALOG.forEach((car) => {
         const card = document.createElement('div');
         card.className = 'car-card' + (car.id === progress.selectedCarId ? ' selected' : '') + (car.locked ? ' locked' : '');
         card.innerHTML = `
-          <span class="selected-tag">SELECTED</span>
-          ${car.locked ? '<span class="locked-tag">🔒 AD UNLOCK</span>' : ''}
+          <span class="selected-tag">已裝備</span>
+          ${car.locked ? '<span class="locked-tag">🔒 廣告解鎖</span>' : ''}
           <canvas class="car-preview-canvas" width="96" height="128"></canvas>
           <div class="car-name">${car.name}</div>
           <div class="car-role" style="color:${car.roleColor}">${car.role}</div>
@@ -3049,7 +3346,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           <div class="upg-desc">${def.desc}</div>
           <div class="upg-pips">${pips}</div>
           <button class="btn-upg" type="button" ${!canAfford ? 'disabled' : ''}>
-            ${isMax ? 'MAXED OUT ✓' : `UPGRADE • 🪙 ${cost}`}
+            ${isMax ? '已滿級 ✓' : `升級 • 🪙 ${cost}`}
           </button>
         `;
         el.querySelector('.btn-upg').addEventListener('click', () => {
@@ -3284,7 +3581,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         finishTimeSec: null, swayPhase: idx * 2.1
       }));
 
-      ui.hudStageLabel.textContent = `STAGE ${currentStage.id} • ${currentStage.name.toUpperCase()}`;
+      ui.hudStageLabel.textContent = `第 ${currentStage.id} 關 • ${currentStage.name}`;
       ui.pinPlayer.style.background = carSpec.bodyColor;
       aiCars.forEach((ai, i) => { ui.pinAis[i].style.background = ai.spec.pinColor; });
 
@@ -3324,15 +3621,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (currentQuestion.tier === 1) {
         ui.mathConsole.classList.add('lv1');
         ui.tierBadge.classList.add('lv1');
-        ui.tierBadge.textContent = 'GEAR 1 • + / −';
+        ui.tierBadge.textContent = '1 檔 • 加減巡航';
       } else if (currentQuestion.tier === 2) {
         ui.mathConsole.classList.add('lv2');
         ui.tierBadge.classList.add('lv2');
-        ui.tierBadge.textContent = 'GEAR 2 • 1.5x TURBO';
+        ui.tierBadge.textContent = '2 檔 • 1.5倍渦輪';
       } else {
         ui.mathConsole.classList.add('lv3');
         ui.tierBadge.classList.add('lv3');
-        ui.tierBadge.textContent = 'GEAR 3 • MEGA NITRO';
+        ui.tierBadge.textContent = '3 檔 • 超級氮氣';
       }
 
       ui.answerBtns.forEach((btn, idx) => {
@@ -3366,7 +3663,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           activeHazard.dodged = true;
           ui.hazardAlert.classList.remove('visible');
           player.speedKmh += 24;
-          spawnFloatingText('🚧 DODGED! +24 KM/H', '#4ade80', 20, -108);
+          spawnFloatingText('🚧 閃避成功！+24 KM/H', '#4ade80', 20, -108);
         }
 
         // Charge Power-Up (every 4 correct answers)
@@ -3398,9 +3695,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         SoundFX.correct(currentQuestion.tier);
         ui.answerBtns[btnIdx].classList.add('correct');
 
-        const label = currentQuestion.tier === 3 ? 'MEGA NITRO!!' : currentQuestion.tier === 2 ? '1.5x TURBO!' : '+BOOST';
+        const label = currentQuestion.tier === 3 ? '超級氮氣暴衝！' : currentQuestion.tier === 2 ? '1.5倍渦輪加速！' : '加速！';
         const color = currentQuestion.tier === 3 ? '#f0abfc' : currentQuestion.tier === 2 ? '#fde047' : '#7dd3fc';
-        spawnFloatingText(label, color, currentQuestion.tier === 3 ? 29 : 21, -40);
+        spawnFloatingText(label, color, currentQuestion.tier === 3 ? 28 : 21, -40);
 
         if (currentQuestion.tier === 3) {
           cameraShake = 10;
@@ -3413,8 +3710,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         if (player.combo > 0 && player.combo % 3 === 0) {
           SoundFX.combo();
-          const upshiftNudge = activeGear < 3 ? ' • SHIFT UP!' : ' +TOP SPEED';
-          spawnFloatingText(`${player.combo}x COMBO!${upshiftNudge}`, '#facc15', 21, -82);
+          const upshiftNudge = activeGear < 3 ? ' • 按空白鍵升檔！' : ' • 極速解放！';
+          spawnFloatingText(`🔥 ${player.combo}連擊！${upshiftNudge}`, '#facc15', 21, -82);
         }
 
         updateGearButtonsUI();
@@ -3434,7 +3731,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           ui.answerBtns[btnIdx].classList.add('wrong');
           const correctIdx = currentQuestion.options.indexOf(currentQuestion.answer);
           if (correctIdx >= 0) ui.answerBtns[correctIdx].classList.add('correct');
-          spawnFloatingText('🛡️ SHIELD BLOCKED!', '#4ade80', 22, -46);
+          spawnFloatingText('🛡️ 護盾成功擋下！', '#4ade80', 22, -46);
           setButtonsEnabled(false);
           setTimeout(() => {
             if (gameState === 'racing') {
@@ -3463,7 +3760,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const correctIdx = currentQuestion.options.indexOf(currentQuestion.answer);
         if (correctIdx >= 0) ui.answerBtns[correctIdx].classList.add('correct');
 
-        spawnFloatingText(currentQuestion.tier === 3 ? 'HEAVY STALL!' : 'ENGINE STALL!', '#f87171', 23, -44);
+        spawnFloatingText(currentQuestion.tier === 3 ? '💥 嚴重熄火！' : '⚠️ 引擎熄火！', '#f87171', 23, -44);
 
         updateGearButtonsUI();
         setButtonsEnabled(false);
@@ -3728,7 +4025,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const beatGhost = ghostCar ? player.finishTimeSec < ghostCar.targetTimeSec : false;
       const showVictoryCelebration = isCleared || beatGhost;
 
-      const award = STAGE_AWARDS[currentStage.id] || STAGE_AWARDS[1];
+      const winAward = STAGE_AWARDS[currentStage.id] || STAGE_AWARDS[1];
+      const defeatAward = DEFEAT_AWARDS[(playerRank + currentStage.id) % DEFEAT_AWARDS.length];
+      const activeAward = showVictoryCelebration ? winAward : defeatAward;
+      const brainGrade = getBrainGrade(prVal, isCleared);
 
       // Coin rewards
       const rankCoinMult = playerRank === 1 ? 1.0 : playerRank === 2 ? 0.65 : playerRank === 3 ? 0.45 : 0.35;
@@ -3767,72 +4067,86 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         if (isGrandChampionWin) {
           ui.resBannerMsg.textContent = `👑 ${playerName} 全破制霸！榮登殿堂級宇宙車神！🏆`;
         } else if (isCleared) {
-          ui.resBannerMsg.textContent = `STAGE ${currentStage.id} CLEAR! 🏆 STAGE ${currentStage.id + 1} 已解鎖`;
+          ui.resBannerMsg.textContent = `第 ${currentStage.id} 關破關！🏆 已解鎖第 ${currentStage.id + 1} 關`;
         } else {
-          ui.resBannerMsg.textContent = `${ordinal(playerRank)} PLACE — 必須奪得第 1 名才能解鎖下一關！（差 ${gapToFirst.toFixed(2)}s）`;
+          ui.resBannerMsg.textContent = `第 ${playerRank} 名 — 必須奪得第 1 名才能解鎖下一關！（差 ${gapToFirst.toFixed(2)}s）`;
         }
       }
 
-      // Exaggerated Award Title + Taunt Quote + Collapsible Black-Gold Poster + Confetti on Victory!
+      // Auto-update Room Relay Leaderboard with player's latest best cumulative record
+      const myCum = getPlayerCumulativeStats(currentStage.id, player.finishTimeSec);
+      lastRaceCumStats = myCum;
+      const myRoomRank = upsertRoomRecord(playerName, myCum.stage, myCum.time, Boolean(myCum.uncleared));
+      renderRoomBoard();
+
+      const roomShareUrl = buildRoomShareUrl(roomLeaderboard);
+      const currentPkShareUrl = activePkTrack ? buildTrackUrl(activePkTrack.code) : roomShareUrl;
+
+      // Exaggerated Award Title + Taunt Quote + Poster (Available for ALL finishes!)
       ui.posterWrap.classList.remove('visible');
       ui.togglePosterBtn.classList.remove('active');
       ui.standingsWrap.classList.remove('visible');
       ui.toggleStandingsBtn.classList.remove('active');
       ui.toggleStandingsBtn.textContent = activePkTrack ? '📊 賽道排行榜' : '📊 本場單局名次';
+
+      ui.awardTauntBox.classList.add('visible');
+      ui.awardTitleText.textContent = activeAward.title;
+      ui.awardQuoteText.textContent = activeAward.quote;
+
+      lastPosterInfo = {
+        isWin: showVictoryCelebration,
+        playerName,
+        stageId: currentStage.id,
+        rankText: `第 ${playerRank} 名`,
+        grade: brainGrade.grade,
+        awardTitle: activeAward.title,
+        awardQuote: activeAward.quote,
+        carSpec: player.spec,
+        timeStr: finishTimeStr,
+        avgStr,
+        maxCombo: player.bestCombo,
+        prStr,
+        shareUrl: currentPkShareUrl,
+        pkCode: activePkTrack ? activePkTrack.code : ''
+      };
+      lastPosterDataUrl = generateTauntPoster(lastPosterInfo);
+      ui.posterImg.src = lastPosterDataUrl;
+      ui.togglePosterBtn.style.display = 'inline-block';
+      ui.togglePosterBtn.textContent = showVictoryCelebration ? '🖼️ 查看戰報海報 (含QR碼)' : '🖼️ 查看翻車求救海報';
+      ui.savePosterBtn.style.display = 'block';
+      if (ui.webShareBtn) {
+        ui.webShareBtn.style.display = (typeof navigator.share === 'function') ? 'block' : 'none';
+      }
+
       if (showVictoryCelebration) {
-        ui.awardTauntBox.classList.add('visible');
-        ui.awardTitleText.textContent = award.title;
-        ui.awardQuoteText.textContent = award.quote;
-        lastPosterDataUrl = generateTauntPoster({
-          playerName,
-          stageId: currentStage.id,
-          awardTitle: award.title,
-          awardQuote: award.quote,
-          carSpec: player.spec,
-          timeStr: finishTimeStr,
-          avgStr,
-          maxCombo: player.bestCombo,
-          prStr
-        });
-        ui.posterImg.src = lastPosterDataUrl;
-        ui.togglePosterBtn.style.display = 'inline-block';
-        ui.togglePosterBtn.textContent = '🖼️ 查看炫耀海報';
-        ui.savePosterBtn.style.display = 'block';
         startCelebration();
       } else {
-        ui.awardTauntBox.classList.remove('visible');
-        ui.togglePosterBtn.style.display = 'none';
-        ui.savePosterBtn.style.display = 'none';
-        lastPosterDataUrl = '';
         stopCelebration();
       }
 
       const ord = ordinal(playerRank);
       const medal = isGrandChampionWin ? ' 👑' : playerRank === 1 ? ' 🏆' : playerRank === 2 ? ' 🥈' : playerRank === 3 ? ' 🥉' : '';
-      const rankLabel = `${ord} PLACE${medal}`;
+      const rankLabel = `${ord}${medal}`;
 
+      if (ui.resBrainGrade) {
+        ui.resBrainGrade.textContent = brainGrade.grade;
+        ui.resBrainGrade.className = 'brain-grade-badge ' + brainGrade.cls;
+      }
       ui.resRankTitle.textContent = rankLabel;
       ui.resRankTitle.style.color = playerRank === 1 ? '#facc15' : playerRank === 2 ? '#e2e8f0' : playerRank === 3 ? '#fb923c' : '#94a3b8';
-      ui.resStageSub.textContent = `DRIVER: ${playerName} • STAGE ${currentStage.id}: ${currentStage.name.toUpperCase()} (${trackLen.toLocaleString()}m)`;
+      ui.resStageSub.textContent = `車手：${playerName} • 第 ${currentStage.id} 關：${currentStage.name} (${trackLen.toLocaleString()}m)`;
       ui.resCarDot.style.background = player.spec.bodyColor;
       ui.resCarName.textContent = player.spec.name;
 
       ui.resTime.textContent = `${finishTimeStr}s`;
       ui.resTopSpeed.textContent = `${avgStr}s`;
       ui.resAccuracy.textContent = `${accuracy}%`;
-      ui.resMaxCombo.textContent = `${player.bestCombo}x`;
+      ui.resMaxCombo.textContent = `${player.bestCombo} 連擊`;
       ui.resPercentileText.textContent = `超越全球 ${prStr}% 的人類大腦`;
       ui.resPercentileFill.style.width = '0%';
-      ui.resCoinsEarned.textContent = `+${coinsEarned} COINS EARNED 🪙 (WALLET: ${progress.coins.toLocaleString()})`;
-
-      // Auto-update Room Relay Leaderboard with player's latest best cumulative record
-      const myCum = getPlayerCumulativeStats(currentStage.id, player.finishTimeSec);
-      lastRaceCumStats = myCum;
-      const myRoomRank = upsertRoomRecord(playerName, myCum.stage, myCum.time);
-      renderRoomBoard();
+      ui.resCoinsEarned.textContent = `+${coinsEarned} 金幣入手 🪙（錢包：${progress.coins.toLocaleString()}）`;
 
       // Viral Relay Room Leaderboard Share URL (?room=...) OR Active PK Track Share URL (?track=...)
-      const roomShareUrl = buildRoomShareUrl(roomLeaderboard);
       const topLeader = roomLeaderboard[0] || { name: playerName, stage: myCum.stage, time: myCum.time };
       const myRec = roomLeaderboard.find((r) => r.name === playerName) || myCum;
       if (activePkTrack) {
@@ -3898,9 +4212,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.pkSubmitStatus.className = 'pk-submit-status';
         lastShareUrl = roomShareUrl;
         if (ghostCar && beatGhost && !ghostCar.isRoomLeader) {
-          lastShareText = `⚔️🔥 復仇成功！我（${playerName}）剛剛在《算術賽車》第 ${currentStage.id} 關用 ${finishTimeStr}s（超越全球 ${prStr}% 人類）直接把 ${ghostCar.name} 甩到不見車尾燈！\n🏆 目前 Room 霸主：👑 ${topLeader.name}（Stage ${topLeader.stage}｜${topLeader.time.toFixed(1)}s）\n點連結進來踢館洗榜 👉 ${roomShareUrl}`;
+          lastShareText = `⚔️🔥 復仇成功！我（${playerName}）剛剛在《極速心算賽車》第 ${currentStage.id} 關用 ${finishTimeStr}s（超越全球 ${prStr}% 人類）直接把 ${ghostCar.name} 甩到不見車尾燈！\n🏆 目前霸主：👑 ${topLeader.name}（Stage ${topLeader.stage}｜${topLeader.time.toFixed(1)}s）\n點連結進來踢館洗榜 👉 ${roomShareUrl}`;
         } else {
-          lastShareText = `🏆🔥《算術賽車》好友 Room 排行榜洗榜戰帖！\n👑 目前霸主：${topLeader.name}（Stage ${topLeader.stage}｜${topLeader.time.toFixed(1)}s）\n🏎️💨 我（${playerName}）剛衝上第 ${myRoomRank} 名（Stage ${myRec.stage}｜${myRec.time.toFixed(1)}s，超越全球 ${prStr}% 人類）拿到${award.title}！\n群組裡誰敢點連結進來踢館？破不了的請喝飲料 👉 ${roomShareUrl}`;
+          lastShareText = `🏆🔥《極速心算賽車》好友戰績榜洗榜戰帖！\n👑 目前霸主：${topLeader.name}（Stage ${topLeader.stage}｜${topLeader.time.toFixed(1)}s）\n🏎️💨 我（${playerName}）剛衝上第 ${myRoomRank} 名（Stage ${myRec.stage}｜${myRec.time.toFixed(1)}s，超越全球 ${prStr}% 人類）獲得${activeAward.title}！\n群組裡誰敢點連結進來踢館？破不了的請喝飲料 👉 ${roomShareUrl}`;
         }
       }
       resetShareButtonState();
@@ -3912,7 +4226,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             ui.standingsCaption.textContent = `🏆 「${activePkTrack.name}」賽道排行榜（僅真人玩家｜關卡高優先 → 累計秒數少勝）`;
           }
           if (ui.standingsTheadRow) {
-            ui.standingsTheadRow.innerHTML = '<th>Pos</th><th>車手</th><th>關卡</th><th>累計秒數</th>';
+            ui.standingsTheadRow.innerHTML = '<th>名次</th><th>車手</th><th>已破關卡</th><th>累計秒數</th>';
           }
           if (pkBoard.length === 0) {
             ui.resStandingsBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8;">尚無真人車手紀錄</td></tr>';
@@ -3924,8 +4238,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             return `
             <tr class="${isMe ? 'player-row' : ''}">
               <td>${ordinal(idx + 1)}</td>
-              <td>${escapeHtml(r.name)}${isMe ? ' (YOU)' : ''}</td>
-              <td style="font-family:var(--font-mono)">Stage ${r.stage}</td>
+              <td>${escapeHtml(r.name)}${isMe ? ' (你)' : ''}</td>
+              <td style="font-family:var(--font-mono)">第 ${r.stage} 關</td>
               <td style="font-family:var(--font-mono)">${Number(r.time).toFixed(1)}s</td>
             </tr>
           `;
@@ -3937,24 +4251,21 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           ui.standingsCaption.textContent = '⏱️ 本場單局對戰成績';
         }
         if (ui.standingsTheadRow) {
-          ui.standingsTheadRow.innerHTML = '<th>Pos</th><th>Racer</th><th>Car</th><th>關卡</th><th>Time</th>';
+          ui.standingsTheadRow.innerHTML = '<th>名次</th><th>車手</th><th>車款</th><th>狀態</th><th>秒數</th>';
         }
-        let playerClearedStage = 0;
-        for (let s = 1; s <= 10; s++) {
-          if (typeof progress.stageBest[String(s)] === 'number') playerClearedStage = s;
-        }
-        const playerStageLabel = playerClearedStage > 0 ? `Stage ${playerClearedStage}` : '未過關';
+        const playerStatusLabel = isCleared ? '🏆 破關' : '💨 未過關';
 
         ui.resStandingsBody.innerHTML = racersList.map((r, idx) => {
-          const stageCell = r.isPlayer
-            ? playerStageLabel
-            : `Stage ${r.isGhost ? (r.stageNum || currentStage.id) : currentStage.id}`;
+          const cleanName = r.isPlayer ? `${escapeHtml(playerName)} (你)` : escapeHtml(r.name);
+          const statusCell = r.isPlayer
+            ? playerStatusLabel
+            : r.isGhost ? '👻 殘影紀錄' : '🏁 完賽';
           return `
           <tr class="${r.isPlayer ? 'player-row' : ''}">
             <td>${ordinal(idx + 1)}</td>
-            <td>${r.name}</td>
-            <td>${r.carName}</td>
-            <td style="font-family:var(--font-mono)">${stageCell}</td>
+            <td>${cleanName}</td>
+            <td>${escapeHtml(r.carName)}</td>
+            <td style="font-family:var(--font-mono)">${statusCell}</td>
             <td style="font-family:var(--font-mono)">${r.timeSec.toFixed(2)}s</td>
           </tr>
         `;
@@ -3976,14 +4287,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
         nextBtn.className = 'btn-primary';
-        nextBtn.textContent = `NEXT STAGE ${currentStage.id + 1} ➔`;
+        nextBtn.textContent = `挑戰第 ${currentStage.id + 1} 關 ➔`;
         nextBtn.addEventListener('click', () => { activeChallenge = null; startRace(currentStage.id + 1); });
         ui.resultActions.appendChild(nextBtn);
       } else {
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
         retryBtn.className = 'btn-primary';
-        retryBtn.textContent = isGrandChampionWin ? 'REPLAY STAGE 10 🏆' : 'RETRY STAGE 🔄';
+        retryBtn.textContent = isGrandChampionWin ? '重溫第 10 關 🏆' : '再戰本關 🔄';
         retryBtn.addEventListener('click', () => startRace(currentStage.id));
         ui.resultActions.appendChild(retryBtn);
       }
@@ -4007,7 +4318,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const garageBtn = document.createElement('button');
       garageBtn.type = 'button';
       garageBtn.className = 'btn-secondary';
-      garageBtn.textContent = 'GARAGE UPGRADE 🔧';
+      garageBtn.textContent = '改裝車庫 🔧';
       garageBtn.addEventListener('click', () => {
         SoundFX.unlock();
         SoundFX.click();
@@ -4022,7 +4333,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const stagesBtn = document.createElement('button');
       stagesBtn.type = 'button';
       stagesBtn.className = 'btn-secondary';
-      stagesBtn.textContent = '10 STAGES 🏁';
+      stagesBtn.textContent = '關卡總覽 🏁';
       stagesBtn.addEventListener('click', () => {
         SoundFX.unlock();
         SoundFX.click();
@@ -4047,7 +4358,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     function resetShareButtonState() {
       if (copyResetTimer) { clearTimeout(copyResetTimer); copyResetTimer = null; }
       ui.shareScoreBtn.classList.remove('copied');
-      ui.shareScoreBtn.textContent = '🔗 複製純網址';
+      ui.shareScoreBtn.textContent = '🔗 複製戰帖網址';
     }
 
     function copyTextToClipboard(text) {
@@ -4079,17 +4390,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       copyTextToClipboard(target).then(() => {
         ui.shareScoreBtn.classList.add('copied');
-        ui.shareScoreBtn.textContent = '✅ 已複製純網址！';
+        ui.shareScoreBtn.textContent = '✅ 已複製戰帖網址！';
         if (copyResetTimer) clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(resetShareButtonState, 2000);
       });
     }
 
     function ordinal(n) {
-      if (n === 1) return '1ST';
-      if (n === 2) return '2ND';
-      if (n === 3) return '3RD';
-      return `${n}TH`;
+      return `第 ${n} 名`;
     }
 
     function getCurrentRank() {
@@ -4112,6 +4420,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       });
       if (ghostCar) {
         ui.pinGhost.style.left = `${Math.min(100, Math.max(0, (ghostCar.distM / trackLen) * 100))}%`;
+        if (ui.hudGhostGap) {
+          const diffM = Math.round(player.distM - ghostCar.distM);
+          ui.hudGhostGap.className = 'ghost-gap-pill visible ' + (diffM >= 0 ? 'ahead' : 'behind');
+          ui.hudGhostGap.textContent = diffM >= 0
+            ? `👻 領先 ${ghostCar.name} +${diffM}m`
+            : `👻 落後 ${ghostCar.name} ${diffM}m`;
+        }
+      } else if (ui.hudGhostGap) {
+        ui.hudGhostGap.className = 'ghost-gap-pill';
       }
 
       const rank = getCurrentRank();
@@ -4119,7 +4436,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.hudRank.style.color = rank === 1 ? '#facc15' : rank === 2 ? '#e2e8f0' : rank === 3 ? '#fb923c' : '#f87171';
 
       const kmh = Math.round(player.speedKmh);
-      ui.hudSpeed.textContent = `SPEED: ${kmh} KM/H`;
+      ui.hudSpeed.textContent = `時速 ${kmh} KM/H`;
       ui.hudSpeed.className = 'speed-val' + (
         player.stallTimer > 0 ? ' stall'
         : player.flameTier === 3 && player.flameTimer > 0 ? ' mega'
@@ -4129,7 +4446,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       if (player.combo >= 3) {
         ui.hudCombo.classList.add('visible');
-        ui.hudCombo.textContent = `🔥 ${player.combo}x COMBO`;
+        ui.hudCombo.textContent = `🔥 ${player.combo}連擊`;
       } else {
         ui.hudCombo.classList.remove('visible');
       }
@@ -4137,13 +4454,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const graceFrac = Math.max(0, Math.min(1, 1 - player.timeSinceAnswer / 1.5));
       ui.throttleFill.style.width = `${Math.round(graceFrac * 100)}%`;
       if (player.stallTimer > 0) {
-        ui.throttleLabel.textContent = 'STALLED';
+        ui.throttleLabel.textContent = '熄火!';
         ui.throttleFill.style.background = '#ef4444';
       } else if (graceFrac <= 0.02) {
-        ui.throttleLabel.textContent = 'COASTING';
+        ui.throttleLabel.textContent = '滑行中';
         ui.throttleFill.style.background = '#f97316';
       } else {
-        ui.throttleLabel.textContent = 'THROTTLE';
+        ui.throttleLabel.textContent = '油門';
         ui.throttleFill.style.background = graceFrac > 0.35 ? '#22c55e' : '#facc15';
       }
     }
@@ -4586,11 +4903,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       floatingTexts.forEach((f) => {
         ctx.save();
-        ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
+        ctx.globalAlpha = Math.max(0, Math.min(1, (f.life / f.maxLife) * 1.35));
         ctx.font = `900 ${f.size}px system-ui, sans-serif`;
         ctx.textAlign = 'center';
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+        const tw = ctx.measureText(f.text).width;
+        const padX = 12, pillH = f.size + 12;
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
+        ctx.beginPath();
+        ctx.roundRect(f.x - tw / 2 - padX, f.y - f.size + 2, tw + padX * 2, pillH, pillH / 2);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(2, 6, 23, 0.95)';
         ctx.strokeText(f.text, f.x, f.y);
         ctx.fillStyle = f.color;
         ctx.fillText(f.text, f.x, f.y);
@@ -4676,17 +4999,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.unlock();
       if (!ui.resetProgressBtn.classList.contains('confirming')) {
         ui.resetProgressBtn.classList.add('confirming');
-        ui.resetProgressBtn.textContent = 'Tap again to confirm Reset';
+        ui.resetProgressBtn.textContent = '再按一次確認重置！';
         if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
         resetConfirmTimer = setTimeout(() => {
           ui.resetProgressBtn.classList.remove('confirming');
-          ui.resetProgressBtn.textContent = 'Reset Progress';
+          ui.resetProgressBtn.textContent = '重置紀錄';
         }, 3000);
         return;
       }
       if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
       ui.resetProgressBtn.classList.remove('confirming');
-      ui.resetProgressBtn.textContent = 'Reset Progress';
+      ui.resetProgressBtn.textContent = '重置紀錄';
       ['mtr_player_name', 'mtr_unlocked_stage', 'mtr_stage_best', 'mtr_coins', 'mtr_upgrades', 'mtr_selected_car', 'mtr_proto_unlocked'].forEach((k) => SafeStorage.remove(k));
       CAR_CATALOG.find((c) => c.id === 'prototype').locked = true;
       progress = { playerName: '', unlockedStage: 1, stageBest: {}, coins: 0, upgrades: { engine: 0, turbo: 0, grip: 0 }, selectedCarId: 'blaze' };
@@ -4854,7 +5177,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       const open = ui.posterWrap.classList.toggle('visible');
       ui.togglePosterBtn.classList.toggle('active', open);
-      ui.togglePosterBtn.textContent = open ? '🖼️ 收起炫耀海報' : '🖼️ 查看炫耀海報';
+      ui.togglePosterBtn.textContent = open ? '🖼️ 收起戰報海報' : '🖼️ 查看戰報海報 (含QR碼)';
     });
 
     ui.toggleStandingsBtn.addEventListener('click', () => {
@@ -4878,6 +5201,57 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       a.click();
       document.body.removeChild(a);
     });
+
+    if (ui.webShareBtn) {
+      ui.webShareBtn.addEventListener('click', async () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        if (typeof navigator.share !== 'function') return;
+        try {
+          const shareData = {
+            title: '極速心算賽車 Math Turbo Rush',
+            text: lastShareText || '來跟我 PK 心算賽車！看誰先破關！',
+            url: lastShareUrl || window.location.href
+          };
+          if (lastPosterDataUrl && typeof navigator.canShare === 'function') {
+            const resp = await fetch(lastPosterDataUrl);
+            const blob = await resp.blob();
+            const file = new File([blob], `MathTurboRush_Stage${currentStage.id}.png`, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              shareData.files = [file];
+            }
+          }
+          await navigator.share(shareData);
+        } catch (e) {}
+      });
+    }
+
+    if (ui.rollPlayerNameBtn) {
+      ui.rollPlayerNameBtn.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        const cur = (ui.playerNameInput.value || '').trim();
+        const pool = FUNNY_RACER_NAMES.filter((n) => n !== cur);
+        ui.playerNameInput.value = pool[Math.floor(Math.random() * pool.length)] || FUNNY_RACER_NAMES[0];
+      });
+    }
+
+    if (ui.pkQuickJoinBtn && ui.pkQuickCodeInput) {
+      const doQuickJoin = () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        const code = (ui.pkQuickCodeInput.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!code || code.length < 4) {
+          ui.pkQuickCodeInput.focus();
+          return;
+        }
+        enterPkLobby(code, true);
+      };
+      ui.pkQuickJoinBtn.addEventListener('click', doQuickJoin);
+      ui.pkQuickCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') doQuickJoin();
+      });
+    }
 
     ui.acceptChallengeBtn.addEventListener('click', () => {
       SoundFX.unlock();
