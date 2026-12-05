@@ -624,6 +624,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
                 <th>Pos</th>
                 <th>Racer</th>
                 <th>Car</th>
+                <th>關卡</th>
                 <th>Time</th>
               </tr>
             </thead>
@@ -3170,6 +3171,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ghostCar = {
           name: leader.name,
           isRoomLeader: true,
+          leaderStage: leader.stage,
           targetTimeSec: Number(estStageTime.toFixed(1)),
           spec: CAR_CATALOG[3], // Dreamy Unicorn Rocket crown champion look
           laneIndex: 2,
@@ -3618,9 +3620,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           estTime = raceElapsedSec + remM / avgSpeedMs;
         }
         return {
-          name: r.isPlayer ? `${playerName} (YOU)` : r.name,
+          name: r.isPlayer ? `${playerName} (YOU)` : `${r.name} (電腦)`,
           carName: r.isPlayer ? r.spec.name : r.carName,
           isPlayer: r.isPlayer,
+          isGhost: false,
           timeSec: estTime
         };
       });
@@ -3630,6 +3633,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           name: ghostCar.isRoomLeader ? `👑 ${ghostCar.name} (紀錄保持人)` : `👻 ${ghostCar.name} (Ghost)`,
           carName: ghostCar.spec.name,
           isPlayer: false,
+          isGhost: true,
+          stageNum: ghostCar.leaderStage || currentStage.id,
           timeSec: ghostCar.targetTimeSec
         });
       }
@@ -3830,14 +3835,26 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
       resetShareButtonState();
 
-      ui.resStandingsBody.innerHTML = allRacers.map((r, idx) => `
+      let playerClearedStage = 0;
+      for (let s = 1; s <= 10; s++) {
+        if (typeof progress.stageBest[String(s)] === 'number') playerClearedStage = s;
+      }
+      const playerStageLabel = playerClearedStage > 0 ? `Stage ${playerClearedStage}` : '未過關';
+
+      ui.resStandingsBody.innerHTML = allRacers.map((r, idx) => {
+        const stageCell = r.isPlayer
+          ? playerStageLabel
+          : `Stage ${r.isGhost ? (r.stageNum || currentStage.id) : currentStage.id}`;
+        return `
         <tr class="${r.isPlayer ? 'player-row' : ''}">
           <td>${ordinal(idx + 1)}</td>
           <td>${r.name}</td>
           <td>${r.carName}</td>
+          <td style="font-family:var(--font-mono)">${stageCell}</td>
           <td style="font-family:var(--font-mono)">${r.timeSec.toFixed(2)}s</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       // Action Buttons
       ui.resultActions.innerHTML = '';
