@@ -259,17 +259,29 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .challenge-stats { background: rgba(39, 39, 42, 0.85); border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; color: #f8fafc; line-height: 1.6; }
 .challenge-taunt { font-size: 13px; font-weight: 700; color: #fca5a5; margin-bottom: 16px; line-height: 1.45; }
 @media (max-width: 780px) {
-.stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-.stage-card { min-height: 78px; padding: 8px 9px; }
-.stage-name { font-size: 12px; margin-bottom: 3px; }
+.brand-sub { display: none; }
+.top-bar-header { margin-bottom: 8px; }
+.stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.stage-card { min-height: 64px; padding: 7px 8px; }
+.stage-name { font-size: 12px; margin-bottom: 2px; }
+.stage-brief-bar { padding: 8px 10px; margin-bottom: 10px; gap: 6px; }
+.brief-desc { display: none; }
+.stage-footer-row span { display: none; }
 .cars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .upgrades-grid { grid-template-columns: 1fr; gap: 8px; }
 .score-metrics-grid { grid-template-columns: repeat(2, 1fr); }
 .key-hint, .shift-shortcut-hint { display: none; }
+.gear-btn { flex-direction: row; gap: 4px; padding: 6px 4px; }
+.gear-btn .gear-sub { margin-top: 0; font-size: 9px; }
 .ans-btn { min-height: 46px; }
 .rank-badge { font-size: 16px; }
 .speed-val { font-size: 13.5px; }
 }
+.result-detail-toggles { display: flex; gap: 8px; margin-bottom: 10px; }
+.btn-detail-toggle { flex: 1; background: rgba(30, 41, 59, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 11px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.btn-detail-toggle.active { background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.65); color: #fde047; }
+.standings-wrap { display: none; margin-bottom: 10px; }
+.standings-wrap.visible { display: block; }
 @media (max-height: 620px) and (orientation: landscape) {
 .stage-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .stage-card { min-height: 68px; padding: 6px 7px; }
@@ -526,11 +538,6 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           <div class="award-quote" id="award-quote-text">「油門還沒踩到底就贏了，這種程度你們不會要算很久吧？」</div>
         </div>
 
-        <div id="poster-wrap" class="poster-wrap">
-          <img id="poster-img" alt="Champion Taunt Poster" />
-          <div class="poster-tip">📸 iPhone / 手機可直接長按上方海報儲存發 IG / Threads / LINE</div>
-        </div>
-
         <div class="score-card">
           <div class="score-card-stripe"></div>
           <div class="score-card-top">
@@ -577,20 +584,32 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         <div class="share-actions-stack">
           <button id="create-pk-btn" class="btn-create-pk" type="button">🏁 建立專屬限時 PK 賽道</button>
           <button id="share-score-btn" class="btn-challenge-share" type="button">🔥 複製嗆聲戰帖連結（含最新排行榜）</button>
+        </div>
+
+        <div class="result-detail-toggles">
+          <button id="toggle-poster-btn" class="btn-detail-toggle" type="button" style="display:none;">🖼️ 查看炫耀海報</button>
+          <button id="toggle-standings-btn" class="btn-detail-toggle" type="button">📊 完整名次表</button>
+        </div>
+
+        <div id="poster-wrap" class="poster-wrap">
+          <img id="poster-img" alt="Champion Taunt Poster" />
+          <div class="poster-tip">📸 手機可長按海報儲存分享</div>
           <button id="save-poster-btn" class="btn-save-poster" type="button" style="display:none;">📸 下載黑金炫耀海報 (SAVE PNG)</button>
         </div>
 
-        <table class="standings-table">
-          <thead>
-            <tr>
-              <th>Pos</th>
-              <th>Racer</th>
-              <th>Car</th>
-              <th>Time</th>
-            </tr>
-          </thead>
-          <tbody id="res-standings-body"></tbody>
-        </table>
+        <div id="standings-wrap" class="standings-wrap">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Racer</th>
+                <th>Car</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="res-standings-body"></tbody>
+          </table>
+        </div>
 
         <div class="start-actions" id="result-actions"></div>
       </div>
@@ -656,7 +675,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     <!-- INCOMING URL GHOST CHALLENGE RED-ALERT MODAL -->
     <div id="challenge-modal" role="dialog" aria-modal="true" aria-labelledby="challenge-modal-title">
       <div class="challenge-box">
-        <div class="challenge-alert-pill">⚠️ RED ALERT • 公開下戰書 ⚠️</div>
+        <div class="challenge-alert-pill">⚔️ 好友下戰書 • 限時挑釁 ⚔️</div>
         <div class="challenge-title" id="challenge-modal-title">⚔️ 收到來自 [挑戰者] 的下戰書！</div>
         <div class="challenge-stats" id="challenge-modal-stats"></div>
         <div class="challenge-taunt" id="challenge-modal-taunt"></div>
@@ -2024,6 +2043,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       posterWrap: document.getElementById('poster-wrap'),
       posterImg: document.getElementById('poster-img'),
       savePosterBtn: document.getElementById('save-poster-btn'),
+      togglePosterBtn: document.getElementById('toggle-poster-btn'),
+      toggleStandingsBtn: document.getElementById('toggle-standings-btn'),
+      standingsWrap: document.getElementById('standings-wrap'),
       pinGhost: document.getElementById('pin-ghost'),
       celebrationCanvas: document.getElementById('celebration-canvas'),
       challengeModal: document.getElementById('challenge-modal'),
@@ -2220,7 +2242,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       p.fillStyle = '#ffffff';
       p.font = '900 26px system-ui, sans-serif';
       p.textAlign = 'center';
-      p.fillText(`⚠️ 警告：你已被 ${info.playerName} 公開處刑！`, 360, 66);
+      p.fillText(`🏆 冠軍戰報：${info.playerName} 稱霸本關！`, 360, 66);
 
       // Stage Champion Badge
       p.fillStyle = 'rgba(250, 204, 21, 0.16)';
@@ -3571,7 +3593,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         }
       }
 
-      // Exaggerated Award Title + Taunt Quote + Black-Gold Poster + Confetti on Victory!
+      // Exaggerated Award Title + Taunt Quote + Collapsible Black-Gold Poster + Confetti on Victory!
+      ui.posterWrap.classList.remove('visible');
+      ui.togglePosterBtn.classList.remove('active');
+      ui.standingsWrap.classList.remove('visible');
+      ui.toggleStandingsBtn.classList.remove('active');
+      ui.toggleStandingsBtn.textContent = '📊 完整名次表';
       if (showVictoryCelebration) {
         ui.awardTauntBox.classList.add('visible');
         ui.awardTitleText.textContent = award.title;
@@ -3588,12 +3615,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           prStr
         });
         ui.posterImg.src = lastPosterDataUrl;
-        ui.posterWrap.classList.add('visible');
+        ui.togglePosterBtn.style.display = 'inline-block';
+        ui.togglePosterBtn.textContent = '🖼️ 查看炫耀海報';
         ui.savePosterBtn.style.display = 'block';
         startCelebration();
       } else {
         ui.awardTauntBox.classList.remove('visible');
-        ui.posterWrap.classList.remove('visible');
+        ui.togglePosterBtn.style.display = 'none';
         ui.savePosterBtn.style.display = 'none';
         lastPosterDataUrl = '';
         stopCelebration();
@@ -4541,6 +4569,22 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     });
 
     ui.pkExitSoloBtn.addEventListener('click', exitPkModeToSolo);
+
+    ui.togglePosterBtn.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      const open = ui.posterWrap.classList.toggle('visible');
+      ui.togglePosterBtn.classList.toggle('active', open);
+      ui.togglePosterBtn.textContent = open ? '🖼️ 收起炫耀海報' : '🖼️ 查看炫耀海報';
+    });
+
+    ui.toggleStandingsBtn.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      const open = ui.standingsWrap.classList.toggle('visible');
+      ui.toggleStandingsBtn.classList.toggle('active', open);
+      ui.toggleStandingsBtn.textContent = open ? '📊 收起名次表' : '📊 完整名次表';
+    });
 
     ui.savePosterBtn.addEventListener('click', () => {
       SoundFX.unlock();
