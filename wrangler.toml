@@ -10,4 +10,4 @@ binding = "ASSETS"
 # 並將下方 id 替換為你的實際 KV Namespace ID（或在 Dashboard -> Settings -> Bindings 綁定 TRACK_KV）。
 [[kv_namespaces]]
 binding = "TRACK_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "06ea43afcc4a43ad8c21e963d3d6f362"
