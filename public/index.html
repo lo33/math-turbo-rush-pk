@@ -1998,12 +1998,53 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (ui.pkLobbyRacerName) ui.pkLobbyRacerName.textContent = name;
     }
 
+    function getPkTrackStateKey(code) {
+      return `mtr_pk_state_${String(code || '').trim().toUpperCase()}`;
+    }
+
+    function loadPkTrackState(code) {
+      const raw = SafeStorage.getJSON(getPkTrackStateKey(code), null);
+      if (!raw || typeof raw !== 'object') return null;
+      return {
+        registered: Boolean(raw.registered),
+        playerName: String(raw.playerName || '').trim().slice(0, 12),
+        unlockedStage: Math.max(1, Math.min(10, parseInt(raw.unlockedStage, 10) || 1)),
+        stageBest: (raw.stageBest && typeof raw.stageBest === 'object') ? raw.stageBest : {}
+      };
+    }
+
+    function savePkTrackState(code, stateObj) {
+      if (!code) return;
+      SafeStorage.setJSON(getPkTrackStateKey(code), {
+        registered: Boolean(stateObj.registered),
+        playerName: String(stateObj.playerName || '').trim().slice(0, 12),
+        unlockedStage: Math.max(1, Math.min(10, parseInt(stateObj.unlockedStage, 10) || 1)),
+        stageBest: (stateObj.stageBest && typeof stateObj.stageBest === 'object') ? stateObj.stageBest : {}
+      });
+    }
+
+    function restoreSoloProgress() {
+      progress.playerName = SafeStorage.get('mtr_player_name', '');
+      progress.unlockedStage = Math.max(1, Math.min(10, parseInt(SafeStorage.get('mtr_unlocked_stage', '1'), 10) || 1));
+      progress.stageBest = SafeStorage.getJSON('mtr_stage_best', {});
+      selectedStageId = Math.min(Math.max(1, selectedStageId), progress.unlockedStage);
+    }
+
     function saveProgress() {
-      if (progress.playerName) {
-        try { window.localStorage.setItem('mtr_player_name', progress.playerName); } catch (e) {}
+      if (activePkTrack && activePkTrack.code) {
+        savePkTrackState(activePkTrack.code, {
+          registered: true,
+          playerName: progress.playerName,
+          unlockedStage: progress.unlockedStage,
+          stageBest: progress.stageBest
+        });
+      } else {
+        if (progress.playerName) {
+          try { window.localStorage.setItem('mtr_player_name', progress.playerName); } catch (e) {}
+        }
+        SafeStorage.set('mtr_unlocked_stage', progress.unlockedStage);
+        SafeStorage.setJSON('mtr_stage_best', progress.stageBest);
       }
-      SafeStorage.set('mtr_unlocked_stage', progress.unlockedStage);
-      SafeStorage.setJSON('mtr_stage_best', progress.stageBest);
       SafeStorage.set('mtr_coins', progress.coins);
       SafeStorage.setJSON('mtr_upgrades', progress.upgrades);
       SafeStorage.set('mtr_selected_car', progress.selectedCarId);
@@ -2507,9 +2548,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       renderRoomBoard();
       renderStageSelect();
       if (activePkTrack) {
+        savePkTrackState(activePkTrack.code, {
+          registered: true,
+          playerName: finalName,
+          unlockedStage: progress.unlockedStage,
+          stageBest: progress.stageBest
+        });
         renderPkLobby();
         if (pendingPkKickIn) {
           pendingPkKickIn = false;
+          renderStageSelect();
           showScreen('stage');
         }
       }
@@ -2615,6 +2663,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
 
       lastCreatedPkTrack = res.track;
+      savePkTrackState(res.track.code, {
+        registered: true,
+        playerName: creatorName,
+        unlockedStage: Math.max(1, progress.unlockedStage),
+        stageBest: { ...(progress.stageBest || {}) }
+      });
       activePkIsLocal = Boolean(res.isLocal);
       const trackUrl = buildTrackUrl(res.track.code);
       lastCreatedPkTaunt = buildPkTauntText(res.track, res.track.expiresAt - (res.serverNow || Date.now()));
@@ -2767,6 +2821,18 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       activePkIsLocal = Boolean(res.isLocal);
       pkServerOffsetMs = typeof res.serverNow === 'number' ? (res.serverNow - Date.now()) : 0;
 
+      const pkState = loadPkTrackState(activePkTrack.code);
+      if (pkState && pkState.registered) {
+        progress.playerName = pkState.playerName || progress.playerName;
+        progress.unlockedStage = pkState.unlockedStage;
+        progress.stageBest = pkState.stageBest;
+        selectedStageId = Math.min(Math.max(1, selectedStageId), progress.unlockedStage);
+      } else {
+        progress.unlockedStage = 1;
+        progress.stageBest = {};
+        selectedStageId = 1;
+      }
+
       if (updateUrl) {
         try {
           const newUrl = buildTrackUrl(activePkTrack.code);
@@ -2785,6 +2851,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       activePkTrack = null;
       pendingPkKickIn = false;
       stopPkCountdown();
+      restoreSoloProgress();
       renderPkActiveStrip();
       try {
         const cleanUrl = window.location.href.split('?')[0].split('#')[0];
@@ -4733,11 +4800,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         renderPkLobby();
         return;
       }
+      const pkState = loadPkTrackState(activePkTrack.code);
+      const needRegister = !pkState || !pkState.registered;
       const dup = progress.playerName ? findDuplicateNameEntry(progress.playerName) : null;
-      if (!progress.playerName || dup) {
+      if (needRegister || !progress.playerName || dup) {
         pendingPkKickIn = true;
         openNameModal(
-          Boolean(progress.playerName),
+          false,
           true,
           dup ? `⚠️ 此賽道已經有「${dup.name}」了，請先換一個不重複的名字再開戰！` : ''
         );
