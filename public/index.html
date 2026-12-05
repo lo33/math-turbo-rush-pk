@@ -379,6 +379,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .btn-web-share:active { transform: translateY(2px); box-shadow: 0 1px 0 #701a75; }
 .name-input-row { display: flex; gap: 8px; margin-bottom: 14px; align-items: stretch; }
 .name-input-row .name-input { margin-bottom: 0; flex: 1; }
+.res-pk-live-board { display: none; background: linear-gradient(155deg, rgba(24, 24, 27, 0.96), rgba(30, 41, 59, 0.94)); border: 2px solid rgba(250, 204, 21, 0.72); border-radius: 16px; padding: 11px 13px; margin-bottom: 12px; box-shadow: 0 0 24px rgba(250, 204, 21, 0.18), 0 10px 26px rgba(0, 0, 0, 0.45); }
+.res-pk-live-board.visible { display: block; }
+.res-pk-board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.res-pk-board-title { font-size: 14px; font-weight: 900; color: #fde047; letter-spacing: 0.03em; }
+.res-pk-board-actions { display: flex; align-items: center; gap: 8px; }
+.res-pk-board-count { font-size: 11px; font-weight: 700; color: #94a3b8; }
+.btn-inline-refresh { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.55); color: #7dd3fc; border-radius: 8px; padding: 3px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; transition: background 0.15s ease, transform 0.1s ease; }
+.btn-inline-refresh:hover { background: rgba(56, 189, 248, 0.3); }
+.btn-inline-refresh:active { transform: scale(0.95); }
+.btn-inline-refresh:disabled { opacity: 0.6; cursor: wait; }
+.res-pk-board-list { display: flex; flex-direction: column; gap: 5px; max-height: 210px; overflow-y: auto; }
 </style>
 </head>
 <body>
@@ -626,6 +637,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         <div class="coins-earned-strip" id="res-coins-earned">+180 金幣入手 🪙</div>
         <div id="pk-submit-status" class="pk-submit-status"></div>
+
+        <div id="res-pk-live-board" class="res-pk-live-board">
+          <div class="res-pk-board-head">
+            <div class="res-pk-board-title" id="res-pk-board-title">🏆 即時賽道排行榜</div>
+            <div class="res-pk-board-actions">
+              <span class="res-pk-board-count" id="res-pk-board-count">0 位車手</span>
+              <button id="res-pk-refresh-btn" class="btn-inline-refresh" type="button">🔄 立即更新</button>
+            </div>
+          </div>
+          <div class="res-pk-board-list" id="res-pk-board-list"></div>
+        </div>
 
         <div class="share-actions-stack">
           <button id="create-pk-btn" class="btn-create-pk" type="button">🏁 建立限時 PK 賽道（含 QR 戰帖）</button>
@@ -2195,6 +2217,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       standingsCaption: document.getElementById('standings-caption'),
       standingsTheadRow: document.getElementById('standings-thead-row'),
       resultActions: document.getElementById('result-actions'),
+      resPkLiveBoard: document.getElementById('res-pk-live-board'),
+      resPkBoardTitle: document.getElementById('res-pk-board-title'),
+      resPkBoardCount: document.getElementById('res-pk-board-count'),
+      resPkRefreshBtn: document.getElementById('res-pk-refresh-btn'),
+      resPkBoardList: document.getElementById('res-pk-board-list'),
       // Time-Limited PK Track UI refs
       pkActiveStrip: document.getElementById('pk-active-strip'),
       pkStripTitle: document.getElementById('pk-strip-title'),
@@ -3067,6 +3094,73 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       renderPkActiveStrip();
     }
 
+    function renderResPkLiveBoard() {
+      if (!ui.resPkLiveBoard) return;
+      if (!activePkTrack) {
+        ui.resPkLiveBoard.classList.remove('visible');
+        return;
+      }
+      const board = sortRoomBoard((activePkTrack.leaderboard || []).slice());
+      activePkTrack.leaderboard = board;
+      ui.resPkLiveBoard.classList.add('visible');
+      ui.resPkBoardTitle.textContent = `🏆 「${activePkTrack.name}」即時 PK 榜`;
+      ui.resPkBoardCount.textContent = `${board.length} 位車手`;
+      const myName = getPlayerName();
+      const lowerMe = String(myName || '').trim().toLowerCase();
+      if (board.length === 0) {
+        ui.resPkBoardList.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:12px;font-size:12.5px;">尚無真人車手紀錄</div>';
+        return;
+      }
+      ui.resPkBoardList.innerHTML = board.map((r, idx) => {
+        const isTop = idx === 0;
+        const isMe = r.name && r.name.trim().toLowerCase() === lowerMe;
+        return `
+          <div class="pk-row ${isTop ? 'top1' : ''} ${isMe ? 'me' : ''}">
+            <div class="pk-row-left">
+              <span class="pk-rank-num">${isTop ? '👑' : `#${idx + 1}`}</span>
+              <span class="pk-player-name">${escapeHtml(r.name)}${isMe ? ' (你)' : ''}</span>
+            </div>
+            <div class="pk-row-right">
+              <span class="pk-stage-tag">第 ${r.stage} 關</span>
+              <span class="pk-time-val" title="各關累計總秒數">${Number(r.time).toFixed(1)}s</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let lastResultRenderStandingsFn = null;
+    let pkRefreshInFlight = false;
+    async function refreshActivePkTrack(triggerBtn = null, defaultLabel = '🔄 立即更新') {
+      if (!activePkTrack || pkRefreshInFlight) return false;
+      pkRefreshInFlight = true;
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = '⏳ 更新中...';
+      }
+      try {
+        const res = await TrackAPI.getTrack(activePkTrack.code);
+        if (res && res.ok && res.track) {
+          activePkTrack = res.track;
+          activePkIsLocal = Boolean(res.isLocal);
+          if (typeof res.serverNow === 'number') pkServerOffsetMs = res.serverNow - Date.now();
+          renderPkLobby();
+          renderResPkLiveBoard();
+          if (typeof lastResultRenderStandingsFn === 'function') {
+            lastResultRenderStandingsFn();
+          }
+          return true;
+        }
+        return false;
+      } finally {
+        pkRefreshInFlight = false;
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = defaultLabel;
+        }
+      }
+    }
+
     function stopPkCountdown() {
       if (pkCountdownInterval) {
         clearInterval(pkCountdownInterval);
@@ -3096,12 +3190,22 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     async function enterPkLobby(code, updateUrl = false) {
       const cleanCode = String(code || '').trim().toUpperCase();
       if (!cleanCode) return false;
-      ui.pkLobbyTitle.textContent = '🏁 載入 PK 賽道中...';
-      ui.pkLobbyCode.textContent = `#${cleanCode}`;
-      ui.pkLobbyBoardList.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:16px;font-size:13px;">正在同步排行榜資料...</div>';
+      const isSameTrack = activePkTrack && activePkTrack.code === cleanCode;
+      if (!isSameTrack) {
+        ui.pkLobbyTitle.textContent = '🏁 載入 PK 賽道中...';
+        ui.pkLobbyCode.textContent = `#${cleanCode}`;
+        ui.pkLobbyBoardList.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:16px;font-size:13px;">正在同步排行榜資料...</div>';
+      } else if (ui.pkRefreshBtn) {
+        ui.pkRefreshBtn.disabled = true;
+        ui.pkRefreshBtn.textContent = '⏳ 同步中...';
+      }
       showScreen('pk-lobby');
 
       const res = await TrackAPI.getTrack(cleanCode);
+      if (ui.pkRefreshBtn) {
+        ui.pkRefreshBtn.disabled = false;
+        ui.pkRefreshBtn.textContent = '🔄 刷新';
+      }
       if (!res || !res.ok || !res.track) {
         ui.pkLobbyTitle.textContent = '⚠️ 找不到此 PK 賽道';
         ui.pkCountdownBox.className = 'pk-countdown-box expired';
@@ -4154,6 +4258,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.resShareSplit.style.display = 'grid';
         ui.pkSubmitStatus.className = 'pk-submit-status visible';
         ui.pkSubmitStatus.textContent = `⏳ 正在將成績同步至「${activePkTrack.name}」排行榜...`;
+        renderResPkLiveBoard();
         lastShareUrl = buildTrackUrl(activePkTrack.code);
         lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
         const targetCode = activePkTrack.code;
@@ -4173,6 +4278,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             activePkIsLocal = Boolean(res.isLocal);
             if (typeof res.serverNow === 'number') pkServerOffsetMs = res.serverNow - Date.now();
             renderPkLobby();
+            renderResPkLiveBoard();
             renderResultStandings(allRacers, playerName);
             lastShareUrl = buildTrackUrl(activePkTrack.code);
             lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
@@ -4199,6 +4305,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           } else if (res && res.expired) {
             if (res.track) activePkTrack = res.track;
             renderPkLobby();
+            renderResPkLiveBoard();
             ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
             ui.pkSubmitStatus.textContent = '🔒 此 PK 賽道已封館結算，本次成績不計入最終榮譽榜';
           } else {
@@ -4207,6 +4314,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           }
         });
       } else {
+        renderResPkLiveBoard();
         ui.createPkBtn.style.display = 'block';
         ui.resShareSplit.style.display = 'none';
         ui.pkSubmitStatus.className = 'pk-submit-status';
@@ -4273,6 +4381,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
 
       renderResultStandings(allRacers, playerName);
+      lastResultRenderStandingsFn = () => renderResultStandings(allRacers, playerName);
 
       // Action Buttons
       ui.resultActions.innerHTML = '';
@@ -5180,6 +5289,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.togglePosterBtn.textContent = open ? '🖼️ 收起戰報海報' : '🖼️ 查看戰報海報 (含QR碼)';
     });
 
+    if (ui.resPkRefreshBtn) {
+      ui.resPkRefreshBtn.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        refreshActivePkTrack(ui.resPkRefreshBtn, '🔄 立即更新');
+      });
+    }
+
     ui.toggleStandingsBtn.addEventListener('click', () => {
       SoundFX.unlock();
       SoundFX.click();
@@ -5188,6 +5305,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.toggleStandingsBtn.textContent = activePkTrack
         ? (open ? '📊 收起排行榜' : '📊 賽道排行榜')
         : (open ? '📊 收起單局名次' : '📊 本場單局名次');
+      if (open && activePkTrack) {
+        refreshActivePkTrack(ui.resPkRefreshBtn, '🔄 立即更新');
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && activePkTrack) {
+        refreshActivePkTrack();
+      }
     });
 
     ui.savePosterBtn.addEventListener('click', () => {
