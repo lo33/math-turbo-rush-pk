@@ -3141,8 +3141,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       nextHazardTimer = currentStage.hazardIntervalSec > 0 ? randRange(7, currentStage.hazardIntervalSec) : 9999;
       empWave = { active: false, radius: 0, alpha: 0 };
 
-      // Initialize Ghost Car: URL single-stage challenge OR #1 Room Record Holder
-      if (activeChallenge && activeChallenge.stage === currentStage.id) {
+      // Initialize Ghost Car: URL single-stage challenge OR #1 Room Record Holder (skip if it's the player themselves)
+      const myLowerName = getPlayerName().trim().toLowerCase();
+      const pkOrRoomLeader = (activePkTrack && activePkTrack.leaderboard && activePkTrack.leaderboard[0])
+        || (isRoomMode && roomLeaderboard.length > 0 ? roomLeaderboard[0] : null);
+      if (activeChallenge && activeChallenge.stage === currentStage.id && String(activeChallenge.challenger || '').trim().toLowerCase() !== myLowerName) {
         const gSpec = CAR_CATALOG.find((c) => c.id === activeChallenge.carId) || CAR_CATALOG[0];
         ghostCar = {
           name: activeChallenge.challenger,
@@ -3156,8 +3159,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         };
         ui.pinGhost.classList.add('visible');
         ui.pinGhost.style.left = '0%';
-      } else if ((activePkTrack && activePkTrack.leaderboard && activePkTrack.leaderboard.length > 0) || (isRoomMode && roomLeaderboard.length > 0)) {
-        const leader = (activePkTrack && activePkTrack.leaderboard && activePkTrack.leaderboard[0]) || roomLeaderboard[0];
+      } else if (pkOrRoomLeader && String(pkOrRoomLeader.name || '').trim().toLowerCase() !== myLowerName) {
+        const leader = pkOrRoomLeader;
         // Convert leader's cumulative time across stages 1..leader.stage to a proportional target time for currentStage
         let leaderTotalM = 0;
         for (let s = 1; s <= leader.stage; s++) leaderTotalM += STAGES[s - 1].lengthM;
@@ -3674,7 +3677,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       PlatformSDK.onGameOver(score, playerRank);
 
       // Banner feedback (Ghost Challenge Revenge/Defeat OR 10-Stage Unlock)
-      if (ghostCar) {
+      const isSelfGhost = ghostCar && ghostCar.name && ghostCar.name.trim().toLowerCase() === playerName.trim().toLowerCase();
+      if (ghostCar && !isSelfGhost) {
         const diffSec = Math.abs(player.finishTimeSec - ghostCar.targetTimeSec).toFixed(2);
         if (beatGhost) {
           ui.resBannerMsg.className = 'result-banner-msg champion';
