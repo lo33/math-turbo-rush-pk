@@ -617,10 +617,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         </div>
 
         <div id="standings-wrap" class="standings-wrap">
-          <div style="font-size:11.5px;color:#94a3b8;text-align:center;margin-bottom:6px;font-weight:700;">⏱️ 本場單局對戰成績（PK 總榜採已破關各關「累計總秒數」）</div>
+          <div id="standings-caption" style="font-size:11.5px;color:#94a3b8;text-align:center;margin-bottom:6px;font-weight:700;">⏱️ 本場單局對戰成績</div>
           <table class="standings-table">
             <thead>
-              <tr>
+              <tr id="standings-thead-row">
                 <th>Pos</th>
                 <th>Racer</th>
                 <th>Car</th>
@@ -2109,6 +2109,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       resPercentileFill: document.getElementById('res-percentile-fill'),
       resCoinsEarned: document.getElementById('res-coins-earned'),
       resStandingsBody: document.getElementById('res-standings-body'),
+      standingsCaption: document.getElementById('standings-caption'),
+      standingsTheadRow: document.getElementById('standings-thead-row'),
       resultActions: document.getElementById('result-actions'),
       // Time-Limited PK Track UI refs
       pkActiveStrip: document.getElementById('pk-active-strip'),
@@ -3709,7 +3711,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.togglePosterBtn.classList.remove('active');
       ui.standingsWrap.classList.remove('visible');
       ui.toggleStandingsBtn.classList.remove('active');
-      ui.toggleStandingsBtn.textContent = '📊 本場單局名次';
+      ui.toggleStandingsBtn.textContent = activePkTrack ? '📊 賽道排行榜' : '📊 本場單局名次';
       if (showVictoryCelebration) {
         ui.awardTauntBox.classList.add('visible');
         ui.awardTitleText.textContent = award.title;
@@ -3790,6 +3792,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             activePkIsLocal = Boolean(res.isLocal);
             if (typeof res.serverNow === 'number') pkServerOffsetMs = res.serverNow - Date.now();
             renderPkLobby();
+            renderResultStandings(allRacers, playerName);
             lastShareUrl = buildTrackUrl(activePkTrack.code);
             lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
             const myBoardEntry = (res.track.leaderboard || []).find(
@@ -3835,26 +3838,63 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
       resetShareButtonState();
 
-      let playerClearedStage = 0;
-      for (let s = 1; s <= 10; s++) {
-        if (typeof progress.stageBest[String(s)] === 'number') playerClearedStage = s;
-      }
-      const playerStageLabel = playerClearedStage > 0 ? `Stage ${playerClearedStage}` : '未過關';
+      function renderResultStandings(racersList, pName) {
+        if (activePkTrack) {
+          const pkBoard = sortRoomBoard((activePkTrack.leaderboard || []).slice());
+          if (ui.standingsCaption) {
+            ui.standingsCaption.textContent = `🏆 「${activePkTrack.name}」賽道排行榜（僅真人玩家｜關卡高優先 → 累計秒數少勝）`;
+          }
+          if (ui.standingsTheadRow) {
+            ui.standingsTheadRow.innerHTML = '<th>Pos</th><th>車手</th><th>關卡</th><th>累計秒數</th>';
+          }
+          if (pkBoard.length === 0) {
+            ui.resStandingsBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8;">尚無真人車手紀錄</td></tr>';
+            return;
+          }
+          const lowerMe = String(pName || '').trim().toLowerCase();
+          ui.resStandingsBody.innerHTML = pkBoard.map((r, idx) => {
+            const isMe = r.name && r.name.trim().toLowerCase() === lowerMe;
+            return `
+            <tr class="${isMe ? 'player-row' : ''}">
+              <td>${ordinal(idx + 1)}</td>
+              <td>${escapeHtml(r.name)}${isMe ? ' (YOU)' : ''}</td>
+              <td style="font-family:var(--font-mono)">Stage ${r.stage}</td>
+              <td style="font-family:var(--font-mono)">${Number(r.time).toFixed(1)}s</td>
+            </tr>
+          `;
+          }).join('');
+          return;
+        }
 
-      ui.resStandingsBody.innerHTML = allRacers.map((r, idx) => {
-        const stageCell = r.isPlayer
-          ? playerStageLabel
-          : `Stage ${r.isGhost ? (r.stageNum || currentStage.id) : currentStage.id}`;
-        return `
-        <tr class="${r.isPlayer ? 'player-row' : ''}">
-          <td>${ordinal(idx + 1)}</td>
-          <td>${r.name}</td>
-          <td>${r.carName}</td>
-          <td style="font-family:var(--font-mono)">${stageCell}</td>
-          <td style="font-family:var(--font-mono)">${r.timeSec.toFixed(2)}s</td>
-        </tr>
-      `;
-      }).join('');
+        if (ui.standingsCaption) {
+          ui.standingsCaption.textContent = '⏱️ 本場單局對戰成績';
+        }
+        if (ui.standingsTheadRow) {
+          ui.standingsTheadRow.innerHTML = '<th>Pos</th><th>Racer</th><th>Car</th><th>關卡</th><th>Time</th>';
+        }
+        let playerClearedStage = 0;
+        for (let s = 1; s <= 10; s++) {
+          if (typeof progress.stageBest[String(s)] === 'number') playerClearedStage = s;
+        }
+        const playerStageLabel = playerClearedStage > 0 ? `Stage ${playerClearedStage}` : '未過關';
+
+        ui.resStandingsBody.innerHTML = racersList.map((r, idx) => {
+          const stageCell = r.isPlayer
+            ? playerStageLabel
+            : `Stage ${r.isGhost ? (r.stageNum || currentStage.id) : currentStage.id}`;
+          return `
+          <tr class="${r.isPlayer ? 'player-row' : ''}">
+            <td>${ordinal(idx + 1)}</td>
+            <td>${r.name}</td>
+            <td>${r.carName}</td>
+            <td style="font-family:var(--font-mono)">${stageCell}</td>
+            <td style="font-family:var(--font-mono)">${r.timeSec.toFixed(2)}s</td>
+          </tr>
+        `;
+        }).join('');
+      }
+
+      renderResultStandings(allRacers, playerName);
 
       // Action Buttons
       ui.resultActions.innerHTML = '';
@@ -4753,7 +4793,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       const open = ui.standingsWrap.classList.toggle('visible');
       ui.toggleStandingsBtn.classList.toggle('active', open);
-      ui.toggleStandingsBtn.textContent = open ? '📊 收起單局名次' : '📊 本場單局名次';
+      ui.toggleStandingsBtn.textContent = activePkTrack
+        ? (open ? '📊 收起排行榜' : '📊 賽道排行榜')
+        : (open ? '📊 收起單局名次' : '📊 本場單局名次');
     });
 
     ui.savePosterBtn.addEventListener('click', () => {
