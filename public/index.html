@@ -278,6 +278,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .speed-val { font-size: 13.5px; }
 }
 .result-detail-toggles { display: flex; gap: 8px; margin-bottom: 10px; }
+.share-split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-line-share { width: 100%; background: linear-gradient(135deg, #06c755, #059669); color: #ffffff; border: 1.5px solid #6ee7b7; border-radius: 14px; padding: 12px 10px; font-size: 13.5px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #065f46; transition: transform 0.1s ease, filter 0.15s ease; }
+.btn-line-share:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn-line-share:active { transform: translateY(2px); box-shadow: 0 1px 0 #065f46; }
 .btn-detail-toggle { flex: 1; background: rgba(30, 41, 59, 0.85); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 11px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
 .btn-detail-toggle.active { background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.65); color: #fde047; }
 .standings-wrap { display: none; margin-bottom: 10px; }
@@ -583,7 +587,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         <div class="share-actions-stack">
           <button id="create-pk-btn" class="btn-create-pk" type="button">🏁 建立專屬限時 PK 賽道</button>
-          <button id="share-score-btn" class="btn-challenge-share" type="button">🔥 複製嗆聲戰帖連結（含最新排行榜）</button>
+          <div class="share-split-row">
+            <button id="share-score-btn" class="btn-challenge-share" type="button" style="padding:12px 10px;font-size:13.5px;">🔗 複製純網址</button>
+            <button id="share-line-btn" class="btn-line-share" type="button">💬 傳到 LINE 嗆聲</button>
+          </div>
         </div>
 
         <div class="result-detail-toggles">
@@ -640,10 +647,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         <div class="share-actions-stack" id="pk-lobby-actions">
           <button id="pk-join-race-btn" class="btn-challenge-share" type="button">🔥 進入賽道下場踢館！</button>
           <button id="pk-expired-new-btn" class="btn-create-pk" type="button" style="display:none;">🏁 自己開一條新 PK 賽道</button>
+          <div class="share-split-row">
+            <button id="pk-copy-url-btn" class="btn-secondary" type="button">🔗 複製純網址</button>
+            <button id="pk-copy-invite-btn" class="btn-line-share" type="button">💬 傳到 LINE 嗆聲</button>
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="pk-copy-invite-btn" class="btn-secondary" type="button" style="flex:1;">📋 複製戰帖找人踢館</button>
-            <button id="pk-refresh-btn" class="btn-secondary" type="button" style="flex:0 0 auto;">🔄 刷新</button>
-            <button id="pk-exit-solo-btn" class="btn-secondary" type="button" style="flex:0 0 auto;">🏠 一般模式</button>
+            <button id="pk-refresh-btn" class="btn-secondary" type="button" style="flex:1;">🔄 刷新</button>
+            <button id="pk-exit-solo-btn" class="btn-secondary" type="button" style="flex:1;">🏠 一般模式</button>
           </div>
         </div>
       </div>
@@ -714,13 +724,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         </div>
 
         <div id="pk-created-panel" class="pk-created-panel">
-          <div style="font-size:13px;font-weight:900;color:#86efac;" id="pk-created-msg">✅ 賽道建立成功！戰帖文案已複製到剪貼簿</div>
+          <div style="font-size:13px;font-weight:900;color:#86efac;" id="pk-created-msg">✅ 賽道建立成功！純網址已複製到剪貼簿</div>
           <div class="pk-code-badge" id="pk-created-code">#AKINA8</div>
           <div class="pk-link-preview" id="pk-created-url">https://.../?track=AKINA8</div>
-          <div style="display:flex;gap:8px;">
-            <button id="pk-recopy-btn" class="btn-secondary" type="button" style="flex:1;">📋 再複製戰帖</button>
-            <button id="pk-enter-created-btn" class="btn-primary" type="button" style="flex:1;">🏁 進入 PK 大廳</button>
+          <div class="share-split-row" style="margin-bottom:8px;">
+            <button id="pk-recopy-btn" class="btn-secondary" type="button">🔗 複製純網址</button>
+            <button id="pk-share-line-btn" class="btn-line-share" type="button">💬 傳到 LINE 嗆聲</button>
           </div>
+          <button id="pk-enter-created-btn" class="btn-primary" type="button" style="width:100%;">🏁 進入 PK 大廳</button>
         </div>
       </div>
     </div>
@@ -2087,9 +2098,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       pkLobbyBoardList: document.getElementById('pk-lobby-board-list'),
       pkJoinRaceBtn: document.getElementById('pk-join-race-btn'),
       pkExpiredNewBtn: document.getElementById('pk-expired-new-btn'),
+      pkCopyUrlBtn: document.getElementById('pk-copy-url-btn'),
       pkCopyInviteBtn: document.getElementById('pk-copy-invite-btn'),
       pkRefreshBtn: document.getElementById('pk-refresh-btn'),
       pkExitSoloBtn: document.getElementById('pk-exit-solo-btn'),
+      shareLineBtn: document.getElementById('share-line-btn'),
       createTrackModal: document.getElementById('create-track-modal'),
       pkLineUaHint: document.getElementById('pk-line-ua-hint'),
       trackNameInput: document.getElementById('track-name-input'),
@@ -2103,6 +2116,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       pkCreatedCode: document.getElementById('pk-created-code'),
       pkCreatedUrl: document.getElementById('pk-created-url'),
       pkRecopyBtn: document.getElementById('pk-recopy-btn'),
+      pkShareLineBtn: document.getElementById('pk-share-line-btn'),
       pkEnterCreatedBtn: document.getElementById('pk-enter-created-btn')
     };
 
@@ -2524,16 +2538,23 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       activePkIsLocal = Boolean(res.isLocal);
       const trackUrl = buildTrackUrl(res.track.code);
       lastCreatedPkTaunt = buildPkTauntText(res.track, res.track.expiresAt - (res.serverNow || Date.now()));
-      const copied = await copyTextSafe(lastCreatedPkTaunt);
+      const copied = await copyTextSafe(trackUrl);
 
       ui.pkCreatedCode.textContent = `#${res.track.code}`;
       ui.pkCreatedUrl.textContent = trackUrl;
       ui.pkCreatedMsg.textContent = copied
-        ? `✅ 賽道建立成功${res.isLocal ? '（本機模擬）' : ''}！嗆聲戰帖已複製，快貼到 LINE 群組！`
-        : `✅ 賽道建立成功${res.isLocal ? '（本機模擬）' : ''}！請點下方按鈕複製戰帖`;
+        ? `✅ 賽道建立成功${res.isLocal ? '（本機模擬）' : ''}！純網址已複製，可直接貼瀏覽器或按下方傳 LINE`
+        : `✅ 賽道建立成功${res.isLocal ? '（本機模擬）' : ''}！請按下方按鈕複製網址或傳 LINE`;
       ui.pkCreatedPanel.classList.add('visible');
       ui.confirmCreateTrackBtn.textContent = '✅ 已建立（可再建新局）';
       SoundFX.unlockSound();
+    }
+
+    function openLineShare(text) {
+      if (!text) return;
+      copyTextSafe(text);
+      const lineUrl = `https://line.me/R/share?text=${encodeURIComponent(text)}`;
+      window.open(lineUrl, '_blank', 'noopener,noreferrer');
     }
 
     function renderPkActiveStrip() {
@@ -2697,6 +2718,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     let gameState = 'menu'; // 'menu' | 'countdown' | 'racing' | 'finished'
     let activeGear = 1;
     let lastShareText = '';
+    let lastShareUrl = '';
     let copyResetTimer = null;
     let resetConfirmTimer = null;
 
@@ -3659,6 +3681,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.createPkBtn.style.display = 'none';
         ui.pkSubmitStatus.className = 'pk-submit-status visible';
         ui.pkSubmitStatus.textContent = `⏳ 正在將成績同步至「${activePkTrack.name}」排行榜...`;
+        lastShareUrl = buildTrackUrl(activePkTrack.code);
         lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
         const targetCode = activePkTrack.code;
         TrackAPI.submitScore({
@@ -3673,6 +3696,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             activePkIsLocal = Boolean(res.isLocal);
             if (typeof res.serverNow === 'number') pkServerOffsetMs = res.serverNow - Date.now();
             renderPkLobby();
+            lastShareUrl = buildTrackUrl(activePkTrack.code);
             lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
             ui.pkSubmitStatus.className = 'pk-submit-status visible success';
             ui.pkSubmitStatus.textContent = res.updated
@@ -3691,6 +3715,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       } else {
         ui.createPkBtn.style.display = 'block';
         ui.pkSubmitStatus.className = 'pk-submit-status';
+        lastShareUrl = roomShareUrl;
         if (ghostCar && beatGhost && !ghostCar.isRoomLeader) {
           lastShareText = `⚔️🔥 復仇成功！我（${playerName}）剛剛在《算術賽車》第 ${currentStage.id} 關用 ${finishTimeStr}s（超越全球 ${prStr}% 人類）直接把 ${ghostCar.name} 甩到不見車尾燈！\n🏆 目前 Room 霸主：👑 ${topLeader.name}（Stage ${topLeader.stage}｜${topLeader.time.toFixed(1)}s）\n點連結進來踢館洗榜 👉 ${roomShareUrl}`;
         } else {
@@ -3792,7 +3817,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     function resetShareButtonState() {
       if (copyResetTimer) { clearTimeout(copyResetTimer); copyResetTimer = null; }
       ui.shareScoreBtn.classList.remove('copied');
-      ui.shareScoreBtn.textContent = '🔥 複製嗆聲戰帖連結（含最新排行榜）';
+      ui.shareScoreBtn.textContent = '🔗 複製純網址';
     }
 
     function copyTextToClipboard(text) {
@@ -3820,13 +3845,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function handleShareScore() {
       SoundFX.unlock();
-      if (!lastShareText) return;
+      const target = lastShareUrl || window.location.href;
       SoundFX.click();
-      copyTextToClipboard(lastShareText).then(() => {
+      copyTextToClipboard(target).then(() => {
         ui.shareScoreBtn.classList.add('copied');
-        ui.shareScoreBtn.textContent = '✅ 已複製挑釁下戰書！快去群組貼上！';
+        ui.shareScoreBtn.textContent = '✅ 已複製純網址！';
         if (copyResetTimer) clearTimeout(copyResetTimer);
-        copyResetTimer = setTimeout(resetShareButtonState, 2200);
+        copyResetTimer = setTimeout(resetShareButtonState, 2000);
       });
     }
 
@@ -4507,10 +4532,20 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     ui.pkRecopyBtn.addEventListener('click', async () => {
       SoundFX.unlock();
       SoundFX.click();
-      if (!lastCreatedPkTaunt) return;
-      const ok = await copyTextSafe(lastCreatedPkTaunt);
-      ui.pkRecopyBtn.textContent = ok ? '✅ 已複製戰帖！' : '⚠️ 請手動複製連結';
-      setTimeout(() => { ui.pkRecopyBtn.textContent = '📋 再複製戰帖'; }, 1800);
+      if (!lastCreatedPkTrack) return;
+      const ok = await copyTextSafe(buildTrackUrl(lastCreatedPkTrack.code));
+      ui.pkRecopyBtn.textContent = ok ? '✅ 已複製純網址！' : '⚠️ 請手動複製';
+      setTimeout(() => { ui.pkRecopyBtn.textContent = '🔗 複製純網址'; }, 1800);
+    });
+    ui.pkShareLineBtn.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      openLineShare(lastCreatedPkTaunt);
+    });
+    ui.shareLineBtn.addEventListener('click', () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      openLineShare(lastShareText);
     });
     ui.pkEnterCreatedBtn.addEventListener('click', () => {
       SoundFX.unlock();
@@ -4552,14 +4587,21 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       openCreateTrackModal(seed);
     });
 
-    ui.pkCopyInviteBtn.addEventListener('click', async () => {
+    ui.pkCopyUrlBtn.addEventListener('click', async () => {
+      SoundFX.unlock();
+      SoundFX.click();
+      if (!activePkTrack) return;
+      const ok = await copyTextSafe(buildTrackUrl(activePkTrack.code));
+      ui.pkCopyUrlBtn.textContent = ok ? '✅ 已複製純網址！' : '⚠️ 複製失敗';
+      setTimeout(() => { ui.pkCopyUrlBtn.textContent = '🔗 複製純網址'; }, 1800);
+    });
+
+    ui.pkCopyInviteBtn.addEventListener('click', () => {
       SoundFX.unlock();
       SoundFX.click();
       if (!activePkTrack) return;
       const txt = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
-      const ok = await copyTextSafe(txt);
-      ui.pkCopyInviteBtn.textContent = ok ? '✅ 已複製戰帖文案！' : '⚠️ 複製失敗';
-      setTimeout(() => { ui.pkCopyInviteBtn.textContent = '📋 複製戰帖找人踢館'; }, 1800);
+      openLineShare(txt);
     });
 
     ui.pkRefreshBtn.addEventListener('click', () => {
