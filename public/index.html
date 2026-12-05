@@ -37,6 +37,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .speed-val.stall { color: var(--accent-red); }
 .combo-pill { display: none; background: linear-gradient(135deg, rgba(234, 179, 8, 0.25), rgba(249, 115, 22, 0.35)); border-color: rgba(250, 204, 21, 0.55); color: #fef08a; font-weight: 800; font-size: 12.5px; letter-spacing: 0.04em; }
 .combo-pill.visible { display: flex; }
+.hud-racer-pill { background: rgba(14, 165, 233, 0.22); border-color: rgba(56, 189, 248, 0.55); color: #e0f2fe; font-size: 12.5px; font-weight: 800; max-width: 150px; }
+.hud-racer-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .powerup-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: auto; }
 #powerup-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 12px; border: 1.5px solid rgba(148, 163, 184, 0.3); background: rgba(15, 23, 42, 0.86); color: var(--text-muted); font-size: 12px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; backdrop-filter: blur(8px); transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease; }
 #powerup-btn.ready-emp { background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(37, 99, 235, 0.45)); border-color: #38bdf8; color: #e0f2fe; box-shadow: 0 0 14px rgba(56, 189, 248, 0.4); animation: gearPulse 1s ease-in-out infinite; }
@@ -334,6 +336,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .pk-pill.live { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5); }
 .pk-pill.closed { background: rgba(250, 204, 21, 0.22); color: #fde047; border: 1px solid #facc15; }
 .pk-pill.local { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.5); }
+.pk-pill.racer { background: rgba(56, 189, 248, 0.22); color: #e0f2fe; border: 1px solid rgba(125, 211, 252, 0.55); }
 .pk-lobby-title { font-size: clamp(21px, 4.6vw, 30px); font-weight: 900; color: #ffffff; margin: 0 0 8px; line-height: 1.2; text-shadow: 0 3px 14px rgba(56, 189, 248, 0.35); }
 .pk-countdown-box { display: inline-flex; align-items: center; gap: 8px; background: rgba(2, 6, 23, 0.72); border: 1.5px solid rgba(250, 204, 21, 0.5); border-radius: 12px; padding: 7px 14px; font-family: var(--font-mono); font-size: clamp(13px, 3.2vw, 16px); font-weight: 900; color: #fde047; }
 .pk-countdown-box.expired { border-color: #f59e0b; color: #fef08a; background: rgba(120, 53, 15, 0.55); }
@@ -397,6 +400,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           </div>
           <div class="hud-pill">
             <span class="speed-val" id="hud-speed">SPEED: 0 KM/H</span>
+          </div>
+          <div class="hud-pill hud-racer-pill" id="hud-racer-pill" title="Current Racer">
+            <span>🏎️</span>
+            <span class="hud-racer-name" id="hud-racer-name">Racer #1</span>
           </div>
           <div class="hud-pill combo-pill" id="hud-combo">🔥 3x COMBO</div>
         </div>
@@ -516,6 +523,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             <div class="brand-sub">SELECT CAR &amp; UPGRADE PERFORMANCE</div>
           </div>
           <div class="wallet-bar">
+            <div class="player-greet-pill" id="garage-racer-pill">
+              <span>🏎️ <span id="garage-racer-name">Racer #1</span></span>
+            </div>
             <div class="coin-pill" id="garage-coins-pill">🪙 0</div>
           </div>
         </div>
@@ -632,6 +642,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             <span class="pk-pill code" id="pk-lobby-code">#AKINA8</span>
             <span class="pk-pill live" id="pk-lobby-status-pill">🔥 限時踢館開放中</span>
             <span class="pk-pill local" id="pk-lobby-storage-pill" style="display:none;">💻 本機模擬模式</span>
+            <span class="pk-pill racer" id="pk-lobby-racer-pill">🏎️ 車手：<span id="pk-lobby-racer-name">Racer #1</span></span>
           </div>
           <h2 class="pk-lobby-title" id="pk-lobby-title">🏁 載入 PK 賽道中...</h2>
           <div id="pk-countdown-box" class="pk-countdown-box">⏳ 距離封館結算還剩：--時 --分 --秒</div>
@@ -1977,6 +1988,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       return n.length > 0 ? n.slice(0, 12) : 'Racer #1';
     }
 
+    function syncPlayerNameUI() {
+      const name = getPlayerName();
+      if (ui.playerGreetText) ui.playerGreetText.textContent = `👋 Hi, ${name}`;
+      if (ui.hudRacerName) ui.hudRacerName.textContent = name;
+      if (ui.garageRacerName) ui.garageRacerName.textContent = name;
+      if (ui.pkLobbyRacerName) ui.pkLobbyRacerName.textContent = name;
+    }
+
     function saveProgress() {
       if (progress.playerName) {
         try { window.localStorage.setItem('mtr_player_name', progress.playerName); } catch (e) {}
@@ -1998,6 +2017,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       hudLayer: document.getElementById('hud-layer'),
       stageGrid: document.getElementById('stage-grid'),
       playerGreetText: document.getElementById('player-greet-text'),
+      hudRacerName: document.getElementById('hud-racer-name'),
+      garageRacerName: document.getElementById('garage-racer-name'),
+      pkLobbyRacerName: document.getElementById('pk-lobby-racer-name'),
       editNameBtn: document.getElementById('edit-name-btn'),
       nameModal: document.getElementById('name-modal'),
       nameModalTitle: document.getElementById('name-modal-title'),
@@ -2477,6 +2499,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       progress.playerName = finalName;
       try { window.localStorage.setItem('mtr_player_name', finalName); } catch (e) {}
       ui.nameModal.classList.remove('active');
+      syncPlayerNameUI();
       renderRoomBoard();
       renderStageSelect();
       if (activePkTrack) {
@@ -2626,6 +2649,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function renderPkLobby() {
       if (!activePkTrack) return;
+      syncPlayerNameUI();
       const track = activePkTrack;
       const expired = isPkTrackExpired(track);
       const remMs = Math.max(0, track.expiresAt - getPkNowMs());
@@ -2847,7 +2871,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     }
 
     function renderStageSelect() {
-      ui.playerGreetText.textContent = `👋 Hi, ${getPlayerName()}`;
+      syncPlayerNameUI();
       ui.stageCoinsPill.textContent = `🪙 ${progress.coins.toLocaleString()}`;
       ui.championCrownPill.classList.toggle('visible', isAllStagesCleared());
 
@@ -2903,6 +2927,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     }
 
     function renderGarage() {
+      syncPlayerNameUI();
       ui.garageCoinsPill.textContent = `🪙 ${progress.coins.toLocaleString()}`;
       ui.garageRaceBtn.textContent = `START STAGE ${selectedStageId}`;
 
@@ -3097,6 +3122,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     }
 
     function startRace(stageId = selectedStageId) {
+      syncPlayerNameUI();
       SoundFX.unlock();
       SoundFX.click();
       SoundFX.startEngine();
@@ -3631,15 +3657,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const coinsEarned = Math.round(currentStage.coinBonus * rankCoinMult + player.correctCount * 8);
       progress.coins += coinsEarned;
 
-      if (isCleared) {
-        const key = String(currentStage.id);
-        const prevBest = progress.stageBest[key];
+      const key = String(currentStage.id);
+      const prevBest = progress.stageBest[key];
+      if (isCleared || typeof prevBest === 'number') {
         if (typeof prevBest !== 'number' || player.finishTimeSec < prevBest) {
           progress.stageBest[key] = Number(player.finishTimeSec.toFixed(2));
         }
-        if (currentStage.id < 10 && progress.unlockedStage < currentStage.id + 1) {
-          progress.unlockedStage = currentStage.id + 1;
-        }
+      }
+      if (isCleared && currentStage.id < 10 && progress.unlockedStage < currentStage.id + 1) {
+        progress.unlockedStage = currentStage.id + 1;
       }
       saveProgress();
 
@@ -3738,6 +3764,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         lastShareUrl = buildTrackUrl(activePkTrack.code);
         lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
         const targetCode = activePkTrack.code;
+        const prevPkEntry = (activePkTrack.leaderboard || []).find(
+          (r) => r && r.name && r.name.toLowerCase() === playerName.toLowerCase()
+        );
         TrackAPI.submitScore({
           code: targetCode,
           name: playerName,
@@ -3753,10 +3782,22 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             renderPkLobby();
             lastShareUrl = buildTrackUrl(activePkTrack.code);
             lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
-            ui.pkSubmitStatus.className = 'pk-submit-status visible success';
-            ui.pkSubmitStatus.textContent = res.updated
-              ? `🏆 已刷新「${activePkTrack.name}」個人最佳紀錄！目前第 ${res.rank} 名（Stage ${myCum.stage}｜${myCum.time.toFixed(1)}s）`
-              : `✅ 已保留你的個人最佳紀錄 PB！目前在「${activePkTrack.name}」暫居第 ${res.rank} 名`;
+            const myBoardEntry = (res.track.leaderboard || []).find(
+              (r) => r && r.name && r.name.toLowerCase() === playerName.toLowerCase()
+            ) || myCum;
+            if (res.updated) {
+              ui.pkSubmitStatus.className = 'pk-submit-status visible success';
+              if (isCleared) {
+                ui.pkSubmitStatus.textContent = `🏆 破關成功！已更新「${activePkTrack.name}」排行榜成績！目前第 ${res.rank} 名（Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s）`;
+              } else if (prevPkEntry) {
+                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但同一關卡秒數有進步！已更新「${activePkTrack.name}」排行榜秒數（Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s，目前第 ${res.rank} 名）`;
+              } else {
+                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但已登錄「${activePkTrack.name}」排行榜！目前第 ${res.rank} 名（Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s）`;
+              }
+            } else {
+              ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
+              ui.pkSubmitStatus.textContent = `😅 可惜了，這次秒數沒有變好，再加油！（目前「${activePkTrack.name}」第 ${res.rank} 名：Stage ${myBoardEntry.stage}｜${Number(myBoardEntry.time).toFixed(1)}s）`;
+            }
           } else if (res && res.duplicateName) {
             ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
             ui.pkSubmitStatus.textContent = res.error || '⚠️ 此賽道已經有一樣的名字了，請更換暱稱！';
