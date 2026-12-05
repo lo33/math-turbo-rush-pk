@@ -1,0 +1,13 @@
+name = "math-turbo-rush-pk"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# 部署前請在 Cloudflare Dashboard 建立 KV Namespace（建議命名為 TRACK_KV），
+# 並將下方 id 替換為你的實際 KV Namespace ID（或在 Dashboard -> Settings -> Bindings 綁定 TRACK_KV）。
+[[kv_namespaces]]
+binding = "TRACK_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
