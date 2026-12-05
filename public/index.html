@@ -215,6 +215,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .name-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4; }
 .line-ua-hint { display: none; background: rgba(250, 204, 21, 0.16); border: 1.5px solid #facc15; color: #fef08a; border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 800; line-height: 1.4; margin-bottom: 12px; }
 .line-ua-hint.visible { display: block; }
+.name-error-msg { display: none; background: rgba(239, 68, 68, 0.2); border: 1.5px solid #f87171; color: #fecaca; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 800; line-height: 1.4; margin-bottom: 10px; }
+.name-error-msg.visible { display: block; }
 .name-input { position: relative; z-index: 9999; pointer-events: auto; touch-action: manipulation; width: 100%; padding: 14px 16px; border-radius: 16px; border: 2px solid rgba(125, 211, 252, 0.55); background: rgba(15, 23, 42, 0.96); color: #ffffff; font-family: var(--font-display); font-size: 18px; font-weight: 800; text-align: center; outline: none; margin-bottom: 14px; -webkit-user-select: text; user-select: text; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
 .name-input:focus { border-color: var(--accent-gold); box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.25); }
 .name-input::placeholder { color: rgba(148, 163, 184, 0.65); font-weight: 600; }
@@ -587,7 +589,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         <div class="share-actions-stack">
           <button id="create-pk-btn" class="btn-create-pk" type="button">🏁 建立專屬限時 PK 賽道</button>
-          <div class="share-split-row">
+          <div class="share-split-row" id="res-share-split" style="display:none;">
             <button id="share-score-btn" class="btn-challenge-share" type="button" style="padding:12px 10px;font-size:13.5px;">🔗 複製純網址</button>
             <button id="share-line-btn" class="btn-line-share" type="button">💬 傳到 LINE 嗆聲</button>
           </div>
@@ -677,6 +679,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         <div class="name-title" id="name-modal-title">DRIVER REGISTRATION</div>
         <p class="name-desc" id="name-modal-desc">Pick a cute racer nickname (max 12 chars) for your car tag &amp; trophy card!</p>
         <div id="line-ua-hint" class="line-ua-hint">⚠️ 若無法跳出鍵盤，請點右下角「⋯」選擇用 Safari 或 Chrome 開啟</div>
+        <div id="name-error-msg" class="name-error-msg">⚠️ 這個賽道已經有一樣的名字了，請換一個暱稱！</div>
         <input id="player-name-input" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="Enter your racer name..." />
         <button id="save-name-btn" class="btn-primary" type="button" style="width:100%;">GO! 🏁</button>
       </div>
@@ -1300,7 +1303,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         }
         return code;
       },
-      createTrack({ trackName, durationHours, creatorName, stage, time }) {
+      createTrack({ trackName, durationHours, creatorName, stage, time, clientId }) {
         const all = this.loadAll();
         let code = this.genCode();
         while (all[code]) code = this.genCode();
@@ -1317,7 +1320,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             name: String(creatorName || 'Racer #1').trim().slice(0, 12) || 'Racer #1',
             stage: Math.max(1, Math.min(10, parseInt(stage, 10) || 1)),
             time: Number(Math.max(0.1, Number(time) || 60).toFixed(1)),
-            updatedAt: now
+            updatedAt: now,
+            ...(clientId ? { clientId } : {})
           }]
         };
         all[code] = track;
@@ -1335,7 +1339,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const now = Date.now();
         return { ok: true, track, serverNow: now, expired: now >= track.expiresAt, isLocal: true };
       },
-      submitScore({ code, name, stage, time }) {
+      submitScore({ code, name, stage, time, clientId }) {
         const all = this.loadAll();
         const key = String(code || '').toUpperCase();
         const track = all[key];
@@ -1349,21 +1353,25 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const cleanStage = Math.max(1, Math.min(10, parseInt(stage, 10) || 1));
         const cleanTime = Number(Math.max(0.1, Number(time) || 999.9).toFixed(1));
         const board = sortRoomBoard((track.leaderboard || []).slice());
-        const idx = board.findIndex((r) => r.name === cleanName);
+        const idx = board.findIndex((r) => r.name.toLowerCase() === cleanName.toLowerCase());
         let updated = false;
         if (idx >= 0) {
-          if (cleanStage > board[idx].stage || (cleanStage === board[idx].stage && cleanTime < board[idx].time)) {
-            board[idx] = { name: cleanName, stage: cleanStage, time: cleanTime, updatedAt: now };
+          const prev = board[idx];
+          if (prev.clientId && clientId && prev.clientId !== clientId) {
+            return { ok: false, duplicateName: true, error: `此賽道已經有「${prev.name}」這個名字了，請更換不重複的暱稱！`, track, serverNow: now, isLocal: true };
+          }
+          if (cleanStage > prev.stage || (cleanStage === prev.stage && cleanTime < prev.time)) {
+            board[idx] = { name: prev.name, stage: cleanStage, time: cleanTime, updatedAt: now, ...(clientId ? { clientId } : prev.clientId ? { clientId: prev.clientId } : {}) };
             updated = true;
           }
         } else {
-          board.push({ name: cleanName, stage: cleanStage, time: cleanTime, updatedAt: now });
+          board.push({ name: cleanName, stage: cleanStage, time: cleanTime, updatedAt: now, ...(clientId ? { clientId } : {}) });
           updated = true;
         }
         track.leaderboard = sortRoomBoard(board);
         all[key] = track;
         this.saveAll(all);
-        const rank = track.leaderboard.findIndex((r) => r.name === cleanName) + 1;
+        const rank = track.leaderboard.findIndex((r) => r.name.toLowerCase() === cleanName.toLowerCase()) + 1;
         return { ok: true, updated, rank, track, serverNow: now, expired: false, isLocal: true };
       }
     };
@@ -2102,6 +2110,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       pkCopyInviteBtn: document.getElementById('pk-copy-invite-btn'),
       pkRefreshBtn: document.getElementById('pk-refresh-btn'),
       pkExitSoloBtn: document.getElementById('pk-exit-solo-btn'),
+      resShareSplit: document.getElementById('res-share-split'),
+      nameErrorMsg: document.getElementById('name-error-msg'),
       shareLineBtn: document.getElementById('share-line-btn'),
       createTrackModal: document.getElementById('create-track-modal'),
       pkLineUaHint: document.getElementById('pk-line-ua-hint'),
@@ -2403,11 +2413,44 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       return { stage: currentStageId, time: Number(currentRaceSec.toFixed(1)) };
     }
 
-    function openNameModal(prefill = true, isRoomKickIn = false) {
+    function getClientId() {
+      let cid = SafeStorage.get('mtr_client_id', '');
+      if (!cid) {
+        cid = 'c_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        SafeStorage.set('mtr_client_id', cid);
+      }
+      return cid;
+    }
+
+    function findDuplicateNameEntry(candidateName) {
+      const lower = String(candidateName || '').trim().toLowerCase();
+      if (!lower) return null;
+      const myCid = getClientId();
+      const list = activePkTrack && Array.isArray(activePkTrack.leaderboard)
+        ? activePkTrack.leaderboard
+        : (isRoomMode && Array.isArray(roomLeaderboard) ? roomLeaderboard : []);
+      return list.find((r) => {
+        if (!r || !r.name) return false;
+        if (r.name.trim().toLowerCase() !== lower) return false;
+        // Same browser client updating their own existing PB is allowed
+        if (r.clientId && r.clientId === myCid) return false;
+        return true;
+      }) || null;
+    }
+
+    function openNameModal(prefill = true, isRoomKickIn = false, duplicateMsg = '') {
       ui.lineUaHint.classList.toggle('visible', isLineInAppBrowser());
+      if (duplicateMsg) {
+        ui.nameErrorMsg.textContent = duplicateMsg;
+        ui.nameErrorMsg.classList.add('visible');
+      } else {
+        ui.nameErrorMsg.classList.remove('visible');
+      }
       if (isRoomKickIn) {
         ui.nameModalTitle.textContent = '⚔️ 輸入你的大名，準備踢館！';
-        ui.nameModalDesc.textContent = '已載入好友 Room 排行榜！輸入你的暱稱即可挑戰冠軍幽靈車！';
+        ui.nameModalDesc.textContent = activePkTrack
+          ? `準備挑戰「${activePkTrack.name}」！請輸入不重複的暱稱開戰！`
+          : '已載入好友排行榜！輸入你的暱稱即可挑戰冠軍幽靈車！';
       } else {
         ui.nameModalTitle.textContent = 'DRIVER REGISTRATION';
         ui.nameModalDesc.textContent = 'Pick a cute racer nickname (max 12 chars) for your car tag & trophy card!';
@@ -2422,6 +2465,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       const raw = (ui.playerNameInput.value || '').trim().slice(0, 12);
       const finalName = raw.length > 0 ? raw : 'Racer #1';
+      const dup = findDuplicateNameEntry(finalName);
+      if (dup) {
+        SoundFX.stall();
+        ui.nameErrorMsg.textContent = `⚠️ 此賽道已經有「${dup.name}」了，請換一個不重複的名字！`;
+        ui.nameErrorMsg.classList.add('visible');
+        try { ui.playerNameInput.focus(); } catch (e) {}
+        return;
+      }
+      ui.nameErrorMsg.classList.remove('visible');
       progress.playerName = finalName;
       try { window.localStorage.setItem('mtr_player_name', finalName); } catch (e) {}
       ui.nameModal.classList.remove('active');
@@ -2502,7 +2554,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.pkSeedPreview.innerHTML = `👑 初始擂台主（第 1 名）：<b style="color:#fde047">${escapeHtml(pName)}</b> — <b>Stage ${seed.stage}</b>｜<b>${Number(seed.time).toFixed(1)}s</b>`;
       ui.pkCreatedPanel.classList.remove('visible');
       ui.confirmCreateTrackBtn.disabled = false;
-      ui.confirmCreateTrackBtn.textContent = '🚀 立即建立並複製戰帖';
+      ui.confirmCreateTrackBtn.textContent = '🚀 立即建立專屬 PK 賽道';
       ui.createTrackModal.classList.add('active');
     }
 
@@ -2525,7 +2577,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         durationHours: selectedPkDurationHours,
         creatorName,
         stage: seed.stage,
-        time: seed.time
+        time: seed.time,
+        clientId: getClientId()
       });
 
       ui.confirmCreateTrackBtn.disabled = false;
@@ -3679,6 +3732,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const myRec = roomLeaderboard.find((r) => r.name === playerName) || myCum;
       if (activePkTrack) {
         ui.createPkBtn.style.display = 'none';
+        ui.resShareSplit.style.display = 'grid';
         ui.pkSubmitStatus.className = 'pk-submit-status visible';
         ui.pkSubmitStatus.textContent = `⏳ 正在將成績同步至「${activePkTrack.name}」排行榜...`;
         lastShareUrl = buildTrackUrl(activePkTrack.code);
@@ -3688,7 +3742,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           code: targetCode,
           name: playerName,
           stage: myCum.stage,
-          time: myCum.time
+          time: myCum.time,
+          clientId: getClientId()
         }).then((res) => {
           if (!activePkTrack || activePkTrack.code !== targetCode) return;
           if (res && res.ok && res.track) {
@@ -3702,6 +3757,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             ui.pkSubmitStatus.textContent = res.updated
               ? `🏆 已刷新「${activePkTrack.name}」個人最佳紀錄！目前第 ${res.rank} 名（Stage ${myCum.stage}｜${myCum.time.toFixed(1)}s）`
               : `✅ 已保留你的個人最佳紀錄 PB！目前在「${activePkTrack.name}」暫居第 ${res.rank} 名`;
+          } else if (res && res.duplicateName) {
+            ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
+            ui.pkSubmitStatus.textContent = res.error || '⚠️ 此賽道已經有一樣的名字了，請更換暱稱！';
+            openNameModal(true, true, res.error || '⚠️ 此賽道已經有一樣的名字了，請更換不重複的暱稱！');
           } else if (res && res.expired) {
             if (res.track) activePkTrack = res.track;
             renderPkLobby();
@@ -3714,6 +3773,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         });
       } else {
         ui.createPkBtn.style.display = 'block';
+        ui.resShareSplit.style.display = 'none';
         ui.pkSubmitStatus.className = 'pk-submit-status';
         lastShareUrl = roomShareUrl;
         if (ghostCar && beatGhost && !ghostCar.isRoomLeader) {
@@ -4570,9 +4630,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         renderPkLobby();
         return;
       }
-      if (!progress.playerName) {
+      const dup = progress.playerName ? findDuplicateNameEntry(progress.playerName) : null;
+      if (!progress.playerName || dup) {
         pendingPkKickIn = true;
-        openNameModal(false, true);
+        openNameModal(
+          Boolean(progress.playerName),
+          true,
+          dup ? `⚠️ 此賽道已經有「${dup.name}」了，請先換一個不重複的名字再開戰！` : ''
+        );
       } else {
         renderStageSelect();
         showScreen('stage');

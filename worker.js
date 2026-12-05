@@ -52,7 +52,8 @@ function sortLeaderboard(list) {
       name: String(r.name).trim().slice(0, 16),
       stage: Math.max(1, Math.min(10, Math.round(Number(r.stage) || 1))),
       time: Number(Math.max(0.1, Number(r.time) || 999.9).toFixed(1)),
-      updatedAt: Number(r.updatedAt) || Date.now()
+      updatedAt: Number(r.updatedAt) || Date.now(),
+      ...(r.clientId ? { clientId: String(r.clientId).slice(0, 48) } : {})
     }))
     .sort((a, b) => {
       if (b.stage !== a.stage) return b.stage - a.stage;
@@ -98,6 +99,7 @@ async function handleCreateTrack(request, env) {
 
   const now = Date.now();
   const expiresAt = now + durationHours * 3600 * 1000;
+  const clientId = sanitizeName(body.clientId, '', 48);
   const track = {
     code,
     name: trackName,
@@ -110,7 +112,8 @@ async function handleCreateTrack(request, env) {
         name: creatorName,
         stage,
         time,
-        updatedAt: now
+        updatedAt: now,
+        ...(clientId ? { clientId } : {})
       }
     ]
   };
@@ -180,27 +183,43 @@ async function handleSubmitScore(request, env) {
   }
 
   const name = sanitizeName(body.name, 'Racer #1', 16);
+  const clientId = sanitizeName(body.clientId, '', 48);
   const stage = Math.max(1, Math.min(10, Math.round(Number(body.stage) || 1)));
   const time = Number(Math.max(0.1, Number(body.time) || 999.9).toFixed(1));
 
   const board = sortLeaderboard(track.leaderboard);
-  const idx = board.findIndex((r) => r.name === name);
+  const idx = board.findIndex((r) => r.name.toLowerCase() === name.toLowerCase());
   let updated = false;
 
   if (idx >= 0) {
     const prev = board[idx];
+    if (prev.clientId && clientId && prev.clientId !== clientId) {
+      return jsonResponse({
+        ok: false,
+        duplicateName: true,
+        error: `此賽道已經有「${prev.name}」這個名字了，請更換不重複的暱稱！`,
+        track,
+        serverNow: now
+      }, 409);
+    }
     const isBetter = stage > prev.stage || (stage === prev.stage && time < prev.time);
     if (isBetter) {
-      board[idx] = { name, stage, time, updatedAt: now };
+      board[idx] = {
+        name: prev.name,
+        stage,
+        time,
+        updatedAt: now,
+        ...(clientId ? { clientId } : prev.clientId ? { clientId: prev.clientId } : {})
+      };
       updated = true;
     }
   } else {
-    board.push({ name, stage, time, updatedAt: now });
+    board.push({ name, stage, time, updatedAt: now, ...(clientId ? { clientId } : {}) });
     updated = true;
   }
 
   track.leaderboard = sortLeaderboard(board);
-  const rank = track.leaderboard.findIndex((r) => r.name === name) + 1;
+  const rank = track.leaderboard.findIndex((r) => r.name.toLowerCase() === name.toLowerCase()) + 1;
 
   if (updated) {
     await env.TRACK_KV.put(`track:${code}`, JSON.stringify(track), {
