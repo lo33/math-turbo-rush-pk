@@ -423,12 +423,22 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .victory-close-x { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 95; width: 46px; height: 46px; min-width: 44px; min-height: 44px; border-radius: 50%; border: 2px solid rgba(250, 204, 21, 0.85); background: rgba(15, 23, 42, 0.94); color: #fef08a; font-size: 22px; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65); transition: transform 0.12s ease, background 0.15s ease; }
 .victory-close-x:hover { background: #dc2626; border-color: #fecaca; color: #fff; transform: scale(1.08); }
 .victory-close-x:active { transform: scale(0.94); }
-.victory-poster-shell { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto; padding-top: 12px; }
-#victory-full-img { width: auto; max-width: 100%; max-height: 66dvh; height: auto; aspect-ratio: 9 / 16; display: block; object-fit: contain; border-radius: 18px; border: 2.5px solid #facc15; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 32px rgba(250, 204, 21, 0.25); -webkit-user-select: auto; user-select: auto; }
+.victory-poster-shell { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto; padding-top: 8px; }
+#victory-full-img { width: auto; max-width: 100%; max-height: 64dvh; height: auto; aspect-ratio: 9 / 16; display: block; object-fit: contain; border-radius: 18px; border: 2.5px solid #facc15; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 32px rgba(250, 204, 21, 0.25); -webkit-user-select: auto; user-select: auto; transition: max-height 0.2s ease; }
+#victory-poster-overlay.pk-open #victory-full-img { max-height: 42dvh; }
 .victory-actions-col { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-.btn-victory-share { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c, #dc2626); color: #fff; border: 1.5px solid #fde047; border-radius: 14px; padding: 13px 16px; font-size: 14.5px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #991b1b, 0 10px 24px rgba(234, 88, 12, 0.4); transition: transform 0.1s ease, filter 0.15s ease; }
+.victory-btn-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-victory-share { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c, #dc2626); color: #fff; border: 1.5px solid #fde047; border-radius: 14px; padding: 13px 14px; font-size: 14.5px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #991b1b, 0 10px 24px rgba(234, 88, 12, 0.4); transition: transform 0.1s ease, filter 0.15s ease; }
 .btn-victory-share:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .btn-victory-share:active { transform: translateY(2px); box-shadow: 0 1px 0 #991b1b; }
+.btn-victory-pk { width: 100%; background: linear-gradient(135deg, #7c3aed, #2563eb, #0284c7); color: #fff; border: 1.5px solid #7dd3fc; border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #1e3a8a, 0 10px 22px rgba(37, 99, 235, 0.35); transition: transform 0.1s ease, filter 0.15s ease; }
+.btn-victory-pk:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-victory-pk:active { transform: translateY(2px); box-shadow: 0 1px 0 #1e3a8a; }
+.victory-pk-panel { display: none; width: 100%; background: rgba(15, 23, 42, 0.94); border: 1.5px solid rgba(125, 211, 252, 0.55); border-radius: 16px; padding: 12px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); }
+.victory-pk-panel.visible { display: flex; flex-direction: column; gap: 8px; }
+.victory-pk-panel-head { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 900; color: #7dd3fc; }
+.victory-pk-created-badge { display: none; width: 100%; background: rgba(20, 83, 45, 0.65); border: 1.5px solid #4ade80; border-radius: 14px; padding: 10px 12px; text-align: center; }
+.victory-pk-created-badge.visible { display: flex; flex-direction: column; gap: 6px; }
 .victory-share-toast { display: none; font-size: 12px; font-weight: 800; color: #86efac; background: rgba(20, 83, 45, 0.75); border: 1px solid #4ade80; border-radius: 10px; padding: 6px 12px; text-align: center; }
 .victory-share-toast.visible { display: block; }
 @media (max-width: 600px) {
@@ -841,15 +851,42 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       </div>
     </div>
 
-    <!-- FULL-SCREEN 1ST PLACE VICTORY POSTER OVERLAY -->
+    <!-- FULL-SCREEN 1ST PLACE VICTORY POSTER OVERLAY (INTEGRATED BRAG + PK TRACK HUB) -->
     <div id="victory-poster-overlay" role="dialog" aria-modal="true" aria-label="冠軍恭賀海報">
       <button id="victory-close-x-btn" class="victory-close-x" type="button" aria-label="關閉 / Close">✕</button>
       <div class="victory-poster-shell">
         <img id="victory-full-img" alt="Victory Poster" />
         <div id="victory-share-toast" class="victory-share-toast">✅ 已下載海報並複製戰帖連結！</div>
+
+        <div id="victory-pk-created-badge" class="victory-pk-created-badge">
+          <div id="victory-pk-created-msg" style="font-size:12.5px;font-weight:900;color:#86efac;">✅ PK 賽道已建立！海報 QR 碼已更新</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <span id="victory-pk-code-pill" style="font-family:ui-monospace,monospace;font-size:16px;font-weight:900;color:#fde047;letter-spacing:1.5px;">#AKINA8</span>
+            <button id="victory-enter-pk-btn" class="btn-primary" type="button" style="padding:7px 12px;font-size:12.5px;border-radius:10px;">🏁 進入 PK 大廳</button>
+          </div>
+        </div>
+
+        <div id="victory-pk-panel" class="victory-pk-panel">
+          <div class="victory-pk-panel-head">
+            <span id="victory-pk-panel-title">🏁 建立限時 PK 賽道（自動設你為擂台主）</span>
+            <button id="victory-pk-cancel-btn" type="button" style="background:none;border:none;color:#94a3b8;font-size:13px;font-weight:800;cursor:pointer;padding:2px 6px;">收起</button>
+          </div>
+          <div class="track-name-row" style="margin-bottom:0;">
+            <input id="victory-pk-name-input" class="track-name-input" type="text" maxlength="28" autocomplete="off" placeholder="輸入你的專屬賽道名稱..." style="padding:9px 11px;font-size:13.5px;" />
+            <button id="victory-pk-roll-btn" class="dice-btn" type="button" title="隨機切換酷炫賽道名稱" aria-label="隨機切換賽道名稱" style="padding:9px 12px;font-size:16px;">🎲</button>
+          </div>
+          <div class="duration-grid" id="victory-pk-duration-grid" style="margin-bottom:0;">
+            <button class="duration-btn active" type="button" data-hours="24" style="padding:7px 6px;font-size:12px;">⚡ 24 小時</button>
+            <button class="duration-btn" type="button" data-hours="72" style="padding:7px 6px;font-size:12px;">🔥 3 天</button>
+            <button class="duration-btn" type="button" data-hours="168" style="padding:7px 6px;font-size:12px;">👑 7 天</button>
+          </div>
+          <button id="victory-pk-confirm-btn" class="btn-create-pk" type="button" style="padding:11px 14px;font-size:13.5px;">🚀 立即建立並更新海報 QR</button>
+        </div>
+
         <div class="victory-actions-col">
-          <button id="victory-share-btn" class="btn-victory-share" type="button">📸 炫耀戰績＆邀請好友PK</button>
-          <button id="victory-close-btn" class="btn-secondary" type="button" style="width:100%;">關閉 / 繼續 ➔</button>
+          <button id="victory-share-btn" class="btn-victory-share" type="button">📸 跟好友炫耀戰績</button>
+          <button id="victory-create-pk-btn" class="btn-victory-pk" type="button">🏁 建立限時 PK 賽道（邀好友踢館）</button>
+          <button id="victory-line-btn" class="btn-line-share" type="button" style="display:none;width:100%;padding:12px 14px;font-size:14px;">💬 傳到 LINE 跟好友炫耀／踢館</button>
         </div>
       </div>
     </div>
@@ -1131,8 +1168,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         showcaseLblBoost: '加速爆發',
         showcaseLblGrip: '抓地防熄',
         showcaseConfirmBtn: '確認座駕，進入賽道！🏁',
-        victoryShareBtn: '📸 炫耀戰績＆邀請好友PK',
-        victoryCloseBtn: '關閉 / 繼續 ➔',
+        victoryShareBtn: '📸 跟好友炫耀戰績',
+        victoryCreatePkBtn: '🏁 建立限時 PK 賽道（邀好友踢館）',
+        victoryLineBtn: '💬 傳到 LINE 跟好友炫耀／踢館',
+        victoryPkPanelTitle: '🏁 建立限時 PK 賽道（自動設你為擂台主）',
+        victoryPkCancelBtn: '收起',
+        victoryPkConfirmBtn: '🚀 立即建立並更新海報 QR',
+        victoryPkCreatingBtn: '⏳ 正在建立專屬 PK 賽道...',
+        victoryPkEnterBtn: '🏁 進入 PK 大廳',
+        victoryPkCreatedMsg: '✅ PK 賽道已建立！海報 QR 碼與連結已同步更新',
         victoryShareCopied: '✅ 已下載 9:16 戰報海報並複製戰帖連結！',
         posterStatSpeed: '最高時速',
         nameKickTitle: '⚔️ 輸入你的大名，準備踢館！',
@@ -1359,8 +1403,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         showcaseLblBoost: 'BOOST',
         showcaseLblGrip: 'GRIP',
         showcaseConfirmBtn: 'CONFIRM & RACE! 🏁',
-        victoryShareBtn: '📸 Share Victory Card & Invite',
-        victoryCloseBtn: 'Close / Continue ➔',
+        victoryShareBtn: '📸 Brag & Share Poster',
+        victoryCreatePkBtn: '🏁 Create Time-Limited PK Track',
+        victoryLineBtn: '💬 Share Challenge on LINE',
+        victoryPkPanelTitle: '🏁 Create PK Track (Seeds You as #1)',
+        victoryPkCancelBtn: 'Hide',
+        victoryPkConfirmBtn: '🚀 Create & Update Poster QR',
+        victoryPkCreatingBtn: '⏳ Creating PK Track...',
+        victoryPkEnterBtn: '🏁 Enter PK Lobby',
+        victoryPkCreatedMsg: '✅ PK Track Created! Poster QR & link updated',
         victoryShareCopied: '✅ Saved 9:16 poster & copied challenge link!',
         posterStatSpeed: 'TOP SPEED',
         nameKickTitle: '⚔️ ENTER YOUR NAME TO CHALLENGE!',
@@ -2779,8 +2830,18 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
       const victoryShareBtn = document.getElementById('victory-share-btn');
       if (victoryShareBtn) victoryShareBtn.textContent = t('victoryShareBtn');
-      const victoryCloseBtn = document.getElementById('victory-close-btn');
-      if (victoryCloseBtn) victoryCloseBtn.textContent = t('victoryCloseBtn');
+      const victoryCreatePkBtn = document.getElementById('victory-create-pk-btn');
+      if (victoryCreatePkBtn) victoryCreatePkBtn.textContent = t('victoryCreatePkBtn');
+      const victoryLineBtn = document.getElementById('victory-line-btn');
+      if (victoryLineBtn) victoryLineBtn.textContent = t('victoryLineBtn');
+      const victoryPkPanelTitle = document.getElementById('victory-pk-panel-title');
+      if (victoryPkPanelTitle) victoryPkPanelTitle.textContent = t('victoryPkPanelTitle');
+      const victoryPkCancelBtn = document.getElementById('victory-pk-cancel-btn');
+      if (victoryPkCancelBtn) victoryPkCancelBtn.textContent = t('victoryPkCancelBtn');
+      const victoryPkConfirmBtn = document.getElementById('victory-pk-confirm-btn');
+      if (victoryPkConfirmBtn && !victoryPkConfirmBtn.disabled) victoryPkConfirmBtn.textContent = t('victoryPkConfirmBtn');
+      const victoryEnterPkBtn = document.getElementById('victory-enter-pk-btn');
+      if (victoryEnterPkBtn) victoryEnterPkBtn.textContent = t('victoryPkEnterBtn');
       const chPill = document.querySelector('.challenge-alert-pill');
       if (chPill) chPill.textContent = t('challengePill');
       if (ui.declineChallengeBtn) ui.declineChallengeBtn.textContent = t('challengeDecline');
@@ -3354,72 +3415,534 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function drawPosterStageBackground(p, stageId, isWin, W, H) {
       const themeMap = {
-        1: { c0: '#0ea5e9', c1: '#0369a1', c2: '#064e3b', accent: '#4ade80', deco: 'sun' },
-        2: { c0: '#06b6d4', c1: '#0e7490', c2: '#0f172a', accent: '#38bdf8', deco: 'waves' },
-        3: { c0: '#3b82f6', c1: '#1e3a8a', c2: '#0f172a', accent: '#facc15', deco: 'city' },
-        4: { c0: '#f59e0b', c1: '#9a3412', c2: '#1c1917', accent: '#fbbf24', deco: 'dunes' },
-        5: { c0: '#d946ef', c1: '#312e81', c2: '#09090b', accent: '#f0abfc', deco: 'neon' },
-        6: { c0: '#38bdf8', c1: '#1e3a8a', c2: '#0f172a', accent: '#bae6fd', deco: 'peaks' },
-        7: { c0: '#22d3ee', c1: '#0f172a', c2: '#020617', accent: '#22d3ee', deco: 'tunnel' },
-        8: { c0: '#ef4444', c1: '#7f1d1d', c2: '#09090b', accent: '#fb923c', deco: 'lava' },
-        9: { c0: '#8b5cf6', c1: '#1e1b4b', c2: '#020617', accent: '#a78bfa', deco: 'stars' },
-        10: { c0: '#eab308', c1: '#2c1e05', c2: '#05060b', accent: '#facc15', deco: 'crown' }
+        1:  { accent: '#4ade80' }, // 陽光新手村
+        2:  { accent: '#38bdf8' }, // 海風海岸線
+        3:  { accent: '#facc15' }, // 都會高架橋
+        4:  { accent: '#fbbf24' }, // 沙漠海市蜃樓
+        5:  { accent: '#f0abfc' }, // 霓虹東京夜
+        6:  { accent: '#7dd3fc' }, // 阿爾卑斯髮夾彎
+        7:  { accent: '#22d3ee' }, // 賽博光速隧道
+        8:  { accent: '#fb923c' }, // 熔岩火山峽谷
+        9:  { accent: '#a78bfa' }, // 平流層跨海大橋
+        10: { accent: '#facc15' }  // 世界冠軍巔峰
       };
       const th = themeMap[stageId] || themeMap[10];
-      const bg = p.createRadialGradient(W / 2, 420, 30, W / 2, 600, 820);
-      bg.addColorStop(0, isWin ? th.c0 : '#7f1d1d');
-      bg.addColorStop(0.45, isWin ? th.c1 : '#1e1b4b');
-      bg.addColorStop(1, th.c2);
-      p.fillStyle = bg;
-      p.fillRect(0, 0, W, H);
-
-      // Subtle atmospheric stage motifs
       p.save();
-      p.globalAlpha = 0.22;
-      if (th.deco === 'sun' || th.deco === 'crown') {
-        p.fillStyle = th.accent;
+
+      if (stageId === 1) {
+        // 1. 陽光新手村：藍天白雲、暖陽光芒、綠意山丘、風車小屋與起跑公路
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#0284c7');
+        sky.addColorStop(0.38, '#38bdf8');
+        sky.addColorStop(0.56, '#86efac');
+        sky.addColorStop(1, '#064e3b');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Warm Sun & Rays
+        const sunX = 148, sunY = 300;
+        p.save();
+        p.globalAlpha = 0.22;
+        p.fillStyle = '#fef08a';
         for (let i = 0; i < 12; i++) {
-          const ang = (Math.PI * 2 * i) / 12;
+          const a = (Math.PI * 2 * i) / 12;
           p.beginPath();
-          p.moveTo(W / 2, 410);
-          p.lineTo(W / 2 + Math.cos(ang - 0.08) * 760, 410 + Math.sin(ang - 0.08) * 760);
-          p.lineTo(W / 2 + Math.cos(ang + 0.08) * 760, 410 + Math.sin(ang + 0.08) * 760);
+          p.moveTo(sunX, sunY);
+          p.lineTo(sunX + Math.cos(a - 0.08) * 520, sunY + Math.sin(a - 0.08) * 520);
+          p.lineTo(sunX + Math.cos(a + 0.08) * 520, sunY + Math.sin(a + 0.08) * 520);
           p.closePath();
           p.fill();
         }
-      } else if (th.deco === 'neon' || th.deco === 'tunnel') {
-        p.strokeStyle = th.accent;
-        p.lineWidth = 3;
-        for (let r = 120; r <= 540; r += 75) {
-          p.beginPath();
-          p.arc(W / 2, 410, r, 0, Math.PI * 2);
-          p.stroke();
-        }
-      } else if (th.deco === 'lava' || th.deco === 'stars') {
-        p.fillStyle = th.accent;
-        for (let i = 0; i < 36; i++) {
-          const sx = (i * 197 + 43) % W;
-          const sy = (i * 293 + 71) % H;
-          p.beginPath();
-          p.arc(sx, sy, (i % 4) + 2, 0, Math.PI * 2);
-          p.fill();
-        }
-      } else if (th.deco === 'peaks' || th.deco === 'dunes') {
-        p.fillStyle = th.accent;
+        p.restore();
+        const sunGlow = p.createRadialGradient(sunX, sunY, 12, sunX, sunY, 110);
+        sunGlow.addColorStop(0, '#fef9c3');
+        sunGlow.addColorStop(0.45, '#fde047');
+        sunGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        p.fillStyle = sunGlow;
         p.beginPath();
-        p.moveTo(0, 620); p.lineTo(180, 430); p.lineTo(360, 580); p.lineTo(540, 410); p.lineTo(W, 600); p.lineTo(W, H); p.lineTo(0, H);
-        p.closePath();
+        p.arc(sunX, sunY, 110, 0, Math.PI * 2);
         p.fill();
-      } else {
-        p.strokeStyle = th.accent;
-        p.lineWidth = 4;
-        for (let y = 180; y < 740; y += 90) {
+
+        // Fluffy Clouds
+        p.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        [[520, 260, 1], [610, 310, 0.75], [270, 240, 0.65]].forEach(([cx, cy, sc]) => {
           p.beginPath();
-          p.moveTo(0, y);
-          p.bezierCurveTo(220, y - 40, 500, y + 40, W, y);
+          p.arc(cx, cy, 26 * sc, 0, Math.PI * 2);
+          p.arc(cx + 26 * sc, cy - 8 * sc, 32 * sc, 0, Math.PI * 2);
+          p.arc(cx + 56 * sc, cy, 24 * sc, 0, Math.PI * 2);
+          p.fill();
+        });
+
+        // Rolling Green Hills
+        p.fillStyle = '#22c55e';
+        p.beginPath();
+        p.moveTo(0, 520); p.quadraticCurveTo(180, 440, 380, 510); p.quadraticCurveTo(560, 570, W, 470);
+        p.lineTo(W, H); p.lineTo(0, H); p.closePath(); p.fill();
+
+        p.fillStyle = '#15803d';
+        p.beginPath();
+        p.moveTo(0, 560); p.quadraticCurveTo(220, 510, 460, 560); p.quadraticCurveTo(600, 595, W, 535);
+        p.lineTo(W, H); p.lineTo(0, H); p.closePath(); p.fill();
+
+        // Cute Village Windmill & Cottages
+        p.fillStyle = '#065f46';
+        p.fillRect(88, 430, 34, 64);
+        p.beginPath(); p.moveTo(82, 430); p.lineTo(105, 405); p.lineTo(128, 430); p.closePath(); p.fill();
+        p.strokeStyle = '#dcfce7'; p.lineWidth = 4;
+        for (let i = 0; i < 4; i++) {
+          const a = Math.PI / 4 + (Math.PI / 2) * i;
+          p.beginPath(); p.moveTo(105, 432); p.lineTo(105 + Math.cos(a) * 34, 432 + Math.sin(a) * 34); p.stroke();
+        }
+        // Trees
+        [[590, 480], [645, 465], [535, 495], [160, 492]].forEach(([tx, ty]) => {
+          p.fillStyle = '#14532d';
+          p.beginPath(); p.arc(tx, ty, 24, 0, Math.PI * 2); p.fill();
+          p.fillStyle = '#166534';
+          p.beginPath(); p.arc(tx - 6, ty - 6, 18, 0, Math.PI * 2); p.fill();
+        });
+
+        // Starter Road Perspective
+        p.fillStyle = '#334155';
+        p.beginPath(); p.moveTo(310, 520); p.lineTo(410, 520); p.lineTo(580, H); p.lineTo(140, H); p.closePath(); p.fill();
+        p.strokeStyle = 'rgba(255,255,255,0.45)'; p.lineWidth = 4; p.setLineDash([22, 18]);
+        p.beginPath(); p.moveTo(W / 2, 530); p.lineTo(W / 2, H); p.stroke(); p.setLineDash([]);
+      } else if (stageId === 2) {
+        // 2. 海風海岸線：碧海藍天、金色夕陽海面反光、層層浪花、椰子樹與海鷗
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#0284c7');
+        sky.addColorStop(0.34, '#0ea5e9');
+        sky.addColorStop(0.46, '#38bdf8');
+        sky.addColorStop(0.55, '#0369a1');
+        sky.addColorStop(1, '#082f49');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Coastal Sun & Sea Reflection
+        const sunX = 560, sunY = 395;
+        const sunG = p.createRadialGradient(sunX, sunY, 10, sunX, sunY, 120);
+        sunG.addColorStop(0, '#fef08a');
+        sunG.addColorStop(0.4, 'rgba(253, 224, 71, 0.55)');
+        sunG.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        p.fillStyle = sunG;
+        p.beginPath(); p.arc(sunX, sunY, 120, 0, Math.PI * 2); p.fill();
+
+        // Ocean Horizon Band
+        p.fillStyle = '#0284c7';
+        p.fillRect(0, 445, W, H - 445);
+        // Sparkling water shimmer
+        p.fillStyle = 'rgba(254, 240, 138, 0.45)';
+        for (let i = 0; i < 10; i++) {
+          const wy = 462 + i * 16;
+          const ww = 90 - i * 5;
+          p.fillRect(sunX - ww / 2 + (i % 2 ? 10 : -10), wy, ww, 4);
+        }
+
+        // Layered Ocean Waves & Foam
+        const waveColors = ['rgba(56, 189, 248, 0.35)', 'rgba(125, 211, 252, 0.28)', 'rgba(14, 165, 233, 0.4)'];
+        for (let w = 0; w < 6; w++) {
+          const baseY = 485 + w * 95;
+          p.fillStyle = waveColors[w % waveColors.length];
+          p.beginPath();
+          p.moveTo(0, baseY);
+          for (let x = 0; x <= W; x += 60) {
+            p.quadraticCurveTo(x + 30, baseY - 20 + (w % 2) * 8, x + 60, baseY);
+          }
+          p.lineTo(W, H); p.lineTo(0, H); p.closePath(); p.fill();
+
+          p.strokeStyle = 'rgba(224, 242, 254, 0.35)';
+          p.lineWidth = 3;
+          p.beginPath();
+          p.moveTo(0, baseY);
+          for (let x = 0; x <= W; x += 60) {
+            p.quadraticCurveTo(x + 30, baseY - 20 + (w % 2) * 8, x + 60, baseY);
+          }
           p.stroke();
+        }
+
+        // Sandy Shore Curve on Left
+        p.fillStyle = 'rgba(253, 230, 138, 0.25)';
+        p.beginPath(); p.moveTo(0, 530); p.quadraticCurveTo(180, 620, 80, H); p.lineTo(0, H); p.closePath(); p.fill();
+
+        // Palm Tree Silhouettes Framing Both Sides
+        const drawPalm = (bx, by, lean, scale) => {
+          p.save();
+          p.fillStyle = '#0c4a6e';
+          p.strokeStyle = '#0c4a6e';
+          p.lineWidth = 12 * scale;
+          p.lineCap = 'round';
+          const topX = bx + lean * scale, topY = by - 170 * scale;
+          p.beginPath(); p.moveTo(bx, by); p.quadraticCurveTo(bx + lean * 0.4 * scale, by - 90 * scale, topX, topY); p.stroke();
+          for (let i = 0; i < 6; i++) {
+            const a = -Math.PI + (Math.PI * 1.15 * i) / 5 + (lean > 0 ? 0.1 : -0.2);
+            p.lineWidth = 7 * scale;
+            p.beginPath();
+            p.moveTo(topX, topY);
+            p.quadraticCurveTo(topX + Math.cos(a) * 45 * scale, topY + Math.sin(a) * 28 * scale, topX + Math.cos(a) * 82 * scale, topY + Math.sin(a) * 58 * scale + 20 * scale);
+            p.stroke();
+          }
+          p.restore();
+        };
+        drawPalm(38, 600, 38, 1.05);
+        drawPalm(684, 580, -42, 0.95);
+
+        // Seagulls
+        p.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+        p.lineWidth = 2.5;
+        [[210, 290], [250, 315], [470, 270]].forEach(([gx, gy]) => {
+          p.beginPath();
+          p.moveTo(gx - 12, gy + 4); p.quadraticCurveTo(gx - 5, gy - 6, gx, gy + 2);
+          p.quadraticCurveTo(gx + 5, gy - 6, gx + 12, gy + 4);
+          p.stroke();
+        });
+      } else if (stageId === 3) {
+        // 3. 都會高架橋：暮光藍天、摩天大樓剪影與發光窗格、高架橋墩與車流光軌
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#0f172a');
+        sky.addColorStop(0.35, '#1e3a8a');
+        sky.addColorStop(0.65, '#1d4ed8');
+        sky.addColorStop(1, '#090d16');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // City Skyline Silhouettes + Lit Windows
+        const bldgs = [
+          [20, 330, 82, 260], [95, 270, 74, 320], [162, 360, 68, 230],
+          [225, 300, 76, 290], [420, 310, 78, 280], [492, 255, 86, 335],
+          [572, 340, 72, 250], [638, 295, 76, 295]
+        ];
+        bldgs.forEach(([bx, by, bw, bh]) => {
+          p.fillStyle = '#0f172a';
+          p.fillRect(bx, by, bw, bh);
+          p.fillStyle = 'rgba(250, 204, 21, 0.36)';
+          for (let wy = by + 16; wy < by + bh - 30; wy += 20) {
+            for (let wx = bx + 10; wx < bx + bw - 14; wx += 16) {
+              if ((wx + wy) % 3 !== 0) p.fillRect(wx, wy, 8, 10);
+            }
+          }
+        });
+
+        // Elevated Highway Viaduct + Pillars
+        p.fillStyle = '#1e293b';
+        p.fillRect(0, 520, W, 38);
+        p.fillStyle = '#334155';
+        p.fillRect(0, 514, W, 8);
+        for (let px = 60; px < W; px += 140) {
+          p.fillStyle = '#0f172a';
+          p.fillRect(px, 558, 34, H - 558);
+        }
+        // Streetlights & Speed Light Trails
+        for (let lx = 45; lx < W; lx += 90) {
+          p.fillStyle = '#fde047';
+          p.beginPath(); p.arc(lx, 502, 5, 0, Math.PI * 2); p.fill();
+          const lg = p.createRadialGradient(lx, 502, 2, lx, 502, 28);
+          lg.addColorStop(0, 'rgba(253, 224, 71, 0.55)'); lg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+          p.fillStyle = lg; p.beginPath(); p.arc(lx, 502, 28, 0, Math.PI * 2); p.fill();
+        }
+        p.strokeStyle = 'rgba(56, 189, 248, 0.55)'; p.lineWidth = 4;
+        p.beginPath(); p.moveTo(0, 534); p.lineTo(W, 534); p.stroke();
+        p.strokeStyle = 'rgba(251, 113, 133, 0.5)'; p.lineWidth = 3;
+        p.beginPath(); p.moveTo(0, 544); p.lineTo(W, 544); p.stroke();
+      } else if (stageId === 4) {
+        // 4. 沙漠海市蜃樓：熾熱大漠夕陽、海市蜃樓光環、金黃沙丘與仙人掌剪影
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#9a3412');
+        sky.addColorStop(0.32, '#ea580c');
+        sky.addColorStop(0.52, '#f59e0b');
+        sky.addColorStop(1, '#1c1917');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Blazing Sun + Mirage Shimmer Rings
+        const sunG = p.createRadialGradient(W / 2, 355, 20, W / 2, 355, 175);
+        sunG.addColorStop(0, '#fef9c3');
+        sunG.addColorStop(0.38, '#fbbf24');
+        sunG.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        p.fillStyle = sunG;
+        p.beginPath(); p.arc(W / 2, 355, 175, 0, Math.PI * 2); p.fill();
+
+        p.strokeStyle = 'rgba(254, 243, 199, 0.25)';
+        p.lineWidth = 2;
+        for (let r = 135; r <= 230; r += 30) {
+          p.beginPath(); p.ellipse(W / 2, 365, r * 1.4, r * 0.45, 0, 0, Math.PI * 2); p.stroke();
+        }
+
+        // Distant Mirage Pyramid Silhouette
+        p.fillStyle = 'rgba(124, 45, 18, 0.45)';
+        p.beginPath(); p.moveTo(430, 505); p.lineTo(520, 415); p.lineTo(610, 505); p.closePath(); p.fill();
+
+        // Layered Sand Dunes
+        p.fillStyle = '#d97706';
+        p.beginPath(); p.moveTo(0, 515); p.quadraticCurveTo(180, 445, 370, 520); p.quadraticCurveTo(560, 580, W, 480);
+        p.lineTo(W, H); p.lineTo(0, H); p.closePath(); p.fill();
+
+        p.fillStyle = '#78350f';
+        p.beginPath(); p.moveTo(0, 585); p.quadraticCurveTo(220, 520, 440, 595); p.quadraticCurveTo(600, 645, W, 560);
+        p.lineTo(W, H); p.lineTo(0, H); p.closePath(); p.fill();
+
+        // Saguaro Cactus Silhouettes
+        const drawCactus = (cx, cy, s) => {
+          p.fillStyle = '#292524';
+          p.beginPath(); p.roundRect(cx - 10 * s, cy - 110 * s, 20 * s, 115 * s, 10 * s); p.fill();
+          p.beginPath(); p.roundRect(cx - 38 * s, cy - 75 * s, 32 * s, 14 * s, 7 * s); p.fill();
+          p.beginPath(); p.roundRect(cx - 38 * s, cy - 100 * s, 14 * s, 36 * s, 7 * s); p.fill();
+          p.beginPath(); p.roundRect(cx + 6 * s, cy - 60 * s, 32 * s, 14 * s, 7 * s); p.fill();
+          p.beginPath(); p.roundRect(cx + 24 * s, cy - 90 * s, 14 * s, 42 * s, 7 * s); p.fill();
+        };
+        drawCactus(86, 595, 0.95);
+        drawCactus(635, 575, 0.85);
+      } else if (stageId === 5) {
+        // 5. 霓虹東京夜：賽博紫夜空、東京鐵塔剪影、發光霓虹看板與雨夜光軌
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#09090b');
+        sky.addColorStop(0.35, '#3b0764');
+        sky.addColorStop(0.65, '#1e1b4b');
+        sky.addColorStop(1, '#09090b');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Tokyo Tower Silhouette on Right
+        p.save();
+        p.strokeStyle = '#f43f5e';
+        p.lineWidth = 3;
+        p.globalAlpha = 0.75;
+        p.beginPath();
+        p.moveTo(595, 250); p.lineTo(545, 550);
+        p.moveTo(595, 250); p.lineTo(645, 550);
+        p.moveTo(570, 390); p.lineTo(620, 390);
+        p.moveTo(558, 465); p.lineTo(632, 465);
+        p.stroke();
+        p.fillStyle = '#fb7185';
+        p.beginPath(); p.arc(595, 246, 5, 0, Math.PI * 2); p.fill();
+        p.restore();
+
+        // Neon City Buildings & Glowing Signs
+        [[30, 310, 90, 260, '#22d3ee'], [130, 360, 75, 210, '#f472b6'], [480, 340, 82, 230, '#a855f7']].forEach(([bx, by, bw, bh, nc]) => {
+          p.fillStyle = '#09090b';
+          p.fillRect(bx, by, bw, bh);
+          p.strokeStyle = nc;
+          p.lineWidth = 3;
+          p.strokeRect(bx + 14, by + 22, 26, 95);
+          p.fillStyle = nc;
+          p.globalAlpha = 0.28;
+          p.fillRect(bx + 14, by + 22, 26, 95);
+          p.globalAlpha = 1;
+        });
+
+        // Diagonal Neon Speed Streaks
+        p.save();
+        p.globalAlpha = 0.38;
+        p.strokeStyle = '#f0abfc'; p.lineWidth = 4;
+        for (let i = 0; i < 6; i++) {
+          p.beginPath(); p.moveTo(-40 + i * 160, 620); p.lineTo(140 + i * 160, 420); p.stroke();
+        }
+        p.strokeStyle = '#22d3ee'; p.lineWidth = 3;
+        for (let i = 0; i < 5; i++) {
+          p.beginPath(); p.moveTo(30 + i * 170, 650); p.lineTo(180 + i * 170, 460); p.stroke();
+        }
+        p.restore();
+      } else if (stageId === 6) {
+        // 6. 阿爾卑斯髮夾彎：壯麗雪山群峰、松林剪影與蜿蜒髮夾彎山道
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#0369a1');
+        sky.addColorStop(0.38, '#38bdf8');
+        sky.addColorStop(0.62, '#1e3a8a');
+        sky.addColorStop(1, '#0f172a');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Snow-Capped Alpine Peaks
+        const peaks = [[0, 520, 150, 310, 310, 520], [180, 530, 360, 275, 540, 530], [410, 525, 580, 305, W, 525]];
+        peaks.forEach(([x1, y1, px, py, x2, y2]) => {
+          p.fillStyle = '#334155';
+          p.beginPath(); p.moveTo(x1, y1); p.lineTo(px, py); p.lineTo(x2, y2); p.closePath(); p.fill();
+          // Snow cap
+          p.fillStyle = '#f8fafc';
+          p.beginPath();
+          p.moveTo(px, py);
+          p.lineTo(px - (px - x1) * 0.42, py + (y1 - py) * 0.42);
+          p.lineTo(px, py + (y1 - py) * 0.32);
+          p.lineTo(px + (x2 - px) * 0.42, py + (y2 - py) * 0.42);
+          p.closePath();
+          p.fill();
+        });
+
+        // Winding Hairpin Mountain Road
+        p.strokeStyle = '#1e293b'; p.lineWidth = 48; p.lineCap = 'round';
+        p.beginPath();
+        p.moveTo(220, 520); p.bezierCurveTo(560, 540, 120, 620, 500, 680);
+        p.stroke();
+        p.strokeStyle = 'rgba(248, 250, 252, 0.45)'; p.lineWidth = 4; p.setLineDash([16, 16]);
+        p.beginPath();
+        p.moveTo(220, 520); p.bezierCurveTo(560, 540, 120, 620, 500, 680);
+        p.stroke(); p.setLineDash([]);
+
+        // Pine Tree Silhouettes
+        p.fillStyle = '#0f172a';
+        for (let tx = 20; tx < W; tx += 46) {
+          if (tx > 210 && tx < 510) continue;
+          p.beginPath(); p.moveTo(tx, 540); p.lineTo(tx + 18, 480); p.lineTo(tx + 36, 540); p.closePath(); p.fill();
+        }
+      } else if (stageId === 7) {
+        // 7. 賽博光速隧道：3D 透視光速隧道環、賽博網格與青藍光子流
+        const bg = p.createRadialGradient(W / 2, 420, 20, W / 2, 520, 760);
+        bg.addColorStop(0, '#0891b2');
+        bg.addColorStop(0.45, '#0f172a');
+        bg.addColorStop(1, '#020617');
+        p.fillStyle = bg;
+        p.fillRect(0, 0, W, H);
+
+        // Perspective Tunnel Rings
+        const cx = W / 2, cy = 425;
+        for (let i = 1; i <= 9; i++) {
+          const r = i * 62;
+          p.strokeStyle = i % 2 === 0 ? 'rgba(34, 211, 238, 0.42)' : 'rgba(56, 189, 248, 0.25)';
+          p.lineWidth = i % 2 === 0 ? 3.5 : 2;
+          p.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const a = (Math.PI * 2 * k) / 8 + Math.PI / 8;
+            const px = cx + Math.cos(a) * r;
+            const py = cy + Math.sin(a) * r * 1.15;
+            if (k === 0) p.moveTo(px, py); else p.lineTo(px, py);
+          }
+          p.closePath();
+          p.stroke();
+        }
+
+        // Lightspeed Radial Streaks
+        p.strokeStyle = 'rgba(103, 232, 249, 0.35)';
+        p.lineWidth = 2.5;
+        for (let i = 0; i < 24; i++) {
+          const a = (Math.PI * 2 * i) / 24;
+          p.beginPath();
+          p.moveTo(cx + Math.cos(a) * 145, cy + Math.sin(a) * 145);
+          p.lineTo(cx + Math.cos(a) * 720, cy + Math.sin(a) * 720);
+          p.stroke();
+        }
+      } else if (stageId === 8) {
+        // 8. 熔岩火山峽谷：噴發火山剪影、赤紅熔岩流與飛濺火星
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#18181b');
+        sky.addColorStop(0.35, '#7f1d1d');
+        sky.addColorStop(0.58, '#dc2626');
+        sky.addColorStop(1, '#09090b');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Erupting Volcano Peak + Glowing Crater
+        p.fillStyle = '#18181b';
+        p.beginPath();
+        p.moveTo(80, 580); p.lineTo(300, 330); p.lineTo(420, 330); p.lineTo(640, 580); p.closePath(); p.fill();
+        const craterG = p.createRadialGradient(W / 2, 330, 8, W / 2, 330, 120);
+        craterG.addColorStop(0, '#fef08a');
+        craterG.addColorStop(0.45, '#f97316');
+        craterG.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        p.fillStyle = craterG;
+        p.beginPath(); p.arc(W / 2, 330, 120, 0, Math.PI * 2); p.fill();
+
+        // Molten Lava Rivers
+        p.strokeStyle = '#fb923c'; p.lineWidth = 8; p.lineCap = 'round';
+        p.beginPath(); p.moveTo(340, 335); p.quadraticCurveTo(280, 440, 210, 560); p.stroke();
+        p.beginPath(); p.moveTo(385, 335); p.quadraticCurveTo(450, 450, 515, 570); p.stroke();
+        p.strokeStyle = '#fef08a'; p.lineWidth = 3;
+        p.beginPath(); p.moveTo(340, 335); p.quadraticCurveTo(280, 440, 210, 560); p.stroke();
+
+        // Floating Glowing Embers
+        for (let i = 0; i < 42; i++) {
+          const ex = (i * 173 + 29) % W;
+          const ey = (i * 251 + 61) % H;
+          p.fillStyle = i % 2 === 0 ? 'rgba(251, 146, 60, 0.72)' : 'rgba(254, 240, 138, 0.65)';
+          p.beginPath(); p.arc(ex, ey, (i % 4) + 2, 0, Math.PI * 2); p.fill();
+        }
+      } else if (stageId === 9) {
+        // 9. 平流層跨海大橋：深邃星空、平流層弧線光暈、雙塔吊橋鋼纜剪影
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#020617');
+        sky.addColorStop(0.35, '#1e1b4b');
+        sky.addColorStop(0.62, '#1d4ed8');
+        sky.addColorStop(1, '#020617');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Twinkling Stars
+        p.fillStyle = 'rgba(224, 231, 255, 0.75)';
+        for (let i = 0; i < 48; i++) {
+          const sx = (i * 197 + 43) % W;
+          const sy = (i * 223 + 31) % 620;
+          p.beginPath(); p.arc(sx, sy, (i % 3) + 1.2, 0, Math.PI * 2); p.fill();
+        }
+
+        // Curved Earth Stratosphere Horizon Glow
+        const horG = p.createRadialGradient(W / 2, 1080, 460, W / 2, 1080, 620);
+        horG.addColorStop(0, 'rgba(56, 189, 248, 0)');
+        horG.addColorStop(0.75, 'rgba(56, 189, 248, 0.35)');
+        horG.addColorStop(1, 'rgba(167, 139, 250, 0)');
+        p.fillStyle = horG;
+        p.fillRect(0, 420, W, 300);
+
+        // Twin Suspension Bridge Pylons & Cables
+        p.fillStyle = '#0f172a';
+        p.fillRect(108, 295, 24, 290);
+        p.fillRect(588, 295, 24, 290);
+        p.fillRect(0, 530, W, 16);
+        p.strokeStyle = 'rgba(167, 139, 250, 0.65)';
+        p.lineWidth = 3.5;
+        p.beginPath(); p.moveTo(0, 460); p.quadraticCurveTo(60, 440, 120, 305); p.stroke();
+        p.beginPath(); p.moveTo(120, 305); p.quadraticCurveTo(W / 2, 515, 600, 305); p.stroke();
+        p.beginPath(); p.moveTo(600, 305); p.quadraticCurveTo(660, 440, W, 460); p.stroke();
+      } else {
+        // 10. 世界冠軍巔峰：金碧輝煌冠軍競技場、探照燈束、煙火與皇冠光環
+        const sky = p.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#09090b');
+        sky.addColorStop(0.32, '#422006');
+        sky.addColorStop(0.6, '#713f12');
+        sky.addColorStop(1, '#05060b');
+        p.fillStyle = sky;
+        p.fillRect(0, 0, W, H);
+
+        // Crossing Stadium Spotlight Beams
+        p.save();
+        p.globalAlpha = 0.22;
+        p.fillStyle = '#fde047';
+        p.beginPath(); p.moveTo(60, 590); p.lineTo(290, 160); p.lineTo(410, 160); p.closePath(); p.fill();
+        p.beginPath(); p.moveTo(W - 60, 590); p.lineTo(W - 410, 160); p.lineTo(W - 290, 160); p.closePath(); p.fill();
+        p.restore();
+
+        // Celebratory Fireworks Bursts
+        [[145, 290, '#facc15'], [575, 280, '#fb7185']].forEach(([fx, fy, fc]) => {
+          p.strokeStyle = fc;
+          p.lineWidth = 2.5;
+          for (let i = 0; i < 14; i++) {
+            const a = (Math.PI * 2 * i) / 14;
+            p.beginPath();
+            p.moveTo(fx + Math.cos(a) * 14, fy + Math.sin(a) * 14);
+            p.lineTo(fx + Math.cos(a) * 56, fy + Math.sin(a) * 56);
+            p.stroke();
+          }
+        });
+
+        // Subtle Regal Crown Watermark Behind Car
+        p.save();
+        p.globalAlpha = 0.16;
+        p.fillStyle = '#facc15';
+        p.beginPath();
+        p.moveTo(250, 495); p.lineTo(235, 365); p.lineTo(305, 425); p.lineTo(W / 2, 340);
+        p.lineTo(415, 425); p.lineTo(485, 365); p.lineTo(470, 495); p.closePath(); p.fill();
+        p.restore();
+
+        // Floating Golden Confetti
+        for (let i = 0; i < 36; i++) {
+          const cx = (i * 181 + 37) % W;
+          const cy = (i * 263 + 53) % H;
+          p.fillStyle = i % 3 === 0 ? 'rgba(250, 204, 21, 0.55)' : 'rgba(254, 240, 138, 0.4)';
+          p.fillRect(cx, cy, 8, 5);
         }
       }
+
+      if (!isWin) {
+        p.fillStyle = 'rgba(127, 29, 29, 0.38)';
+        p.fillRect(0, 0, W, H);
+      }
+
       p.restore();
       return th.accent;
     }
@@ -3863,35 +4386,173 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
     }
 
+    let victoryCreatedTrackCode = '';
+    let selectedVictoryPkHours = 24;
+
     function openVictoryPosterOverlay() {
       const overlay = document.getElementById('victory-poster-overlay');
       if (!overlay) {
         showScreen('result');
         return;
       }
+      victoryCreatedTrackCode = '';
+      overlay.classList.remove('pk-open');
+
       const fullImg = document.getElementById('victory-full-img');
       if (fullImg && lastPosterDataUrl) fullImg.src = lastPosterDataUrl;
+
       const shareBtn = document.getElementById('victory-share-btn');
       if (shareBtn) shareBtn.textContent = t('victoryShareBtn');
-      const closeBtn = document.getElementById('victory-close-btn');
-      if (closeBtn) closeBtn.textContent = t('victoryCloseBtn');
+
+      const createPkBtn = document.getElementById('victory-create-pk-btn');
+      const lineBtn = document.getElementById('victory-line-btn');
+      const pkPanel = document.getElementById('victory-pk-panel');
+      const pkCreatedBadge = document.getElementById('victory-pk-created-badge');
       const toast = document.getElementById('victory-share-toast');
+
       if (toast) toast.classList.remove('visible');
+      if (pkPanel) pkPanel.classList.remove('visible');
+      if (pkCreatedBadge) pkCreatedBadge.classList.remove('visible');
+
+      if (activePkTrack) {
+        if (createPkBtn) createPkBtn.style.display = 'none';
+        if (lineBtn) {
+          lineBtn.style.display = 'block';
+          lineBtn.textContent = t('victoryLineBtn');
+        }
+      } else {
+        if (createPkBtn) {
+          createPkBtn.style.display = 'block';
+          createPkBtn.textContent = t('victoryCreatePkBtn');
+        }
+        if (lineBtn) lineBtn.style.display = 'none';
+      }
+
       overlay.classList.add('active');
+    }
+
+    function openVictoryPkPanel() {
+      SoundFX.unlock();
+      SoundFX.click();
+      const overlay = document.getElementById('victory-poster-overlay');
+      const pkPanel = document.getElementById('victory-pk-panel');
+      const nameInput = document.getElementById('victory-pk-name-input');
+      const confirmBtn = document.getElementById('victory-pk-confirm-btn');
+      if (!pkPanel) return;
+
+      if (nameInput) {
+        const current = (nameInput.value || '').trim();
+        const pool = PK_TRACK_PRESETS.filter((n) => n !== current);
+        nameInput.value = pool[Math.floor(Math.random() * pool.length)] || PK_TRACK_PRESETS[0];
+      }
+      selectedVictoryPkHours = 24;
+      document.querySelectorAll('#victory-pk-duration-grid .duration-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.hours) === selectedVictoryPkHours);
+      });
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = t('victoryPkConfirmBtn');
+      }
+      pkPanel.classList.add('visible');
+      if (overlay) overlay.classList.add('pk-open');
+    }
+
+    function closeVictoryPkPanel() {
+      const overlay = document.getElementById('victory-poster-overlay');
+      const pkPanel = document.getElementById('victory-pk-panel');
+      if (pkPanel) pkPanel.classList.remove('visible');
+      if (overlay) overlay.classList.remove('pk-open');
+    }
+
+    async function handleVictoryCreatePk() {
+      SoundFX.unlock();
+      SoundFX.click();
+      const nameInput = document.getElementById('victory-pk-name-input');
+      const confirmBtn = document.getElementById('victory-pk-confirm-btn');
+      const trackName = ((nameInput && nameInput.value) || '').trim().slice(0, 28) || PK_TRACK_PRESETS[0];
+      const creatorName = getPlayerName();
+      const seed = lastRaceCumStats || getPlayerCumulativeStats(currentStage.id, 30);
+
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = t('victoryPkCreatingBtn');
+      }
+
+      const res = await TrackAPI.createTrack({
+        trackName,
+        durationHours: selectedVictoryPkHours,
+        creatorName,
+        stage: seed.stage,
+        time: seed.time,
+        clientId: getClientId()
+      });
+
+      if (confirmBtn) confirmBtn.disabled = false;
+      if (!res || !res.ok || !res.track) {
+        if (confirmBtn) confirmBtn.textContent = currentLang === 'en' ? '⚠️ Failed, tap to retry' : '⚠️ 建立失敗，點我重試';
+        return;
+      }
+
+      lastCreatedPkTrack = res.track;
+      victoryCreatedTrackCode = res.track.code;
+      savePkTrackState(res.track.code, {
+        registered: true,
+        playerName: creatorName,
+        unlockedStage: Math.max(1, progress.unlockedStage),
+        stageBest: { ...(progress.stageBest || {}) }
+      });
+      activePkIsLocal = Boolean(res.isLocal);
+
+      const trackUrl = buildTrackUrl(res.track.code);
+      lastCreatedPkTaunt = buildPkTauntText(res.track, res.track.expiresAt - (res.serverNow || Date.now()));
+      lastShareUrl = trackUrl;
+      lastShareText = lastCreatedPkTaunt;
+      await copyTextSafe(trackUrl);
+
+      // Immediately update the 9:16 victory poster with the new PK Track QR & #CODE
+      if (typeof lastPosterInfo === 'object' && lastPosterInfo) {
+        lastPosterInfo.shareUrl = trackUrl;
+        lastPosterInfo.pkCode = res.track.code;
+        lastPosterDataUrl = generateTauntPoster(lastPosterInfo);
+        const fullImg = document.getElementById('victory-full-img');
+        if (fullImg) fullImg.src = lastPosterDataUrl;
+        if (ui.posterImg) ui.posterImg.src = lastPosterDataUrl;
+      }
+
+      closeVictoryPkPanel();
+      const createPkBtn = document.getElementById('victory-create-pk-btn');
+      const lineBtn = document.getElementById('victory-line-btn');
+      const pkCreatedBadge = document.getElementById('victory-pk-created-badge');
+      const pkCreatedMsg = document.getElementById('victory-pk-created-msg');
+      const pkCodePill = document.getElementById('victory-pk-code-pill');
+
+      if (createPkBtn) createPkBtn.style.display = 'none';
+      if (lineBtn) {
+        lineBtn.style.display = 'block';
+        lineBtn.textContent = t('victoryLineBtn');
+      }
+      if (pkCreatedMsg) pkCreatedMsg.textContent = t('victoryPkCreatedMsg');
+      if (pkCodePill) pkCodePill.textContent = `#${res.track.code}`;
+      if (pkCreatedBadge) pkCreatedBadge.classList.add('visible');
+      SoundFX.unlockSound();
     }
 
     function closeVictoryPosterOverlay() {
       SoundFX.unlock();
       SoundFX.click();
       const overlay = document.getElementById('victory-poster-overlay');
-      if (overlay) overlay.classList.remove('active');
+      if (overlay) {
+        overlay.classList.remove('active');
+        overlay.classList.remove('pk-open');
+      }
 
-      // Context A: PK Room Mode -> seamlessly open PK Room Leaderboard
-      if (activePkTrack) {
+      // Context A: PK Room Mode (or newly created PK track) -> seamlessly open PK Room Leaderboard
+      const targetPkCode = activePkTrack ? activePkTrack.code : victoryCreatedTrackCode;
+      if (targetPkCode) {
         stopCelebration();
         gameState = 'menu';
         player = null;
-        enterPkLobby(activePkTrack.code, false);
+        enterPkLobby(targetPkCode, false);
         return;
       }
 
@@ -6520,11 +7181,66 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       });
     }
 
-    const victoryCloseBtnEl = document.getElementById('victory-close-btn');
-    if (victoryCloseBtnEl) {
-      victoryCloseBtnEl.addEventListener('click', () => {
+    const victoryCreatePkBtnEl = document.getElementById('victory-create-pk-btn');
+    if (victoryCreatePkBtnEl) {
+      victoryCreatePkBtnEl.addEventListener('click', () => {
+        if (typeof openVictoryPkPanel === 'function') openVictoryPkPanel();
+      });
+    }
+
+    const victoryPkCancelBtnEl = document.getElementById('victory-pk-cancel-btn');
+    if (victoryPkCancelBtnEl) {
+      victoryPkCancelBtnEl.addEventListener('click', () => {
         SoundFX.unlock();
         SoundFX.click();
+        if (typeof closeVictoryPkPanel === 'function') closeVictoryPkPanel();
+      });
+    }
+
+    const victoryPkRollBtnEl = document.getElementById('victory-pk-roll-btn');
+    if (victoryPkRollBtnEl) {
+      victoryPkRollBtnEl.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        const nameInput = document.getElementById('victory-pk-name-input');
+        if (!nameInput) return;
+        const current = (nameInput.value || '').trim();
+        const pool = PK_TRACK_PRESETS.filter((n) => n !== current);
+        nameInput.value = pool[Math.floor(Math.random() * pool.length)] || PK_TRACK_PRESETS[0];
+      });
+    }
+
+    document.querySelectorAll('#victory-pk-duration-grid .duration-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        selectedVictoryPkHours = Number(btn.dataset.hours) || 24;
+        document.querySelectorAll('#victory-pk-duration-grid .duration-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+      });
+    });
+
+    const victoryPkConfirmBtnEl = document.getElementById('victory-pk-confirm-btn');
+    if (victoryPkConfirmBtnEl) {
+      victoryPkConfirmBtnEl.addEventListener('click', () => {
+        if (typeof handleVictoryCreatePk === 'function') handleVictoryCreatePk();
+      });
+    }
+
+    const victoryLineBtnEl = document.getElementById('victory-line-btn');
+    if (victoryLineBtnEl) {
+      victoryLineBtnEl.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        const text = lastCreatedPkTaunt || lastShareText || (lastShareUrl ? `🏆 敢不敢來跟我 PK《極速心算賽車》？ ${lastShareUrl}` : '');
+        if (text) openLineShare(text);
+      });
+    }
+
+    const victoryEnterPkBtnEl = document.getElementById('victory-enter-pk-btn');
+    if (victoryEnterPkBtnEl) {
+      victoryEnterPkBtnEl.addEventListener('click', () => {
         if (typeof closeVictoryPosterOverlay === 'function') closeVictoryPosterOverlay();
       });
     }
