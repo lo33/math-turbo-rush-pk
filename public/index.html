@@ -393,6 +393,48 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .btn-inline-refresh:active { transform: scale(0.95); }
 .btn-inline-refresh:disabled { opacity: 0.6; cursor: wait; }
 .res-pk-board-list { display: flex; flex-direction: column; gap: 5px; max-height: 210px; overflow-y: auto; }
+.brief-car-chip { cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease; }
+.brief-car-chip:hover { transform: translateY(-1px); border-color: var(--accent-gold); }
+#car-showcase-modal { position: fixed; inset: 0; z-index: 9988; display: none; align-items: center; justify-content: center; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 25%, rgba(30, 58, 138, 0.72), rgba(2, 6, 23, 0.96)); backdrop-filter: blur(10px); overflow-y: auto; }
+#car-showcase-modal.active { display: flex; }
+.showcase-box { width: 100%; max-width: 680px; background: linear-gradient(165deg, #0f172a 0%, #1e293b 100%); border: 2px solid rgba(250, 204, 21, 0.6); border-radius: 24px; padding: clamp(16px, 3vw, 24px); text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78); margin: auto; }
+.showcase-step-pill { display: inline-block; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(125, 211, 252, 0.55); color: #7dd3fc; font-size: 11px; font-weight: 900; letter-spacing: 0.08em; padding: 3px 12px; border-radius: 999px; margin-bottom: 6px; }
+.showcase-title { font-size: clamp(20px, 4.4vw, 28px); font-weight: 900; color: #ffffff; margin-bottom: 4px; }
+.showcase-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+.showcase-stage { display: grid; grid-template-columns: 160px 1fr; gap: 14px; align-items: center; background: rgba(15, 23, 42, 0.78); border: 1.5px solid rgba(148, 163, 184, 0.28); border-radius: 18px; padding: 14px; margin-bottom: 12px; text-align: left; }
+#showcase-hero-canvas { width: 150px; height: 150px; display: block; margin: 0 auto; border-radius: 16px; background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.22), rgba(15, 23, 42, 0.9)); border: 1px solid rgba(250, 204, 21, 0.35); }
+.showcase-car-name { font-size: 20px; font-weight: 900; color: #fde047; margin-bottom: 2px; }
+.showcase-car-role { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.showcase-car-perk { font-size: 12px; color: #cbd5e1; line-height: 1.4; margin-bottom: 10px; }
+.showcase-stats { display: flex; flex-direction: column; gap: 6px; }
+.stat-bar-row { display: grid; grid-template-columns: 64px 1fr 38px; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: #94a3b8; }
+.stat-bar-track { height: 7px; border-radius: 999px; background: rgba(30, 41, 59, 0.95); overflow: hidden; }
+.stat-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #facc15); transition: width 0.25s ease; }
+.showcase-cars-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.showcase-mini-card { position: relative; background: rgba(30, 41, 59, 0.85); border: 2px solid rgba(148, 163, 184, 0.25); border-radius: 14px; padding: 8px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform 0.12s ease, border-color 0.15s ease; }
+.showcase-mini-card:hover { transform: translateY(-2px); border-color: rgba(226, 232, 240, 0.6); }
+.showcase-mini-card.selected { border-color: #facc15; background: rgba(30, 41, 59, 1); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28); }
+.showcase-mini-card.locked { border-style: dashed; border-color: rgba(250, 204, 21, 0.45); }
+.showcase-mini-card canvas { width: 46px; height: 60px; display: block; margin-bottom: 4px; }
+.showcase-mini-name { font-size: 11.5px; font-weight: 800; color: #fff; line-height: 1.2; }
+.showcase-mini-lock { font-size: 9.5px; font-weight: 800; color: #fde047; margin-top: 2px; }
+#victory-poster-overlay { position: fixed; inset: 0; z-index: 90; display: none; flex-direction: column; align-items: center; justify-content: center; padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 20%, rgba(30, 27, 75, 0.92), rgba(2, 6, 23, 0.98)); backdrop-filter: blur(12px); overflow-y: auto; }
+#victory-poster-overlay.active { display: flex; }
+.victory-close-x { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 95; width: 46px; height: 46px; min-width: 44px; min-height: 44px; border-radius: 50%; border: 2px solid rgba(250, 204, 21, 0.85); background: rgba(15, 23, 42, 0.94); color: #fef08a; font-size: 22px; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65); transition: transform 0.12s ease, background 0.15s ease; }
+.victory-close-x:hover { background: #dc2626; border-color: #fecaca; color: #fff; transform: scale(1.08); }
+.victory-close-x:active { transform: scale(0.94); }
+.victory-poster-shell { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto; padding-top: 12px; }
+#victory-full-img { width: auto; max-width: 100%; max-height: 66dvh; height: auto; aspect-ratio: 9 / 16; display: block; object-fit: contain; border-radius: 18px; border: 2.5px solid #facc15; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 32px rgba(250, 204, 21, 0.25); -webkit-user-select: auto; user-select: auto; }
+.victory-actions-col { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.btn-victory-share { width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c, #dc2626); color: #fff; border: 1.5px solid #fde047; border-radius: 14px; padding: 13px 16px; font-size: 14.5px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #991b1b, 0 10px 24px rgba(234, 88, 12, 0.4); transition: transform 0.1s ease, filter 0.15s ease; }
+.btn-victory-share:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.btn-victory-share:active { transform: translateY(2px); box-shadow: 0 1px 0 #991b1b; }
+.victory-share-toast { display: none; font-size: 12px; font-weight: 800; color: #86efac; background: rgba(20, 83, 45, 0.75); border: 1px solid #4ade80; border-radius: 10px; padding: 6px 12px; text-align: center; }
+.victory-share-toast.visible { display: block; }
+@media (max-width: 600px) {
+  .showcase-stage { grid-template-columns: 1fr; text-align: center; }
+  .showcase-cars-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -760,6 +802,58 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       </div>
     </div>
 
+    <!-- STEP 2: INTERACTIVE CAR SHOWCASE MODAL -->
+    <div id="car-showcase-modal" role="dialog" aria-modal="true" aria-labelledby="showcase-title">
+      <div class="showcase-box">
+        <div class="showcase-step-pill" id="showcase-step-pill">STEP 2 / 2 • CHOOSE YOUR RIDE</div>
+        <div class="showcase-title" id="showcase-title">極速菜鳥 的專屬座駕</div>
+        <div class="showcase-sub" id="showcase-sub">挑選一台順手的戰車，隨時可於主選單或車庫更換</div>
+
+        <div class="showcase-stage">
+          <canvas id="showcase-hero-canvas" width="240" height="240"></canvas>
+          <div>
+            <div class="showcase-car-name" id="showcase-car-name">草莓烈焰 GT</div>
+            <div class="showcase-car-role" id="showcase-car-role">均衡型跑車</div>
+            <div class="showcase-car-perk" id="showcase-car-perk">極速與加速最穩健的草莓紅跑車！</div>
+            <div class="showcase-stats">
+              <div class="stat-bar-row">
+                <span id="showcase-lbl-speed">極速</span>
+                <div class="stat-bar-track"><div class="stat-bar-fill" id="showcase-bar-speed" style="width:80%"></div></div>
+                <span id="showcase-val-speed">268</span>
+              </div>
+              <div class="stat-bar-row">
+                <span id="showcase-lbl-boost">加速爆發</span>
+                <div class="stat-bar-track"><div class="stat-bar-fill" id="showcase-bar-boost" style="width:75%"></div></div>
+                <span id="showcase-val-boost">84</span>
+              </div>
+              <div class="stat-bar-row">
+                <span id="showcase-lbl-grip">抓地防熄</span>
+                <div class="stat-bar-track"><div class="stat-bar-fill" id="showcase-bar-grip" style="width:70%"></div></div>
+                <span id="showcase-val-grip">74%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-cars-strip" id="showcase-cars-strip"></div>
+
+        <button id="showcase-confirm-btn" class="btn-primary" type="button" style="width:100%;">確認座駕，進入賽道！🏁</button>
+      </div>
+    </div>
+
+    <!-- FULL-SCREEN 1ST PLACE VICTORY POSTER OVERLAY -->
+    <div id="victory-poster-overlay" role="dialog" aria-modal="true" aria-label="冠軍恭賀海報">
+      <button id="victory-close-x-btn" class="victory-close-x" type="button" aria-label="關閉 / Close">✕</button>
+      <div class="victory-poster-shell">
+        <img id="victory-full-img" alt="Victory Poster" />
+        <div id="victory-share-toast" class="victory-share-toast">✅ 已下載海報並複製戰帖連結！</div>
+        <div class="victory-actions-col">
+          <button id="victory-share-btn" class="btn-victory-share" type="button">📸 炫耀戰績＆邀請好友PK</button>
+          <button id="victory-close-btn" class="btn-secondary" type="button" style="width:100%;">關閉 / 繼續 ➔</button>
+        </div>
+      </div>
+    </div>
+
     <!-- INCOMING URL GHOST CHALLENGE RED-ALERT MODAL -->
     <div id="challenge-modal" role="dialog" aria-modal="true" aria-labelledby="challenge-modal-title">
       <div class="challenge-box">
@@ -1029,6 +1123,18 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         nameModalDesc: '取個響亮的賽車代號（最多 12 字），會印在車頂與戰報海報上！',
         namePlaceholder: '輸入你的車手代號...',
         nameSaveBtn: '出發飆車！🏁',
+        nameNextBtn: '下一步：挑選座駕 ➔',
+        showcaseStepPill: 'STEP 2 / 2 • 專屬座駕展示台',
+        showcaseTitle: '{name} 的專屬座駕',
+        showcaseSub: '挑選一台順手的戰車，隨時可於主選單或車庫更換',
+        showcaseLblSpeed: '極速',
+        showcaseLblBoost: '加速爆發',
+        showcaseLblGrip: '抓地防熄',
+        showcaseConfirmBtn: '確認座駕，進入賽道！🏁',
+        victoryShareBtn: '📸 炫耀戰績＆邀請好友PK',
+        victoryCloseBtn: '關閉 / 繼續 ➔',
+        victoryShareCopied: '✅ 已下載 9:16 戰報海報並複製戰帖連結！',
+        posterStatSpeed: '最高時速',
         nameKickTitle: '⚔️ 輸入你的大名，準備踢館！',
         nameKickDescPk: '準備挑戰「{name}」！請輸入不重複的暱稱開戰！',
         nameKickDescRoom: '已載入好友排行榜！輸入你的暱稱即可挑戰冠軍幽靈車！',
@@ -1245,6 +1351,18 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         nameModalDesc: 'Pick a racer nickname (max 12 chars) for your car tag & trophy poster!',
         namePlaceholder: 'Enter your racer name...',
         nameSaveBtn: 'GO RACE! 🏁',
+        nameNextBtn: 'NEXT: CHOOSE RIDE ➔',
+        showcaseStepPill: 'STEP 2 / 2 • CHOOSE YOUR RIDE',
+        showcaseTitle: "{name}'s Signature Ride",
+        showcaseSub: 'Pick your Q-car — you can switch anytime in the Garage!',
+        showcaseLblSpeed: 'SPEED',
+        showcaseLblBoost: 'BOOST',
+        showcaseLblGrip: 'GRIP',
+        showcaseConfirmBtn: 'CONFIRM & RACE! 🏁',
+        victoryShareBtn: '📸 Share Victory Card & Invite',
+        victoryCloseBtn: 'Close / Continue ➔',
+        victoryShareCopied: '✅ Saved 9:16 poster & copied challenge link!',
+        posterStatSpeed: 'TOP SPEED',
         nameKickTitle: '⚔️ ENTER YOUR NAME TO CHALLENGE!',
         nameKickDescPk: 'Ready to race "{name}"! Pick a unique nickname to start!',
         nameKickDescRoom: 'Friend leaderboard loaded! Enter your name to race the Ghost Leader!',
@@ -2638,7 +2756,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (ui.pkJoinRaceBtn) ui.pkJoinRaceBtn.textContent = t('pkLobbyJoinBtn');
       if (ui.pkExpiredNewBtn) ui.pkExpiredNewBtn.textContent = t('pkLobbyNewBtn');
       if (ui.pkCopyUrlBtn) ui.pkCopyUrlBtn.textContent = t('copyUrlBtn');
-      if (ui.pkCopyInviteBtn) ui.pkCopyInviteBtn.textContent = t('pkLobbyLineBtn') || t('lineShareBtn');
+      if (ui.pkCopyInviteBtn) ui.pkCopyInviteBtn.textContent = t('lineShareBtn');
       if (ui.pkRefreshBtn && !ui.pkRefreshBtn.disabled) ui.pkRefreshBtn.textContent = t('pkLobbyRefreshBtn');
       if (ui.pkExitSoloBtn) ui.pkExitSoloBtn.textContent = t('pkLobbyExitBtn');
 
@@ -2654,7 +2772,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.nameModalDesc.textContent = t('nameModalDesc');
       }
       if (ui.playerNameInput) ui.playerNameInput.placeholder = t('namePlaceholder');
-      if (ui.saveNameBtn) ui.saveNameBtn.textContent = t('nameSaveBtn');
+      if (ui.saveNameBtn) {
+        ui.saveNameBtn.textContent = (typeof isOnboardingStep1 !== 'undefined' && isOnboardingStep1 && ui.nameModal && ui.nameModal.classList.contains('active'))
+          ? t('nameNextBtn')
+          : t('nameSaveBtn');
+      }
+      const victoryShareBtn = document.getElementById('victory-share-btn');
+      if (victoryShareBtn) victoryShareBtn.textContent = t('victoryShareBtn');
+      const victoryCloseBtn = document.getElementById('victory-close-btn');
+      if (victoryCloseBtn) victoryCloseBtn.textContent = t('victoryCloseBtn');
       const chPill = document.querySelector('.challenge-alert-pill');
       if (chPill) chPill.textContent = t('challengePill');
       if (ui.declineChallengeBtn) ui.declineChallengeBtn.textContent = t('challengeDecline');
@@ -2673,6 +2799,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       syncPlayerNameUI();
       if (typeof renderStageSelect === 'function') renderStageSelect();
       if (typeof renderGarage === 'function' && ui.garageScreen && ui.garageScreen.classList.contains('active')) renderGarage();
+      if (typeof renderCarShowcase === 'function') {
+        const scModal = document.getElementById('car-showcase-modal');
+        if (scModal && scModal.classList.contains('active')) renderCarShowcase();
+      }
       if (typeof renderRoomBoard === 'function') renderRoomBoard();
       if (typeof renderPkLobby === 'function' && activePkTrack) renderPkLobby();
       if (typeof renderResPkLiveBoard === 'function' && activePkTrack) renderResPkLiveBoard();
@@ -2682,7 +2812,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (typeof currentQuestion === 'object' && currentQuestion && ui.tierBadge) {
         ui.tierBadge.textContent = currentQuestion.tier === 1 ? t('badge1') : currentQuestion.tier === 2 ? t('badge2') : t('badge3');
       }
-      if (typeof lastPosterInfo === 'object' && lastPosterInfo && ui.resultScreen && ui.resultScreen.classList.contains('active')) {
+      const victoryOverlay = document.getElementById('victory-poster-overlay');
+      const isVictoryActive = victoryOverlay && victoryOverlay.classList.contains('active');
+      if (typeof lastPosterInfo === 'object' && lastPosterInfo && ((ui.resultScreen && ui.resultScreen.classList.contains('active')) || isVictoryActive)) {
         const aw = getAwardLocale(lastPosterInfo.stageId, lastPosterInfo.isWin, lastPosterInfo.loseIdx || 0);
         lastPosterInfo.awardTitle = aw.title;
         lastPosterInfo.awardQuote = aw.quote;
@@ -2690,6 +2822,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         lastPosterInfo.rankText = t('rankText', { n: lastPosterInfo.rankNum || 1, ord: ordinal(lastPosterInfo.rankNum || 1) });
         lastPosterDataUrl = generateTauntPoster(lastPosterInfo);
         if (ui.posterImg) ui.posterImg.src = lastPosterDataUrl;
+        const victoryFullImg = document.getElementById('victory-full-img');
+        if (victoryFullImg && isVictoryActive) victoryFullImg.src = lastPosterDataUrl;
         if (ui.awardTitleText) ui.awardTitleText.textContent = aw.title;
         if (ui.awardQuoteText) ui.awardQuoteText.textContent = aw.quote;
         if (typeof lastResultRenderStandingsFn === 'function') lastResultRenderStandingsFn();
@@ -3218,149 +3352,220 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       return { grade: 'B', cls: 'grade-b' };
     }
 
+    function drawPosterStageBackground(p, stageId, isWin, W, H) {
+      const themeMap = {
+        1: { c0: '#0ea5e9', c1: '#0369a1', c2: '#064e3b', accent: '#4ade80', deco: 'sun' },
+        2: { c0: '#06b6d4', c1: '#0e7490', c2: '#0f172a', accent: '#38bdf8', deco: 'waves' },
+        3: { c0: '#3b82f6', c1: '#1e3a8a', c2: '#0f172a', accent: '#facc15', deco: 'city' },
+        4: { c0: '#f59e0b', c1: '#9a3412', c2: '#1c1917', accent: '#fbbf24', deco: 'dunes' },
+        5: { c0: '#d946ef', c1: '#312e81', c2: '#09090b', accent: '#f0abfc', deco: 'neon' },
+        6: { c0: '#38bdf8', c1: '#1e3a8a', c2: '#0f172a', accent: '#bae6fd', deco: 'peaks' },
+        7: { c0: '#22d3ee', c1: '#0f172a', c2: '#020617', accent: '#22d3ee', deco: 'tunnel' },
+        8: { c0: '#ef4444', c1: '#7f1d1d', c2: '#09090b', accent: '#fb923c', deco: 'lava' },
+        9: { c0: '#8b5cf6', c1: '#1e1b4b', c2: '#020617', accent: '#a78bfa', deco: 'stars' },
+        10: { c0: '#eab308', c1: '#2c1e05', c2: '#05060b', accent: '#facc15', deco: 'crown' }
+      };
+      const th = themeMap[stageId] || themeMap[10];
+      const bg = p.createRadialGradient(W / 2, 420, 30, W / 2, 600, 820);
+      bg.addColorStop(0, isWin ? th.c0 : '#7f1d1d');
+      bg.addColorStop(0.45, isWin ? th.c1 : '#1e1b4b');
+      bg.addColorStop(1, th.c2);
+      p.fillStyle = bg;
+      p.fillRect(0, 0, W, H);
+
+      // Subtle atmospheric stage motifs
+      p.save();
+      p.globalAlpha = 0.22;
+      if (th.deco === 'sun' || th.deco === 'crown') {
+        p.fillStyle = th.accent;
+        for (let i = 0; i < 12; i++) {
+          const ang = (Math.PI * 2 * i) / 12;
+          p.beginPath();
+          p.moveTo(W / 2, 410);
+          p.lineTo(W / 2 + Math.cos(ang - 0.08) * 760, 410 + Math.sin(ang - 0.08) * 760);
+          p.lineTo(W / 2 + Math.cos(ang + 0.08) * 760, 410 + Math.sin(ang + 0.08) * 760);
+          p.closePath();
+          p.fill();
+        }
+      } else if (th.deco === 'neon' || th.deco === 'tunnel') {
+        p.strokeStyle = th.accent;
+        p.lineWidth = 3;
+        for (let r = 120; r <= 540; r += 75) {
+          p.beginPath();
+          p.arc(W / 2, 410, r, 0, Math.PI * 2);
+          p.stroke();
+        }
+      } else if (th.deco === 'lava' || th.deco === 'stars') {
+        p.fillStyle = th.accent;
+        for (let i = 0; i < 36; i++) {
+          const sx = (i * 197 + 43) % W;
+          const sy = (i * 293 + 71) % H;
+          p.beginPath();
+          p.arc(sx, sy, (i % 4) + 2, 0, Math.PI * 2);
+          p.fill();
+        }
+      } else if (th.deco === 'peaks' || th.deco === 'dunes') {
+        p.fillStyle = th.accent;
+        p.beginPath();
+        p.moveTo(0, 620); p.lineTo(180, 430); p.lineTo(360, 580); p.lineTo(540, 410); p.lineTo(W, 600); p.lineTo(W, H); p.lineTo(0, H);
+        p.closePath();
+        p.fill();
+      } else {
+        p.strokeStyle = th.accent;
+        p.lineWidth = 4;
+        for (let y = 180; y < 740; y += 90) {
+          p.beginPath();
+          p.moveTo(0, y);
+          p.bezierCurveTo(220, y - 40, 500, y + 40, W, y);
+          p.stroke();
+        }
+      }
+      p.restore();
+      return th.accent;
+    }
+
     function generateTauntPoster(info) {
+      const W = 720, H = 1280;
       const pCanvas = document.createElement('canvas');
-      pCanvas.width = 720;
-      pCanvas.height = 1000;
+      pCanvas.width = W;
+      pCanvas.height = H;
       const p = pCanvas.getContext('2d');
       const isWin = info.isWin !== false;
 
-      // Esports Background (Black-Gold for Win, Crimson-Dark for Revenge/Defeat)
-      const bg = p.createRadialGradient(360, 340, 40, 360, 500, 650);
-      bg.addColorStop(0, isWin ? '#2c1e05' : '#3b0a14');
-      bg.addColorStop(0.45, '#11131f');
-      bg.addColorStop(1, '#05060b');
-      p.fillStyle = bg;
-      p.fillRect(0, 0, 720, 1000);
-
-      // Lightning Bolts
-      p.save();
-      p.strokeStyle = isWin ? 'rgba(250, 204, 21, 0.32)' : 'rgba(248, 113, 113, 0.32)';
-      p.lineWidth = 4;
-      [[60, 140, 130, 250, 95, 265, 165, 390], [660, 130, 585, 240, 625, 258, 545, 380]].forEach((pts) => {
-        p.beginPath();
-        p.moveTo(pts[0], pts[1]);
-        for (let i = 2; i < pts.length; i += 2) p.lineTo(pts[i], pts[i + 1]);
-        p.stroke();
-      });
-      p.restore();
+      const stageAccent = drawPosterStageBackground(p, info.stageId || 1, isWin, W, H);
+      const stLoc = getStageLocale(info.stageId || 1);
 
       // Outer Frame Border
       p.strokeStyle = isWin ? '#facc15' : '#f87171';
-      p.lineWidth = 6;
-      p.strokeRect(18, 18, 684, 964);
+      p.lineWidth = 7;
+      p.strokeRect(18, 18, W - 36, H - 36);
 
       // Top Banner
       p.fillStyle = isWin ? '#dc2626' : '#991b1b';
-      p.fillRect(21, 21, 678, 72);
+      p.fillRect(21, 21, W - 42, 80);
       p.fillStyle = '#ffffff';
-      p.font = '900 26px system-ui, sans-serif';
+      p.font = '900 28px system-ui, sans-serif';
       p.textAlign = 'center';
       p.fillText(
         isWin ? t('posterWinHeader', { name: info.playerName }) : t('posterLoseHeader', { name: info.playerName }),
-        360,
-        66
+        W / 2,
+        71
       );
 
-      // Stage + Brain Grade Badge
-      p.fillStyle = isWin ? 'rgba(250, 204, 21, 0.16)' : 'rgba(248, 113, 113, 0.16)';
-      p.strokeStyle = isWin ? '#facc15' : '#f87171';
+      // Stage Name Pill
+      p.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      p.strokeStyle = stageAccent;
       p.lineWidth = 2.5;
       p.beginPath();
-      p.roundRect(140, 112, 440, 44, 22);
+      p.roundRect(70, 122, W - 140, 50, 25);
       p.fill();
       p.stroke();
-      p.fillStyle = isWin ? '#fde047' : '#fecaca';
+      p.fillStyle = '#fde047';
+      p.font = '900 22px system-ui, sans-serif';
+      p.fillText(`${t('stagePrefix', { id: info.stageId })} • ${stLoc.name}`, W / 2, 155);
+
+      // Brain Grade + Rank Pill
+      p.fillStyle = '#e0f2fe';
       p.font = '900 20px ui-monospace, monospace';
-      p.fillText(t('posterBadge', { id: info.stageId, grade: info.grade || 'S', rank: info.rankText || t('rankText', { n: 1, ord: '1ST' }) }), 360, 141);
+      p.fillText(t('posterBadge', { id: info.stageId, grade: info.grade || 'S', rank: info.rankText || t('rankText', { n: 1, ord: '1ST' }) }), W / 2, 204);
 
       // Exaggerated Title
       p.fillStyle = '#ffffff';
-      p.font = '900 32px system-ui, sans-serif';
-      p.fillText(info.awardTitle, 360, 204);
+      p.font = '900 34px system-ui, sans-serif';
+      p.fillText(info.awardTitle, W / 2, 256);
 
-      // Spotlight Halo + Chibi Car Close-Up
-      const halo = p.createRadialGradient(360, 336, 15, 360, 336, 128);
-      halo.addColorStop(0, isWin ? 'rgba(250, 204, 21, 0.42)' : 'rgba(248, 113, 113, 0.35)');
+      // Spotlight Halo + Enlarged Q-Car + Golden Trophy
+      const halo = p.createRadialGradient(W / 2, 425, 20, W / 2, 425, 175);
+      halo.addColorStop(0, isWin ? 'rgba(250, 204, 21, 0.52)' : 'rgba(248, 113, 113, 0.38)');
       halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
       p.fillStyle = halo;
       p.beginPath();
-      p.arc(360, 336, 128, 0, Math.PI * 2);
+      p.arc(W / 2, 425, 175, 0, Math.PI * 2);
       p.fill();
 
-      drawCar(p, 360, 334, 112, 154, info.carSpec, { flameTier: isWin ? 3 : 1, flameIntensity: isWin ? 0.95 : 0.45, wheelie: isWin ? 0.35 : 0 });
+      drawCar(p, W / 2, 430, 148, 204, info.carSpec, { flameTier: isWin ? 3 : 1, flameIntensity: isWin ? 0.98 : 0.45, wheelie: isWin ? 0.35 : 0 });
 
-      // 4 Key Flex Stat Cards
+      if (isWin) {
+        p.font = '900 62px system-ui, sans-serif';
+        p.fillText('🏆', W / 2 + 130, 350);
+      }
+
+      // 4 Required Stat Cards: Finish Time, Top Speed, Accuracy, Global PR
+      const topSpdDisp = `${info.topSpeedKmh || 268} KM/H`;
+      const accDisp = `${info.accuracyPct !== undefined ? info.accuracyPct : 100}%`;
       const stats = [
         [t('posterStatTime'), `${info.timeStr}s`],
-        [t('posterStatAvg'), `${info.avgStr}s/Q`],
-        [t('posterStatCombo'), currentLang === 'en' ? `${info.maxCombo}x` : `${info.maxCombo} 連擊`],
+        [t('posterStatSpeed'), topSpdDisp],
+        [t('metricAcc'), accDisp],
         [t('posterStatPr'), t('posterPrVal', { pr: info.prStr })]
       ];
       stats.forEach(([lbl, val], i) => {
         const col = i % 2, row = Math.floor(i / 2);
         const bx = 48 + col * 320;
-        const by = 452 + row * 106;
-        p.fillStyle = 'rgba(24, 24, 27, 0.92)';
-        p.strokeStyle = isWin ? 'rgba(250, 204, 21, 0.55)' : 'rgba(248, 113, 113, 0.45)';
-        p.lineWidth = 2;
+        const by = 582 + row * 124;
+        p.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        p.strokeStyle = isWin ? 'rgba(250, 204, 21, 0.65)' : 'rgba(248, 113, 113, 0.5)';
+        p.lineWidth = 2.5;
         p.beginPath();
-        p.roundRect(bx, by, 304, 90, 16);
+        p.roundRect(bx, by, 304, 106, 18);
         p.fill();
         p.stroke();
 
         p.fillStyle = '#94a3b8';
-        p.font = '700 17px system-ui, sans-serif';
-        p.fillText(lbl, bx + 152, by + 31);
+        p.font = '700 18px system-ui, sans-serif';
+        p.fillText(lbl, bx + 152, by + 35);
         p.fillStyle = i === 3 ? (isWin ? '#fde047' : '#fca5a5') : '#ffffff';
-        p.font = '900 28px ui-monospace, monospace';
-        p.fillText(val, bx + 152, by + 70);
+        p.font = '900 32px ui-monospace, monospace';
+        p.fillText(val, bx + 152, by + 82);
       });
 
       // Exaggerated Quote Box
-      p.fillStyle = isWin ? 'rgba(250, 204, 21, 0.1)' : 'rgba(248, 113, 113, 0.12)';
+      p.fillStyle = 'rgba(15, 23, 42, 0.82)';
+      p.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+      p.lineWidth = 1.5;
       p.beginPath();
-      p.roundRect(48, 678, 624, 84, 14);
+      p.roundRect(48, 846, W - 96, 110, 16);
       p.fill();
+      p.stroke();
       p.fillStyle = isWin ? '#fef3c7' : '#fee2e2';
-      p.font = '700 19px system-ui, sans-serif';
-      wrapPosterText(p, info.awardQuote, 360, 712, 580, 28);
+      p.font = '700 22px system-ui, sans-serif';
+      wrapPosterText(p, info.awardQuote, W / 2, 888, W - 140, 32);
 
       // Viral QR Code + Room Code Footer Card
-      p.fillStyle = 'rgba(15, 23, 42, 0.92)';
-      p.strokeStyle = 'rgba(56, 189, 248, 0.65)';
-      p.lineWidth = 2;
+      p.fillStyle = 'rgba(15, 23, 42, 0.94)';
+      p.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+      p.lineWidth = 2.5;
       p.beginPath();
-      p.roundRect(48, 782, 624, 152, 16);
+      p.roundRect(48, 982, W - 96, 198, 18);
       p.fill();
       p.stroke();
 
       const qrUrl = info.shareUrl || window.location.origin + window.location.pathname;
-      drawQrOnCanvas(p, qrUrl, 66, 796, 124);
+      drawQrOnCanvas(p, qrUrl, 70, 1002, 158);
 
       p.textAlign = 'left';
       p.fillStyle = '#fde047';
-      p.font = '900 22px system-ui, sans-serif';
-      p.fillText(isWin ? t('posterQrTitleWin') : t('posterQrTitleLose'), 210, 828);
+      p.font = '900 24px system-ui, sans-serif';
+      p.fillText(isWin ? t('posterQrTitleWin') : t('posterQrTitleLose'), 248, 1044);
 
       if (info.pkCode) {
         p.fillStyle = '#7dd3fc';
-        p.font = '900 24px ui-monospace, monospace';
-        p.fillText(t('posterQrCode', { code: info.pkCode }), 210, 866);
+        p.font = '900 26px ui-monospace, monospace';
+        p.fillText(t('posterQrCode', { code: info.pkCode }), 248, 1090);
       } else {
         p.fillStyle = '#7dd3fc';
-        p.font = '800 19px system-ui, sans-serif';
-        p.fillText(t('posterQrScan'), 210, 866);
+        p.font = '800 21px system-ui, sans-serif';
+        p.fillText(t('posterQrScan'), 248, 1090);
       }
 
       p.fillStyle = '#cbd5e1';
-      p.font = '700 16px system-ui, sans-serif';
-      p.fillText(t('posterQrSub'), 210, 904);
+      p.font = '700 18px system-ui, sans-serif';
+      p.fillText(t('posterQrSub'), 248, 1134);
 
       p.textAlign = 'center';
-      p.fillStyle = 'rgba(148, 163, 184, 0.75)';
-      p.font = '700 14px ui-monospace, monospace';
-      p.fillText(`MATH TURBO RUSH • ${info.carName || info.carSpec.name}`, 360, 964);
+      p.fillStyle = 'rgba(226, 232, 240, 0.8)';
+      p.font = '800 16px ui-monospace, monospace';
+      p.fillText(`MATH TURBO RUSH • ${info.carName || info.carSpec.name}`, W / 2, 1228);
 
       return pCanvas.toDataURL('image/png');
     }
@@ -3474,7 +3679,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       'HyperFox', 'SonicBrain', 'PixelBolt', 'NoMercyGT'
     ];
 
+    let isOnboardingStep1 = false;
+    let showcaseAnimRaf = null;
+    let showcaseBouncePhase = 0;
+
     function openNameModal(prefill = true, isRoomKickIn = false, duplicateMsg = '') {
+      isOnboardingStep1 = !prefill;
       ui.lineUaHint.classList.toggle('visible', isLineInAppBrowser());
       if (duplicateMsg) {
         ui.nameErrorMsg.textContent = duplicateMsg;
@@ -3491,6 +3701,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.nameModalTitle.textContent = t('nameModalTitle');
         ui.nameModalDesc.textContent = t('nameModalDesc');
       }
+      ui.saveNameBtn.textContent = isOnboardingStep1 ? t('nameNextBtn') : t('nameSaveBtn');
       ui.playerNameInput.value = prefill ? (progress.playerName || '') : '';
       ui.nameModal.classList.add('active');
       setTimeout(() => { try { ui.playerNameInput.focus(); } catch (e) {} }, 80);
@@ -3526,11 +3737,221 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           stageBest: progress.stageBest
         });
         renderPkLobby();
-        if (pendingPkKickIn) {
-          pendingPkKickIn = false;
-          renderStageSelect();
-          showScreen('stage');
+      }
+      if (isOnboardingStep1) {
+        isOnboardingStep1 = false;
+        openCarShowcase(true);
+      } else if (activePkTrack && pendingPkKickIn) {
+        pendingPkKickIn = false;
+        renderStageSelect();
+        showScreen('stage');
+      }
+    }
+
+    function renderCarShowcase() {
+      const modal = document.getElementById('car-showcase-modal');
+      if (!modal) return;
+      const car = getSelectedCarSpec();
+      const cLoc = getCarLocale(car.id);
+      const pName = getPlayerName();
+
+      document.getElementById('showcase-step-pill').textContent = t('showcaseStepPill');
+      document.getElementById('showcase-title').textContent = t('showcaseTitle', { name: pName });
+      document.getElementById('showcase-sub').textContent = t('showcaseSub');
+      document.getElementById('showcase-car-name').textContent = cLoc.name;
+      const roleEl = document.getElementById('showcase-car-role');
+      roleEl.textContent = cLoc.role;
+      roleEl.style.color = car.roleColor;
+      document.getElementById('showcase-car-perk').textContent = cLoc.perk;
+
+      document.getElementById('showcase-lbl-speed').textContent = t('showcaseLblSpeed');
+      document.getElementById('showcase-lbl-boost').textContent = t('showcaseLblBoost');
+      document.getElementById('showcase-lbl-grip').textContent = t('showcaseLblGrip');
+      document.getElementById('showcase-confirm-btn').textContent = t('showcaseConfirmBtn');
+
+      const spdPct = Math.min(100, Math.round(((car.physics.baseMaxKmh - 230) / 70) * 100));
+      const bstPct = Math.min(100, Math.round((car.physics.boostLv3 / 185) * 100));
+      const grpPct = Math.min(100, Math.round((1 - car.physics.stallDropRatio) * 100));
+      document.getElementById('showcase-bar-speed').style.width = `${spdPct}%`;
+      document.getElementById('showcase-val-speed').textContent = car.physics.baseMaxKmh;
+      document.getElementById('showcase-bar-boost').style.width = `${bstPct}%`;
+      document.getElementById('showcase-val-boost').textContent = car.physics.boostLv3;
+      document.getElementById('showcase-bar-grip').style.width = `${grpPct}%`;
+      document.getElementById('showcase-val-grip').textContent = `${grpPct}%`;
+
+      const strip = document.getElementById('showcase-cars-strip');
+      strip.innerHTML = '';
+      CAR_CATALOG.forEach((item) => {
+        const iLoc = getCarLocale(item.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'showcase-mini-card' + (item.id === car.id ? ' selected' : '') + (item.locked ? ' locked' : '');
+        btn.innerHTML = `
+          <canvas width="72" height="96"></canvas>
+          <div class="showcase-mini-name">${iLoc.name}</div>
+          ${item.locked ? `<div class="showcase-mini-lock">${t('carAdUnlock')}</div>` : ''}
+        `;
+        const mCtx = btn.querySelector('canvas').getContext('2d');
+        drawCar(mCtx, 36, 48, 38, 52, item, { flameTier: item.id === 'viper' || item.id === 'prototype' ? 3 : 1, flameIntensity: 0.72 });
+        btn.addEventListener('click', () => {
+          SoundFX.unlock();
+          if (item.locked) {
+            PlatformSDK.onWatchRewardAd((rewarded) => {
+              if (rewarded) {
+                item.locked = false;
+                SafeStorage.set('mtr_proto_unlocked', '1');
+                progress.selectedCarId = item.id;
+                saveProgress();
+                SoundFX.unlockSound();
+                renderCarShowcase();
+              }
+            });
+            return;
+          }
+          SoundFX.click();
+          progress.selectedCarId = item.id;
+          saveProgress();
+          renderCarShowcase();
+        });
+        strip.appendChild(btn);
+      });
+    }
+
+    function tickShowcaseHero() {
+      const modal = document.getElementById('car-showcase-modal');
+      if (!modal || !modal.classList.contains('active')) {
+        showcaseAnimRaf = null;
+        return;
+      }
+      const heroCanvas = document.getElementById('showcase-hero-canvas');
+      if (heroCanvas) {
+        const hCtx = heroCanvas.getContext('2d');
+        hCtx.clearRect(0, 0, 240, 240);
+        showcaseBouncePhase += 0.12;
+        const car = getSelectedCarSpec();
+        drawCar(hCtx, 120, 122, 92, 126, car, {
+          flameTier: car.id === 'viper' || car.id === 'prototype' ? 3 : 2,
+          flameIntensity: 0.85,
+          bouncePhase: showcaseBouncePhase
+        });
+      }
+      showcaseAnimRaf = requestAnimationFrame(tickShowcaseHero);
+    }
+
+    function openCarShowcase() {
+      const modal = document.getElementById('car-showcase-modal');
+      if (!modal) return;
+      renderCarShowcase();
+      modal.classList.add('active');
+      if (!showcaseAnimRaf) tickShowcaseHero();
+    }
+
+    function confirmCarShowcase() {
+      SoundFX.unlock();
+      SoundFX.click();
+      saveProgress();
+      const modal = document.getElementById('car-showcase-modal');
+      if (modal) modal.classList.remove('active');
+      if (showcaseAnimRaf) {
+        cancelAnimationFrame(showcaseAnimRaf);
+        showcaseAnimRaf = null;
+      }
+      renderStageSelect();
+      if (activePkTrack && pendingPkKickIn) {
+        pendingPkKickIn = false;
+        showScreen('stage');
+      }
+    }
+
+    function openVictoryPosterOverlay() {
+      const overlay = document.getElementById('victory-poster-overlay');
+      if (!overlay) {
+        showScreen('result');
+        return;
+      }
+      const fullImg = document.getElementById('victory-full-img');
+      if (fullImg && lastPosterDataUrl) fullImg.src = lastPosterDataUrl;
+      const shareBtn = document.getElementById('victory-share-btn');
+      if (shareBtn) shareBtn.textContent = t('victoryShareBtn');
+      const closeBtn = document.getElementById('victory-close-btn');
+      if (closeBtn) closeBtn.textContent = t('victoryCloseBtn');
+      const toast = document.getElementById('victory-share-toast');
+      if (toast) toast.classList.remove('visible');
+      overlay.classList.add('active');
+    }
+
+    function closeVictoryPosterOverlay() {
+      SoundFX.unlock();
+      SoundFX.click();
+      const overlay = document.getElementById('victory-poster-overlay');
+      if (overlay) overlay.classList.remove('active');
+
+      // Context A: PK Room Mode -> seamlessly open PK Room Leaderboard
+      if (activePkTrack) {
+        stopCelebration();
+        gameState = 'menu';
+        player = null;
+        enterPkLobby(activePkTrack.code, false);
+        return;
+      }
+
+      // Context B: Solo 10-Stage Mode (or URL room relay) -> Standard Result Screen
+      showScreen('result');
+      requestAnimationFrame(() => {
+        if (ui.resPercentileFill) {
+          const w = ui.resPercentileFill.dataset.targetPct || '90';
+          ui.resPercentileFill.style.width = `${w}%`;
         }
+      });
+      if (isRoomMode && ui.standingsWrap && !ui.standingsWrap.classList.contains('visible')) {
+        ui.standingsWrap.classList.add('visible');
+        if (ui.toggleStandingsBtn) {
+          ui.toggleStandingsBtn.classList.add('active');
+          ui.toggleStandingsBtn.textContent = t('hideStandings');
+        }
+      }
+    }
+
+    async function shareVictoryPoster() {
+      SoundFX.unlock();
+      SoundFX.click();
+      const shareUrl = lastShareUrl || window.location.href;
+      const shareText = lastShareText || (currentLang === 'en'
+        ? `🏆 I just won 1st Place in Math Turbo Rush! Think you can beat my record? ${shareUrl}`
+        : `🏆 我剛在《極速心算賽車》奪得第 1 名！敢不敢點連結來破我的紀錄？ ${shareUrl}`);
+
+      if (typeof navigator.share === 'function' && lastPosterDataUrl) {
+        try {
+          const resp = await fetch(lastPosterDataUrl);
+          const blob = await resp.blob();
+          const file = new File([blob], `MathTurboRush_Stage${currentStage.id}.png`, { type: 'image/png' });
+          if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: currentLang === 'en' ? 'Math Turbo Rush Victory!' : '極速心算賽車 冠軍戰報！',
+              text: shareText,
+              url: shareUrl
+            });
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // Desktop / non-file-share fallback: download 9:16 PNG + copy taunt & link
+      if (lastPosterDataUrl) {
+        const a = document.createElement('a');
+        a.href = lastPosterDataUrl;
+        a.download = `MathTurboRush_Stage${currentStage.id}_${getPlayerName()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+      await copyTextSafe(`${shareText}\n${shareUrl}`);
+      const toast = document.getElementById('victory-share-toast');
+      if (toast) {
+        toast.textContent = t('victoryShareCopied');
+        toast.classList.add('visible');
+        setTimeout(() => toast.classList.remove('visible'), 3000);
       }
     }
 
@@ -4888,6 +5309,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         carName: curCarLoc.name,
         timeStr: finishTimeStr,
         avgStr,
+        topSpeedKmh: topSpeedRounded,
+        accuracyPct: accuracy,
         maxCombo: player.bestCombo,
         prStr,
         shareUrl: currentPkShareUrl,
@@ -5193,11 +5616,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       });
       ui.resultActions.appendChild(stagesBtn);
 
+      ui.resPercentileFill.dataset.targetPct = Math.min(100, prVal);
       setTimeout(() => {
-        showScreen('result');
-        requestAnimationFrame(() => {
-          ui.resPercentileFill.style.width = `${Math.min(100, prVal)}%`;
-        });
+        if (playerRank === 1 && typeof openVictoryPosterOverlay === 'function') {
+          openVictoryPosterOverlay();
+        } else {
+          showScreen('result');
+          requestAnimationFrame(() => {
+            ui.resPercentileFill.style.width = `${Math.min(100, prVal)}%`;
+          });
+        }
       }, 480);
     }
 
@@ -6066,6 +6494,47 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         SoundFX.unlock();
         SoundFX.click();
         setLanguage(currentLang === 'zh' ? 'en' : 'zh');
+      });
+    }
+
+    const showcaseConfirmBtnEl = document.getElementById('showcase-confirm-btn');
+    if (showcaseConfirmBtnEl) {
+      showcaseConfirmBtnEl.addEventListener('click', confirmCarShowcase);
+    }
+
+    const briefCarChipEl = document.getElementById('brief-car-chip');
+    if (briefCarChipEl) {
+      briefCarChipEl.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        if (typeof openCarShowcase === 'function') openCarShowcase();
+      });
+    }
+
+    const victoryCloseXBtnEl = document.getElementById('victory-close-x-btn');
+    if (victoryCloseXBtnEl) {
+      victoryCloseXBtnEl.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        if (typeof closeVictoryPosterOverlay === 'function') closeVictoryPosterOverlay();
+      });
+    }
+
+    const victoryCloseBtnEl = document.getElementById('victory-close-btn');
+    if (victoryCloseBtnEl) {
+      victoryCloseBtnEl.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        if (typeof closeVictoryPosterOverlay === 'function') closeVictoryPosterOverlay();
+      });
+    }
+
+    const victoryShareBtnEl = document.getElementById('victory-share-btn');
+    if (victoryShareBtnEl) {
+      victoryShareBtnEl.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        if (typeof shareVictoryPoster === 'function') shareVictoryPoster();
       });
     }
 
