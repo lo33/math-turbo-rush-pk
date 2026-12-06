@@ -4537,7 +4537,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.unlockSound();
     }
 
-    function closeVictoryPosterOverlay() {
+    function closeVictoryPosterOverlay(goPkLobby = false) {
       SoundFX.unlock();
       SoundFX.click();
       const overlay = document.getElementById('victory-poster-overlay');
@@ -4546,9 +4546,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         overlay.classList.remove('pk-open');
       }
 
-      // Context A: PK Room Mode (or newly created PK track) -> seamlessly open PK Room Leaderboard
+      // Only jump directly to PK Lobby when explicitly triggered by "Enter PK Lobby" button
       const targetPkCode = activePkTrack ? activePkTrack.code : victoryCreatedTrackCode;
-      if (targetPkCode) {
+      if (goPkLobby && targetPkCode) {
         stopCelebration();
         gameState = 'menu';
         player = null;
@@ -4556,7 +4556,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         return;
       }
 
-      // Context B: Solo 10-Stage Mode (or URL room relay) -> Standard Result Screen
+      // Standard Result Screen (allows continuing to Next Stage in both Solo & PK Track modes)
       showScreen('result');
       requestAnimationFrame(() => {
         if (ui.resPercentileFill) {
@@ -7241,7 +7241,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     const victoryEnterPkBtnEl = document.getElementById('victory-enter-pk-btn');
     if (victoryEnterPkBtnEl) {
       victoryEnterPkBtnEl.addEventListener('click', () => {
-        if (typeof closeVictoryPosterOverlay === 'function') closeVictoryPosterOverlay();
+        if (typeof closeVictoryPosterOverlay === 'function') closeVictoryPosterOverlay(true);
       });
     }
 
