@@ -764,7 +764,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         <div class="pk-board-card">
           <div class="pk-board-head">
-            <div class="pk-board-head-title" id="pk-board-head-title">🏆 即時排行榜（已破關數高優先 → 累計總秒數少勝）</div>
+            <div class="pk-board-head-title" id="pk-board-head-title">🏆 即時排行榜（已破關數高優先 → 該關秒數少勝）</div>
             <div class="pk-board-head-meta" id="pk-board-count">0 位車手參戰</div>
           </div>
           <div class="pk-board-list" id="pk-lobby-board-list"></div>
@@ -1138,14 +1138,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         garageBtn: '改裝車庫 🔧',
         stagesBtn: '關卡總覽 🏁',
         standingsCapSingle: '⏱️ 本場單局對戰成績',
-        standingsCapPk: '🏆 「{name}」賽道排行榜（僅真人玩家｜關卡高優先 → 累計秒數少勝）',
+        standingsCapPk: '🏆 「{name}」賽道排行榜（僅真人玩家｜關卡高優先 → 該關秒數少勝）',
         thPos: '名次',
         thRacer: '車手',
         thCar: '車款',
         thStatus: '狀態',
         thTime: '秒數',
         thPkStage: '已破關卡',
-        thPkTime: '累計秒數',
+        thPkTime: '該關秒數',
         statusCleared: '🏆 破關',
         statusFailed: '💨 未過關',
         statusGhost: '👻 殘影紀錄',
@@ -1373,14 +1373,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         garageBtn: 'GARAGE 🔧',
         stagesBtn: '10 STAGES 🏁',
         standingsCapSingle: '⏱️ Single Race Standings',
-        standingsCapPk: '🏆 "{name}" Leaderboard (Human Racers • Stages > Total Time)',
+        standingsCapPk: '🏆 "{name}" Leaderboard (Human Racers • Stages > Stage Time)',
         thPos: 'POS',
         thRacer: 'RACER',
         thCar: 'CAR',
         thStatus: 'STATUS',
         thTime: 'TIME',
         thPkStage: 'CLEARED',
-        thPkTime: 'TOTAL TIME',
+        thPkTime: 'STAGE TIME',
         statusCleared: '🏆 CLEARED',
         statusFailed: '💨 FAILED',
         statusGhost: '👻 GHOST',
@@ -4152,16 +4152,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function getPlayerCumulativeStats(currentStageId, currentRaceSec) {
       let maxCleared = 0;
-      let sumBest = 0;
+      let bestTimeAtMax = 0;
       for (let s = 1; s <= 10; s++) {
         const tm = progress.stageBest[String(s)];
         if (typeof tm === 'number' && tm > 0) {
           maxCleared = s;
-          sumBest += tm;
+          bestTimeAtMax = tm;
         }
       }
       if (maxCleared > 0) {
-        return { stage: maxCleared, time: Number(sumBest.toFixed(1)), uncleared: false };
+        return { stage: maxCleared, time: Number(bestTimeAtMax.toFixed(1)), uncleared: false };
       }
       return { stage: currentStageId, time: Number(currentRaceSec.toFixed(1)), uncleared: true };
     }
@@ -4804,8 +4804,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           ? `⏳ Closes in: ${formatCountdown(remMs)}`
           : `⏳ 距離封館結算還剩：${formatCountdown(remMs)}`;
         ui.pkBoardHeadTitle.textContent = currentLang === 'en'
-          ? '🏆 Live Leaderboard (Stages Cleared > Total Time)'
-          : '🏆 即時排行榜（已破關數高優先 → 累計總秒數少勝）';
+          ? '🏆 Live Leaderboard (Stages Cleared > Stage Time)'
+          : '🏆 即時排行榜（已破關數高優先 → 該關秒數少勝）';
         ui.pkChampionBanner.classList.remove('visible');
         ui.pkJoinRaceBtn.style.display = 'block';
         ui.pkExpiredNewBtn.style.display = 'none';
@@ -6054,17 +6054,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
               if (currentLang === 'en') {
                 ui.pkSubmitStatus.textContent = `🏆 Synced to "${activePkTrack.name}"! Rank #${res.rank} (Stage ${myBoardEntry.stage} | ${Number(myBoardEntry.time).toFixed(1)}s)`;
               } else if (isCleared) {
-                ui.pkSubmitStatus.textContent = `🏆 破關成功！已更新「${activePkTrack.name}」PK 總榜！目前第 ${res.rank} 名（已破 Stage ${myBoardEntry.stage}｜各關累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
+                ui.pkSubmitStatus.textContent = `🏆 破關成功！已更新「${activePkTrack.name}」PK 總榜！目前第 ${res.rank} 名（已破 Stage ${myBoardEntry.stage}｜該關最佳 ${Number(myBoardEntry.time).toFixed(1)}s）`;
               } else if (prevPkEntry) {
-                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但本關秒數有進步！已更新「${activePkTrack.name}」PK 總榜（Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s，目前第 ${res.rank} 名）`;
+                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但本關秒數有進步！已更新「${activePkTrack.name}」PK 總榜（Stage ${myBoardEntry.stage}｜該關最佳 ${Number(myBoardEntry.time).toFixed(1)}s，目前第 ${res.rank} 名）`;
               } else {
-                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但已登錄「${activePkTrack.name}」PK 總榜！目前第 ${res.rank} 名（Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
+                ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但已登錄「${activePkTrack.name}」PK 總榜！目前第 ${res.rank} 名（Stage ${myBoardEntry.stage}｜該關最佳 ${Number(myBoardEntry.time).toFixed(1)}s）`;
               }
             } else {
               ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
               ui.pkSubmitStatus.textContent = currentLang === 'en'
                 ? `😅 Not a new PB! Still #${res.rank} on "${activePkTrack.name}" (Stage ${myBoardEntry.stage} | ${Number(myBoardEntry.time).toFixed(1)}s)`
-                : `😅 可惜了，這次秒數沒有變好，再加油！（目前「${activePkTrack.name}」PK 總榜第 ${res.rank} 名：Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
+                : `😅 可惜了，這次秒數沒有變好，再加油！（目前「${activePkTrack.name}」PK 總榜第 ${res.rank} 名：Stage ${myBoardEntry.stage}｜該關最佳 ${Number(myBoardEntry.time).toFixed(1)}s）`;
             }
           } else if (res && res.duplicateName) {
             ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
