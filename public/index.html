@@ -2897,12 +2897,32 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       applyLanguageUI();
     }
 
-    function getPkTrackStateKey(code) {
-      return `mtr_pk_state_${String(code || '').trim().toUpperCase()}`;
+    function getPkTrackStateKey(code, playerName) {
+      const base = `mtr_pk_state_${String(code || '').trim().toUpperCase()}`;
+      const cleanName = String(playerName || '').trim().slice(0, 12).toLowerCase();
+      return cleanName ? `${base}_${cleanName}` : base;
     }
 
-    function loadPkTrackState(code) {
-      const raw = SafeStorage.getJSON(getPkTrackStateKey(code), null);
+    function loadPkTrackState(code, playerName) {
+      const cleanName = String(playerName || '').trim().slice(0, 12);
+      let raw = null;
+      if (cleanName) {
+        raw = SafeStorage.getJSON(getPkTrackStateKey(code, cleanName), null);
+        // Backwards compatibility: if old single-key state matches this name, use it
+        if (!raw) {
+          const legacy = SafeStorage.getJSON(getPkTrackStateKey(code), null);
+          if (legacy && String(legacy.playerName || '').trim().toLowerCase() === cleanName.toLowerCase()) {
+            raw = legacy;
+          }
+        }
+      } else {
+        const baseRaw = SafeStorage.getJSON(getPkTrackStateKey(code), null);
+        if (baseRaw && baseRaw.playerName) {
+          raw = SafeStorage.getJSON(getPkTrackStateKey(code, baseRaw.playerName), null) || baseRaw;
+        } else {
+          raw = baseRaw;
+        }
+      }
       if (!raw || typeof raw !== 'object') return null;
       return {
         registered: Boolean(raw.registered),
@@ -2914,12 +2934,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function savePkTrackState(code, stateObj) {
       if (!code) return;
-      SafeStorage.setJSON(getPkTrackStateKey(code), {
+      const cleanName = String(stateObj.playerName || '').trim().slice(0, 12);
+      const payload = {
         registered: Boolean(stateObj.registered),
-        playerName: String(stateObj.playerName || '').trim().slice(0, 12),
+        playerName: cleanName,
         unlockedStage: Math.max(1, Math.min(10, parseInt(stateObj.unlockedStage, 10) || 1)),
         stageBest: (stateObj.stageBest && typeof stateObj.stageBest === 'object') ? stateObj.stageBest : {}
-      });
+      };
+      SafeStorage.setJSON(getPkTrackStateKey(code), payload);
+      if (cleanName) {
+        SafeStorage.setJSON(getPkTrackStateKey(code, cleanName), payload);
+      }
     }
 
     function restoreSoloProgress() {
@@ -4246,13 +4271,25 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         return;
       }
       ui.nameErrorMsg.classList.remove('visible');
+      const prevName = (progress.playerName || '').trim();
+      const nameChanged = prevName.toLowerCase() !== finalName.toLowerCase();
       progress.playerName = finalName;
       try { window.localStorage.setItem('mtr_player_name', finalName); } catch (e) {}
       ui.nameModal.classList.remove('active');
-      syncPlayerNameUI();
-      renderRoomBoard();
-      renderStageSelect();
       if (activePkTrack) {
+        if (nameChanged) {
+          const existingForName = loadPkTrackState(activePkTrack.code, finalName);
+          if (existingForName && existingForName.registered) {
+            progress.unlockedStage = existingForName.unlockedStage;
+            progress.stageBest = existingForName.stageBest;
+            selectedStageId = Math.min(Math.max(1, selectedStageId), progress.unlockedStage);
+          } else {
+            progress.unlockedStage = 1;
+            progress.stageBest = {};
+            selectedStageId = 1;
+          }
+          lastRaceCumStats = null;
+        }
         savePkTrackState(activePkTrack.code, {
           registered: true,
           playerName: finalName,
@@ -4261,6 +4298,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         });
         renderPkLobby();
       }
+      syncPlayerNameUI();
+      renderRoomBoard();
+      renderStageSelect();
       if (isOnboardingStep1) {
         isOnboardingStep1 = false;
         openCarShowcase(true);
