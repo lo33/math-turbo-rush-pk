@@ -15,9 +15,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 #mute-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); z-index: 70; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.9); color: var(--text-main); font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px); transition: transform 0.12s ease, background 0.15s ease; }
 #mute-btn:hover { background: rgba(30, 41, 59, 0.98); transform: scale(1.05); }
 #mute-btn:active { transform: scale(0.95); }
+#lang-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); right: calc(max(10px, env(safe-area-inset-right)) + 52px); z-index: 70; height: 44px; padding: 0 11px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(15, 23, 42, 0.92); color: #e0f2fe; font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; backdrop-filter: blur(8px); transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease; }
+#lang-btn:hover { background: rgba(30, 41, 59, 0.98); border-color: #facc15; transform: scale(1.04); }
+#lang-btn:active { transform: scale(0.95); }
 #hud-layer { position: fixed; inset: 0; pointer-events: none; z-index: 20; display: none; flex-direction: column; justify-content: space-between; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
 #hud-layer.active { display: flex; }
-.hud-top { display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 760px; margin: 0 auto; padding-right: 52px; }
+.hud-top { display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 760px; margin: 0 auto; padding-right: 152px; }
 .progress-bar-panel { background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 7px 13px 9px; backdrop-filter: blur(8px); }
 .progress-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 7px; gap: 8px; }
 .progress-header .stage-tag { color: var(--accent-gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -103,7 +106,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 .screen-overlay { position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); background: radial-gradient(circle at 50% 18%, rgba(30, 41, 59, 0.86), rgba(11, 17, 32, 0.96)); backdrop-filter: blur(8px); overflow-y: auto; }
 .screen-overlay.active { display: flex; }
 .panel-shell { width: 100%; max-width: 920px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 22px; padding: clamp(14px, 2.5vw, 24px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62); margin: auto; }
-.top-bar-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-right: 48px; }
+.top-bar-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-right: 152px; }
 .brand-title { font-size: clamp(22px, 4.2vw, 34px); font-weight: 900; letter-spacing: 0.04em; line-height: 1.05; color: #ffffff; text-transform: uppercase; }
 .brand-title span { color: var(--accent-gold); }
 .brand-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent-blue); margin-top: 3px; }
@@ -397,7 +400,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     <canvas id="race-canvas"></canvas>
     <canvas id="celebration-canvas"></canvas>
 
-    <!-- Persistent Mute / Sound Test Button -->
+    <!-- Persistent Language & Mute Buttons -->
+    <button id="lang-btn" type="button" aria-label="切換語言 / Switch Language" title="切換語言 / Switch Language">🌐 繁中 / EN</button>
     <button id="mute-btn" type="button" aria-label="音效開啟（點擊靜音）" title="音效開啟（點擊靜音）">🔊</button>
 
     <!-- Countdown Banner -->
@@ -885,6 +889,487 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     };
 
     /* =========================================================================
+     * 0.55 AUTO I18N LOCALIZATION (Browser Locale Auto-Detect + Manual Toggle)
+     * ========================================================================= */
+    const I18N_DICT = {
+      zh: {
+        langBtn: '🌐 繁中 / EN',
+        pageTitle: '極速心算賽車 Math Turbo Rush — 10關制霸 PK 賽道',
+        muteTitleOn: '音效開啟（點擊靜音）',
+        muteTitleOff: '已靜音（點擊開啟音效）',
+        defaultPlayerName: '極速菜鳥',
+        brandTitleHtml: '極速<span>心算</span>賽車',
+        brandSub: '10 關制霸錦標賽 • 奪得第 1 名即可解鎖下一關',
+        greetPrefix: '👋 嗨，',
+        editNameTitle: '修改車手代號',
+        crownText: '👑 宇宙全破車神',
+        pkQuickLabel: '⚔️ 有好友的 PK 賽道碼？輸入 6 碼直接踢館：',
+        pkQuickPlaceholder: '例：AKINA8',
+        pkQuickBtn: '踢館 🏁',
+        pkStripLobbyBtn: '🏆 回 PK 大廳',
+        pkStripExpired: '🏆 已封館結算（唯讀榮譽榜）',
+        pkStripLive: '⏳ 剩餘 {rem} • {n} 人參戰',
+        roomBoardTitle: '🏆 好友心算賽車王 戰績榜',
+        roomBoardCount: '{n} 位車手參戰',
+        roomUncleared: '挑戰 S{s}',
+        roomCleared: '已破 S{s}',
+        stagePrefix: '第 {id} 關',
+        stageLocked: '未解鎖',
+        stageBestLabel: '最佳',
+        startStageBtn: '開始第 {id} 關 🏁',
+        openGarageBtn: '🔧 車庫與改裝',
+        footerControlsHtml: '快捷鍵：<kbd>1-4</kbd> / <kbd>Q-R</kbd> 作答 • <kbd>Shift</kbd>/<kbd>空白鍵</kbd> 換檔加速 • <kbd>F</kbd> 放道具',
+        resetBtn: '重置紀錄',
+        resetConfirm: '再按一次確認重置！',
+        garageTitleHtml: '極速<span>車庫</span>',
+        garageSub: '選擇你的專屬戰車 ＆ 強化引擎性能',
+        garageSec1: '1. 選擇戰車',
+        garageSec2: '2. 性能改裝（全車款通用）',
+        garageRaceBtn: '出戰第 {id} 關 🏁',
+        watchAdBtn: '▶ 看 1 秒廣告解鎖「獨角獸火箭」🦄',
+        garageBackBtn: '◀ 返回選關',
+        carSelected: '已裝備',
+        carAdUnlock: '🔒 廣告解鎖',
+        upgMax: '已滿級 ✓',
+        upgBtn: '升級 • 🪙 {cost}',
+        g1Title: '1 檔',
+        g1Sub: '+ / − 巡航',
+        g2Title: '2 檔',
+        g2Sub: '× / ÷ 1.5倍速',
+        g2Tag: '升檔加速!',
+        g3Title: '3 檔',
+        g3Sub: '混合題 • 極限衝刺',
+        g3Tag: '超級氮氣!',
+        badge1: '1 檔 • 加減巡航',
+        badge2: '2 檔 • 1.5倍渦輪',
+        badge3: '3 檔 • 超級氮氣',
+        shortcutHint: '[Shift / 空白鍵] 換檔 • [F] 放道具',
+        hazardAlert: '⚠️ 前方路障！答對即可閃避！',
+        throttleOn: '油門',
+        throttleCoast: '滑行中',
+        throttleStall: '熄火!',
+        speedPrefix: '時速 {kmh} KM/H',
+        comboText: '🔥 {n}連擊',
+        rankText: '第 {n} 名',
+        ghostAhead: '👻 領先 {name} +{m}m',
+        ghostBehind: '👻 落後 {name} {m}m',
+        puCharge: '⚡ 道具充能：{n}/4',
+        puEmpReady: '⚡ 釋放 EMP 干擾！[F]',
+        puNitroReady: '🔥 釋放超級氮氣！[F]',
+        puShieldOn: '🛡️ 絕對防禦護盾 ({n}/4)',
+        floatShieldReady: '🛡️ 獲得絕對防禦護盾！',
+        floatEmpReady: '⚡ EMP 干擾波就緒！按 [F]',
+        floatNitroReady: '🔥 過載氮氣就緒！按 [F]',
+        floatEmpCast: '⚡ EMP 干擾波發動！',
+        floatNitroCast: '🔥 過載氮氣大暴衝！！',
+        floatShieldBlock: '🛡️ 絕對防禦擋下失誤！',
+        floatDodged: '🚧 閃避成功！+24 KM/H',
+        floatBoost1: '加速！',
+        floatBoost2: '1.5倍渦輪加速！',
+        floatBoost3: '過載氮氣暴衝！',
+        floatComboUpshift: '🔥 {n}連擊！• 按空白鍵升檔！',
+        floatComboMax: '🔥 {n}連擊！• 極速解放！',
+        floatStallHeavy: '💥 嚴重熄火！',
+        floatStallNormal: '⚠️ 引擎熄火！',
+        floatGearShift: '切換 {g} 檔！',
+        revengeWinBanner: '🔥 復仇成功！換你回去嗆爆 {name}！（快了 {diff}s）🏆',
+        revengeFailBanner: '💀 挑戰失敗！你果然追不上 {name} 的車尾燈（慢了 {diff}s），再練練吧！',
+        grandChampBanner: '👑 {name} 全破制霸！榮登殿堂級宇宙車神！🏆',
+        stageClearBanner: '第 {id} 關破關！🏆 已解鎖第 {next} 關',
+        stageFailBanner: '第 {rank} 名 — 必須奪得第 1 名才能解鎖下一關！（差 {gap}s）',
+        resDriverSub: '車手：{name} • 第 {id} 關：{stage} ({len}m)',
+        metricTime: '完賽時間',
+        metricAvg: '平均每題',
+        metricAcc: '準確率',
+        metricCombo: '最高連擊',
+        resComboVal: '{n} 連擊',
+        prText: '超越全球 {pr}% 的人類大腦',
+        coinsEarned: '+{coins} 金幣入手 🪙（錢包：{wallet}）',
+        createPkBtn: '🏁 建立限時 PK 賽道（含 QR 戰帖）',
+        copyUrlBtn: '🔗 複製戰帖網址',
+        copiedUrlBtn: '✅ 已複製戰帖網址！',
+        lineShareBtn: '💬 傳到 LINE 嗆聲',
+        viewPosterWin: '🖼️ 查看戰報海報 (含QR碼)',
+        viewPosterLose: '🖼️ 查看翻車求救海報',
+        hidePoster: '🖼️ 收起戰報海報',
+        viewStandings: '📊 本場單局名次',
+        hideStandings: '📊 收起單局名次',
+        viewPkBoard: '📊 賽道排行榜',
+        hidePkBoard: '📊 收起排行榜',
+        posterTip: '📸 手機可長按海報儲存，或直接截圖發限動／群組！',
+        savePosterBtn: '📸 下載海報 PNG',
+        webShareBtn: '📤 一鍵分享給好友',
+        rematchBtn: '⚔️ 再戰一次！雪恥復仇',
+        nextStageBtn: '挑戰第 {next} 關 ➔',
+        replay10Btn: '重溫第 10 關 🏆',
+        retryStageBtn: '再戰本關 🔄',
+        pkLobbyBtn: '🏆 PK 賽道大廳',
+        garageBtn: '改裝車庫 🔧',
+        stagesBtn: '關卡總覽 🏁',
+        standingsCapSingle: '⏱️ 本場單局對戰成績',
+        standingsCapPk: '🏆 「{name}」賽道排行榜（僅真人玩家｜關卡高優先 → 累計秒數少勝）',
+        thPos: '名次',
+        thRacer: '車手',
+        thCar: '車款',
+        thStatus: '狀態',
+        thTime: '秒數',
+        thPkStage: '已破關卡',
+        thPkTime: '累計秒數',
+        statusCleared: '🏆 破關',
+        statusFailed: '💨 未過關',
+        statusGhost: '👻 殘影紀錄',
+        statusFinished: '🏁 完賽',
+        youTag: ' (你)',
+        liveBoardTitle: '🏆 「{name}」即時 PK 榜',
+        liveBoardCount: '{n} 位車手',
+        liveRefreshBtn: '🔄 立即更新',
+        updatingBtn: '⏳ 更新中...',
+        syncingStatus: '⏳ 正在將成績同步至「{name}」排行榜...',
+        nameModalTitle: '🏎️ 車手登錄',
+        nameModalDesc: '取個響亮的賽車代號（最多 12 字），會印在車頂與戰報海報上！',
+        namePlaceholder: '輸入你的車手代號...',
+        nameSaveBtn: '出發飆車！🏁',
+        nameKickTitle: '⚔️ 輸入你的大名，準備踢館！',
+        nameKickDescPk: '準備挑戰「{name}」！請輸入不重複的暱稱開戰！',
+        nameKickDescRoom: '已載入好友排行榜！輸入你的暱稱即可挑戰冠軍幽靈車！',
+        adTitle: '🎁 獎勵解鎖中',
+        adDescHtml: '正在召喚傳說級隱藏戰車（1 秒）...<br />即將解鎖「獨角獸彩虹火箭」🦄！',
+        challengePill: '⚔️ 好友下戰書 • 限時挑釁 ⚔️',
+        challengeTitle: '⚔️ 收到來自 {name} 的下戰書！',
+        challengeAccept: '🔥 接受挑釁！直接開戰（第 {id} 關）',
+        challengeDecline: '先逛逛主選單',
+        challengeStatsHtml: '<div>🏁 關卡：<b>第 {id} 關 • {stage}</b>（{len}m）</div><div>⏱️ 對方紀錄：<b>{time} 秒</b>（平均 {avg} 秒/題 • {combo} 連擊）</div><div>🏆 對方封號：<b style="color:#fde047">{award}</b></div>',
+        createPkTitle: '🏁 建立專屬限時 PK 賽道',
+        createPkSub: '自動把你剛跑出的戰績設為初始擂台主，產生專屬 6 碼邀請連結讓好友限時踢館！',
+        createPkLabel1: '1. 酷炫賽道名稱（可按 🎲 隨機切換或手動輸入）',
+        createPkLabel2: '2. 賽道開放競爭時效',
+        createPkBtnGo: '🚀 立即建立並複製戰帖',
+        createPkCancel: '先取消',
+        createPkClose: '關閉',
+        pkLobbyLivePill: '🔥 限時踢館開放中',
+        pkLobbyClosedPill: '🏆 賽道已封館結算（最終榮譽榜）',
+        pkLobbyLocalPill: '💻 本機模擬模式',
+        pkLobbyRacerPrefix: '🏎️ 車手：',
+        pkLobbyJoinBtn: '🔥 進入賽道下場踢館！',
+        pkLobbyNewBtn: '🏁 自己開一條新 PK 賽道',
+        pkLobbyRefreshBtn: '🔄 刷新',
+        pkLobbyExitBtn: '🏠 一般模式',
+        posterWinHeader: '🏆 冠軍戰報：{name} 稱霸本關！',
+        posterLoseHeader: '🔥 翻車求救：{name} 請求支援！',
+        posterBadge: '第 {id} 關 • 腦力評級 {grade} • {rank}',
+        posterStatTime: '完賽時間',
+        posterStatAvg: '平均反應',
+        posterStatCombo: '最高連擊',
+        posterStatPr: '全球大腦 PR',
+        posterPrVal: '超越 {pr}% 人類',
+        posterQrTitleWin: '🔥 敢不敢來破我的紀錄？',
+        posterQrTitleLose: '🆘 誰來幫我把電腦電爆！',
+        posterQrCode: 'PK 賽道碼：#{code}',
+        posterQrScan: '📱 掃描左側 QR Code 直接開戰',
+        posterQrSub: '極速心算賽車 • 免費免下載即開即飆',
+        stages: {
+          1: { name: '陽光新手村', tag: '熱身賽', desc: '新手電腦陪跑 • 個位／二位加減法熱身。' },
+          2: { name: '海風海岸線', tag: '海濱道', desc: '穩健初階電腦 • 二位數加減法，偶爾出現路障！' },
+          3: { name: '都會高架橋', tag: '高架速道', desc: '節奏加快 • 加減＋九九乘法（切「2檔」超好超車！）' },
+          4: { name: '沙漠海市蜃樓', tag: '中階挑戰', desc: '直線暴衝型電腦 • 進階乘法登場（例如 14×6）。' },
+          5: { name: '霓虹東京夜', tag: '夜戰魔王', desc: '起跑暴衝夜戰魔王 • 乘除混合，善用 EMP 震波與 2/3 檔！' },
+          6: { name: '阿爾卑斯髮夾彎', tag: '山道彎', desc: '中高階電腦 • 山道阻力較大，路障更密集！' },
+          7: { name: '賽博光速隧道', tag: '高科技', desc: '近乎零失誤電腦 • 兩步驟四則混合題登場（如 7×8+14）。' },
+          8: { name: '熔岩火山峽谷', tag: '菁英賽', desc: '高階菁英電腦 • 高難度乘除與四則混合題型！' },
+          9: { name: '平流層跨海大橋', tag: '大師級', desc: '大師級電腦終點 500m 暴衝 • 靠連擊與 3 檔氮氣守住第 1！' },
+          10: { name: '世界冠軍巔峰', tag: '最終魔王', desc: '傳說級冠軍電腦 • 全題型終極決戰，搶下宇宙車神皇冠！' }
+        },
+        cars: {
+          blaze: { name: '草莓烈焰 GT', role: '均衡型跑車', perk: '極速與加速最穩健的草莓紅跑車，新手老手都好開！' },
+          viper: { name: '閃電貓耳超跑', role: '極速爆發型', perk: '2/3 檔氮氣爆發力最強！伴隨愛心與星星特效狂飆！' },
+          shield: { name: '薄荷裝甲吉普', role: '容錯防熄火型', perk: '答錯熄火懲罰直接減半！抓地力超穩，不怕手滑按錯！' },
+          prototype: { name: '獨角獸彩虹火箭', role: '隱藏傳說神車', perk: '看廣告免費解鎖 • 夢幻紫色獨角獸，噴射彩虹尾焰的超強神車！🦄' }
+        },
+        upgrades: {
+          engine: { name: '引擎電腦 ECU', desc: '每級 +10 KM/H 極速上限' },
+          turbo: { name: '雙渦輪增壓', desc: '每級 +8% 答對加速爆發' },
+          grip: { name: '空力抓地胎', desc: '每級 -8% 滑行減速與熄火懲罰' }
+        },
+        awardsWin: {
+          1: { title: '【新手村算術暴君】', quote: '「油門還沒踩到底就贏了，這種程度你們不會要算很久吧？」' },
+          2: { title: '【心算渦輪增壓者】', quote: '「九九乘法表在我面前只是慢動作，在座各位誰敢來追我的尾燈？」' },
+          3: { title: '【彎道加減法魔術師】', quote: '「別人在過彎減速，我用三位數心算甩尾超車，不服來戰！」' },
+          4: { title: '【乘除音速破壞神】', quote: '「計算機都還沒開機我就喝香檳了，你的大腦跟得上我的車速嗎？」' },
+          5: { title: '【半程數學大魔王】', quote: '「制霸前半賽季！這個紀錄放這裡，我賭群組裡沒半個人破得了！」' },
+          6: { title: '【暗黑心算超跑之王】', quote: '「連 AI 算力都甘拜下風，你們該不會還要偷偷拿計算機作弊吧？」' },
+          7: { title: '【秋名山微積分車神】', quote: '「純心算零誤差貼彎！破不了這個秒數的，自覺請喝飲料！」' },
+          8: { title: '【人類大腦極限突破者】', quote: '「物理定律已無法阻止我，我站在終點線等你們（可能要等很久）。」' },
+          9: { title: '【銀河系算術霸主】', quote: '「全宇宙車手都在為我顫抖，誰有膽子點連結來挑戰這座高牆？」' },
+          10: { title: '【宇宙終極算術之神・殿堂級車神】', quote: '「全破制霸！人類心算與速度的巔峰，不服氣的現在就點進來跪著挑戰！」' }
+        },
+        awardsLose: [
+          { title: '【差點超車的殘念車神】', quote: '「絕對不是算得慢，一定是剛剛手機螢幕太滑按錯！」' },
+          { title: '【佛系巡航觀光客】', quote: '「我不是開得慢，我只是在欣賞沿途風景…誰來幫我報仇！」' },
+          { title: '【算術引擎熄火中】', quote: '「數學老師在背後看得很火大，群組裡誰敢來幫我踢館？」' }
+        ]
+      },
+      en: {
+        langBtn: '🌐 EN / 繁中',
+        pageTitle: 'Math Turbo Rush — 10-Stage Arcade Arithmetic Racing',
+        muteTitleOn: 'Sound ON (Click to Mute)',
+        muteTitleOff: 'Muted (Click to Unmute)',
+        defaultPlayerName: 'Racer #1',
+        brandTitleHtml: 'MATH <span>TURBO</span> RUSH',
+        brandSub: '10-STAGE CHAMPIONSHIP • FINISH 1ST TO UNLOCK NEXT STAGE',
+        greetPrefix: '👋 Hi, ',
+        editNameTitle: 'Edit Racer Name',
+        crownText: '👑 GRAND CHAMPION',
+        pkQuickLabel: '⚔️ Got a friend’s PK Track Code? Enter to challenge:',
+        pkQuickPlaceholder: 'e.g. AKINA8',
+        pkQuickBtn: 'RACE 🏁',
+        pkStripLobbyBtn: '🏆 PK LOBBY',
+        pkStripExpired: '🏆 Closed (Hall of Fame)',
+        pkStripLive: '⏳ {rem} left • {n} racers',
+        roomBoardTitle: '🏆 Friend Room Leaderboard',
+        roomBoardCount: '{n} racers',
+        roomUncleared: 'Trying S{s}',
+        roomCleared: 'Cleared S{s}',
+        stagePrefix: 'STAGE {id}',
+        stageLocked: 'LOCKED',
+        stageBestLabel: 'BEST TIME',
+        startStageBtn: 'START STAGE {id} 🏁',
+        openGarageBtn: '🔧 GARAGE & CARS',
+        footerControlsHtml: 'Controls: <kbd>1-4</kbd> / <kbd>Q-R</kbd> Answer • <kbd>Shift</kbd>/<kbd>Space</kbd> Gear • <kbd>F</kbd> Power-Up',
+        resetBtn: 'Reset Progress',
+        resetConfirm: 'Tap again to confirm Reset!',
+        garageTitleHtml: 'TURBO <span>GARAGE</span>',
+        garageSub: 'CHOOSE YOUR RIDE & UPGRADE PERFORMANCE',
+        garageSec1: '1. CHOOSE YOUR VEHICLE',
+        garageSec2: '2. PERFORMANCE UPGRADES (ALL CARS)',
+        garageRaceBtn: 'RACE STAGE {id} 🏁',
+        watchAdBtn: '▶ Watch 1s Ad to Unlock Unicorn Rocket 🦄',
+        garageBackBtn: '◀ STAGE SELECT',
+        carSelected: 'EQUIPPED',
+        carAdUnlock: '🔒 AD UNLOCK',
+        upgMax: 'MAXED ✓',
+        upgBtn: 'UPGRADE • 🪙 {cost}',
+        g1Title: 'GEAR 1',
+        g1Sub: '+ / − CRUISE',
+        g2Title: 'GEAR 2',
+        g2Sub: '× / ÷ 1.5x BOOST',
+        g2Tag: 'SHIFT UP!',
+        g3Title: 'GEAR 3',
+        g3Sub: 'MIXED • NITRO',
+        g3Tag: 'MEGA NITRO!',
+        badge1: 'GEAR 1 • + / −',
+        badge2: 'GEAR 2 • 1.5x TURBO',
+        badge3: 'GEAR 3 • MEGA NITRO',
+        shortcutHint: '[Shift / Space] Gear • [F] Item',
+        hazardAlert: '⚠️ ROADBLOCK! SOLVE TO DODGE!',
+        throttleOn: 'THROTTLE',
+        throttleCoast: 'COASTING',
+        throttleStall: 'STALLED!',
+        speedPrefix: 'SPEED {kmh} KM/H',
+        comboText: '🔥 {n}x COMBO',
+        rankText: '{ord}',
+        ghostAhead: '👻 Ahead {name} +{m}m',
+        ghostBehind: '👻 Behind {name} {m}m',
+        puCharge: '⚡ ITEM: {n}/4',
+        puEmpReady: '⚡ EMP SHOCK! [F]',
+        puNitroReady: '🔥 INSTANT NITRO! [F]',
+        puShieldOn: '🛡️ ERROR SHIELD ({n}/4)',
+        floatShieldReady: '🛡️ ERROR SHIELD READY!',
+        floatEmpReady: '⚡ EMP SHOCK READY! [F]',
+        floatNitroReady: '🔥 INSTANT NITRO READY! [F]',
+        floatEmpCast: '⚡ EMP SHOCKWAVE!',
+        floatNitroCast: '🔥 INSTANT NITRO!!',
+        floatShieldBlock: '🛡️ SHIELD BLOCKED!',
+        floatDodged: '🚧 DODGED! +24 KM/H',
+        floatBoost1: '+BOOST!',
+        floatBoost2: '1.5x TURBO!',
+        floatBoost3: 'MEGA NITRO!!',
+        floatComboUpshift: '🔥 {n}x COMBO! • SHIFT UP!',
+        floatComboMax: '🔥 {n}x COMBO! • TOP SPEED!',
+        floatStallHeavy: '💥 HEAVY STALL!',
+        floatStallNormal: '⚠️ ENGINE STALL!',
+        floatGearShift: 'GEAR {g}!',
+        revengeWinBanner: '🔥 REVENGE! You smoked {name} by {diff}s! 🏆',
+        revengeFailBanner: '💀 DEFEATED! {name} was {diff}s faster — try again!',
+        grandChampBanner: '👑 {name} IS THE GRAND CHAMPION! ALL 10 STAGES CLEARED! 🏆',
+        stageClearBanner: 'STAGE {id} CLEAR! 🏆 STAGE {next} UNLOCKED',
+        stageFailBanner: '{ord} PLACE — Finish 1st to unlock next stage! (Gap: {gap}s)',
+        resDriverSub: 'DRIVER: {name} • STAGE {id}: {stage} ({len}m)',
+        metricTime: 'TIME',
+        metricAvg: 'AVG / Q',
+        metricAcc: 'ACCURACY',
+        metricCombo: 'MAX COMBO',
+        resComboVal: '{n}x',
+        prText: 'Faster than {pr}% of global brains!',
+        coinsEarned: '+{coins} COINS EARNED 🪙 (WALLET: {wallet})',
+        createPkBtn: '🏁 CREATE PK CHALLENGE TRACK (QR + LINK)',
+        copyUrlBtn: '🔗 COPY CHALLENGE LINK',
+        copiedUrlBtn: '✅ LINK COPIED!',
+        lineShareBtn: '💬 SHARE TO LINE',
+        viewPosterWin: '🖼️ VIEW TROPHY POSTER (QR)',
+        viewPosterLose: '🖼️ VIEW REMATCH POSTER (QR)',
+        hidePoster: '🖼️ HIDE POSTER',
+        viewStandings: '📊 RACE STANDINGS',
+        hideStandings: '📊 HIDE STANDINGS',
+        viewPkBoard: '📊 TRACK LEADERBOARD',
+        hidePkBoard: '📊 HIDE LEADERBOARD',
+        posterTip: '📸 Long-press to save poster & flex on your story!',
+        savePosterBtn: '📸 SAVE POSTER PNG',
+        webShareBtn: '📤 SHARE WITH FRIENDS',
+        rematchBtn: '⚔️ REMATCH! TAKE REVENGE',
+        nextStageBtn: 'NEXT STAGE {next} ➔',
+        replay10Btn: 'REPLAY STAGE 10 🏆',
+        retryStageBtn: 'RETRY STAGE 🔄',
+        pkLobbyBtn: '🏆 PK TRACK LOBBY',
+        garageBtn: 'GARAGE 🔧',
+        stagesBtn: '10 STAGES 🏁',
+        standingsCapSingle: '⏱️ Single Race Standings',
+        standingsCapPk: '🏆 "{name}" Leaderboard (Human Racers • Stages > Total Time)',
+        thPos: 'POS',
+        thRacer: 'RACER',
+        thCar: 'CAR',
+        thStatus: 'STATUS',
+        thTime: 'TIME',
+        thPkStage: 'CLEARED',
+        thPkTime: 'TOTAL TIME',
+        statusCleared: '🏆 CLEARED',
+        statusFailed: '💨 FAILED',
+        statusGhost: '👻 GHOST',
+        statusFinished: '🏁 FINISHED',
+        youTag: ' (YOU)',
+        liveBoardTitle: '🏆 "{name}" Live PK Board',
+        liveBoardCount: '{n} racers',
+        liveRefreshBtn: '🔄 REFRESH',
+        updatingBtn: '⏳ UPDATING...',
+        syncingStatus: '⏳ Syncing score to "{name}" leaderboard...',
+        nameModalTitle: '🏎️ DRIVER REGISTRATION',
+        nameModalDesc: 'Pick a racer nickname (max 12 chars) for your car tag & trophy poster!',
+        namePlaceholder: 'Enter your racer name...',
+        nameSaveBtn: 'GO RACE! 🏁',
+        nameKickTitle: '⚔️ ENTER YOUR NAME TO CHALLENGE!',
+        nameKickDescPk: 'Ready to race "{name}"! Pick a unique nickname to start!',
+        nameKickDescRoom: 'Friend leaderboard loaded! Enter your name to race the Ghost Leader!',
+        adTitle: '🎁 UNLOCKING REWARD',
+        adDescHtml: 'Simulating rewarded ad (1.0s)...<br />Unlocking Unicorn Rocket Car! 🦄',
+        challengePill: '⚔️ INCOMING CHALLENGE • BEAT MY TIME ⚔️',
+        challengeTitle: '⚔️ {name} CHALLENGED YOU!',
+        challengeAccept: '🔥 ACCEPT CHALLENGE! RACE STAGE {id}',
+        challengeDecline: 'Browse Main Menu',
+        challengeStatsHtml: '<div>🏁 Track: <b>STAGE {id} • {stage}</b> ({len}m)</div><div>⏱️ Target: <b>{time}s</b> ({avg}s/Q • {combo}x Combo)</div><div>🏆 Title: <b style="color:#fde047">{award}</b></div>',
+        createPkTitle: '🏁 CREATE TIME-LIMITED PK TRACK',
+        createPkSub: 'Seeds your current record as #1 Champion and generates a 6-char invite link & QR code!',
+        createPkLabel1: '1. Track Name (Tap 🎲 to randomize or type)',
+        createPkLabel2: '2. Track Duration',
+        createPkBtnGo: '🚀 CREATE & COPY INVITE',
+        createPkCancel: 'Cancel',
+        createPkClose: 'Close',
+        pkLobbyLivePill: '🔥 OPEN FOR CHALLENGERS',
+        pkLobbyClosedPill: '🏆 CLOSED • HALL OF FAME',
+        pkLobbyLocalPill: '💻 LOCAL SIMULATION',
+        pkLobbyRacerPrefix: '🏎️ Racer: ',
+        pkLobbyJoinBtn: '🔥 ENTER TRACK & CHALLENGE!',
+        pkLobbyNewBtn: '🏁 CREATE NEW PK TRACK',
+        pkLobbyRefreshBtn: '🔄 REFRESH',
+        pkLobbyExitBtn: '🏠 SOLO MODE',
+        posterWinHeader: '🏆 CHAMPION: {name} DOMINATED!',
+        posterLoseHeader: '🔥 BACKUP NEEDED: {name} WIPED OUT!',
+        posterBadge: 'STAGE {id} • GRADE {grade} • {rank}',
+        posterStatTime: 'FINISH TIME',
+        posterStatAvg: 'AVG SPEED',
+        posterStatCombo: 'MAX COMBO',
+        posterStatPr: 'GLOBAL BRAIN PR',
+        posterPrVal: 'TOP {pr}%',
+        posterQrTitleWin: '🔥 THINK YOU ARE FASTER?',
+        posterQrTitleLose: '🆘 CAN YOU BEAT THIS FOR ME?',
+        posterQrCode: 'PK CODE: #{code}',
+        posterQrScan: '📱 Scan QR Code to Race My Ghost!',
+        posterQrSub: 'Math Turbo Rush • Instant Web Play',
+        stages: {
+          1: { name: 'Sunny Rookie', tag: 'WARM-UP', desc: 'Rookie AI cruise • Basic single/double-digit add & sub.' },
+          2: { name: 'Harbor Breeze', tag: 'COASTAL', desc: 'Steady beginner AI • 2-digit add/sub with roadblocks.' },
+          3: { name: 'City Expressway', tag: 'EXPRESS', desc: 'Brisk AI • Add/Sub + times tables (Gear 2 pays off!).' },
+          4: { name: 'Desert Mirage', tag: 'MID-TIER', desc: 'Intermediate AI surges • Advanced mul (e.g. 14×6).' },
+          5: { name: 'Neon Tokyo', tag: 'MINI-BOSS', desc: 'Night Boss AI • Mul/Div mix — use EMP & Gear 2/3!' },
+          6: { name: 'Alpine Switchback', tag: 'MOUNTAIN', desc: 'Upper-mid AI • Stronger drag & frequent roadblocks.' },
+          7: { name: 'Cyber Tunnel', tag: 'HIGH-TECH', desc: 'Near-flawless AI • 2-step mixed ops (7×8+14).' },
+          8: { name: 'Volcano Canyon', tag: 'ELITE', desc: 'Elite AI • Tough mul/div & mixed arithmetic.' },
+          9: { name: 'Stratosphere Bridge', tag: 'MASTER', desc: 'Master AI final 500m sprint • High-speed combos.' },
+          10: { name: 'World Champion Apex', tag: 'FINAL BOSS', desc: 'Legendary Champion AI • Ultimate all-ops finale!' }
+        },
+        cars: {
+          blaze: { name: 'Blaze GT', role: 'Balanced Coupe', perk: 'Balanced strawberry-red racer with steady top speed.' },
+          viper: { name: 'Nitro Viper', role: 'Burst Hypercar', perk: 'Explosive Gear 2/3 Nitro with heart & star sparks!' },
+          shield: { name: 'Shield Cruiser', role: 'Stall-Guard Jeep', perk: '50% reduced Stall penalty & rock-solid grip!' },
+          prototype: { name: 'Unicorn Rocket', role: 'Secret Legend', perk: 'Ad Unlock • Dreamy unicorn rocket with rainbow flames! 🦄' }
+        },
+        upgrades: {
+          engine: { name: 'Engine ECU', desc: '+10 KM/H Top Speed / Lv' },
+          turbo: { name: 'Twin Turbo', desc: '+8% Boost Power / Lv' },
+          grip: { name: 'Aero & Grip', desc: '-8% Drag & Stall / Lv' }
+        },
+        awardsWin: {
+          1: { title: '[ROOKIE ARITHMETIC TYRANT]', quote: '"Barely touched the gas and still won. Need a calculator?"' },
+          2: { title: '[TURBO MULTIPLIER]', quote: '"Times tables are slow motion to me. Catch my taillights!"' },
+          3: { title: '[DRIFTING CALCULATOR]', quote: '"Others brake for corners; I drift past with 3-digit math!"' },
+          4: { title: '[SUPERSONIC MATH GOD]', quote: '"Finished before you could open a calculator. Keep up!"' },
+          5: { title: '[MID-SEASON FINAL BOSS]', quote: '"Halfway crowned! Bet nobody in your group chat beats this!"' },
+          6: { title: '[SHADOW HYPERCAR KING]', quote: '"Even AI surrendered. Try beating this without cheating!"' },
+          7: { title: '[AKINA CALCULUS LEGEND]', quote: '"Zero-error apex drift! Beat this time or buy the drinks!"' },
+          8: { title: '[HUMAN LIMIT BREAKER]', quote: '"Physics gave up. Waiting at the finish line for you..."' },
+          9: { title: '[GALACTIC ARITHMETIC LORD]', quote: '"The whole universe is shaking. Dare to click and race?"' },
+          10: { title: '[GRAND CHAMPION OF MATH]', quote: '"Peak human speed & brainpower! Step up if you dare!"' }
+        },
+        awardsLose: [
+          { title: '[SO CLOSE YET SO FAR]', quote: '"My thumb slipped, I swear! Rematch right now!"' },
+          { title: '[SCENIC CRUISE TOURIST]', quote: '"I was just admiring the view... someone avenge me!"' },
+          { title: '[ENGINE STALLED OUT]', quote: '"Math teacher is crying. Help me beat this AI!"' }
+        ]
+      }
+    };
+
+    function detectInitialLang() {
+      let saved = null;
+      try { saved = window.localStorage.getItem('mtr_lang'); } catch (e) {}
+      if (saved === 'zh' || saved === 'en') return saved;
+      const langs = (Array.isArray(navigator.languages) && navigator.languages.length > 0)
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || 'en'];
+      const primary = String(langs[0] || 'en').toLowerCase();
+      return primary.startsWith('zh') ? 'zh' : 'en';
+    }
+
+    let currentLang = detectInitialLang();
+
+    function t(key, vars = {}) {
+      const dict = I18N_DICT[currentLang] || I18N_DICT.zh;
+      let str = dict[key];
+      if (str === undefined) str = I18N_DICT.zh[key];
+      if (typeof str !== 'string') return str !== undefined ? str : key;
+      return str.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    }
+
+    function getStageLocale(id) {
+      const dict = I18N_DICT[currentLang] || I18N_DICT.zh;
+      return (dict.stages && dict.stages[id]) || I18N_DICT.zh.stages[id] || { name: `Stage ${id}`, tag: '', desc: '' };
+    }
+
+    function getCarLocale(id) {
+      const dict = I18N_DICT[currentLang] || I18N_DICT.zh;
+      return (dict.cars && dict.cars[id]) || I18N_DICT.zh.cars[id] || { name: id, role: '', perk: '' };
+    }
+
+    function getUpgradeLocale(key) {
+      const dict = I18N_DICT[currentLang] || I18N_DICT.zh;
+      return (dict.upgrades && dict.upgrades[key]) || I18N_DICT.zh.upgrades[key] || { name: key, desc: '' };
+    }
+
+    function getAwardLocale(stageId, isWin, idx = 0) {
+      const dict = I18N_DICT[currentLang] || I18N_DICT.zh;
+      if (isWin) return (dict.awardsWin && dict.awardsWin[stageId]) || dict.awardsWin[1];
+      const pool = dict.awardsLose || I18N_DICT.zh.awardsLose;
+      return pool[idx % pool.length];
+    }
+
+    /* =========================================================================
      * 0.6 PURE OFFLINE GLOBAL PERCENTILE (Logistic / Normal CDF Approximation)
      *     Adapts cleanly to stage distance while preserving 65s median at 2,000m.
      * ========================================================================= */
@@ -1357,7 +1842,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const remLabel = typeof remainingMs === 'number' && remainingMs > 0
         ? formatCountdown(remainingMs)
         : formatDurationLabel(track.durationHours || 24);
-      return `🏁🔥《算術賽車》限時 PK 賽道開戰！【${track.name}】\n⏳ 距離封館結算還剩：${remLabel}\n👑 目前榜首擂台主：${leader.name}（Stage ${leader.stage}｜${Number(leader.time).toFixed(1)}s）\n誰敢點連結進來踢館搶第一？封館時墊底的請喝飲料 👉 ${url}`;
+      if (currentLang === 'en') {
+        return `🏎️🔥 Math Turbo Rush PK Track: 【${track.name}】 (#${track.code})\n⏳ Closes in: ${remLabel}\n👑 Current #1 Leader: ${leader.name} (Stage ${leader.stage} | ${Number(leader.time).toFixed(1)}s)\nThink you're faster? Accept the challenge and steal #1 👉 ${url}`;
+      }
+      return `🏁🔥《極速心算賽車》限時 PK 賽道開戰！【${track.name}】(#${track.code})\n⏳ 距離封館結算還剩：${remLabel}\n👑 目前榜首擂台主：${leader.name}（第 ${leader.stage} 關｜${Number(leader.time).toFixed(1)}s）\n誰敢點連結進來踢館搶第一？封館時墊底的請喝飲料 👉 ${url}`;
     }
 
     const LocalTrackStore = {
@@ -2045,15 +2533,173 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
     function getPlayerName() {
       const n = (progress.playerName || '').trim();
-      return n.length > 0 ? n.slice(0, 12) : '極速菜鳥';
+      return n.length > 0 ? n.slice(0, 12) : t('defaultPlayerName');
     }
 
     function syncPlayerNameUI() {
       const name = getPlayerName();
-      if (ui.playerGreetText) ui.playerGreetText.textContent = `👋 嗨，${name}`;
+      if (ui.playerGreetText) ui.playerGreetText.textContent = `${t('greetPrefix')}${name}`;
       if (ui.hudRacerName) ui.hudRacerName.textContent = name;
       if (ui.garageRacerName) ui.garageRacerName.textContent = name;
       if (ui.pkLobbyRacerName) ui.pkLobbyRacerName.textContent = name;
+    }
+
+    function applyLanguageUI() {
+      document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant';
+      document.title = t('pageTitle');
+      const langBtn = document.getElementById('lang-btn');
+      if (langBtn) langBtn.textContent = t('langBtn');
+      if (ui.muteBtn) {
+        const isMuted = typeof SoundFX !== 'undefined' && SoundFX.muted;
+        const mTitle = isMuted ? t('muteTitleOff') : t('muteTitleOn');
+        ui.muteBtn.title = mTitle;
+        ui.muteBtn.setAttribute('aria-label', mTitle);
+      }
+
+      // Stage Select static texts
+      const stageBrand = document.querySelector('#stage-screen .brand-title');
+      if (stageBrand) stageBrand.innerHTML = t('brandTitleHtml');
+      const stageSub = document.querySelector('#stage-screen .brand-sub');
+      if (stageSub) stageSub.textContent = t('brandSub');
+      if (ui.editNameBtn) {
+        ui.editNameBtn.title = t('editNameTitle');
+        ui.editNameBtn.setAttribute('aria-label', t('editNameTitle'));
+      }
+      if (ui.championCrownPill) ui.championCrownPill.textContent = t('crownText');
+      const pkQLabel = document.querySelector('.pk-quick-join-label');
+      if (pkQLabel) pkQLabel.textContent = t('pkQuickLabel');
+      if (ui.pkQuickCodeInput) ui.pkQuickCodeInput.placeholder = t('pkQuickPlaceholder');
+      if (ui.pkQuickJoinBtn) ui.pkQuickJoinBtn.textContent = t('pkQuickBtn');
+      if (ui.pkStripLobbyBtn) ui.pkStripLobbyBtn.textContent = t('pkStripLobbyBtn');
+      const roomTitle = document.querySelector('#room-board-panel .room-board-title');
+      if (roomTitle) roomTitle.textContent = t('roomBoardTitle');
+      if (ui.openGarageBtn) ui.openGarageBtn.textContent = t('openGarageBtn');
+      const footerSpan = document.querySelector('.stage-footer-row span');
+      if (footerSpan) footerSpan.innerHTML = t('footerControlsHtml');
+      if (ui.resetProgressBtn && !ui.resetProgressBtn.classList.contains('confirming')) {
+        ui.resetProgressBtn.textContent = t('resetBtn');
+      }
+
+      // Garage static texts
+      const garBrand = document.querySelector('#garage-screen .brand-title');
+      if (garBrand) garBrand.innerHTML = t('garageTitleHtml');
+      const garSub = document.querySelector('#garage-screen .brand-sub');
+      if (garSub) garSub.textContent = t('garageSub');
+      const garSecs = document.querySelectorAll('#garage-screen .garage-section-title');
+      if (garSecs[0]) garSecs[0].textContent = t('garageSec1');
+      if (garSecs[1]) garSecs[1].textContent = t('garageSec2');
+      if (ui.watchAdBtn) ui.watchAdBtn.textContent = t('watchAdBtn');
+      if (ui.garageBackBtn) ui.garageBackBtn.textContent = t('garageBackBtn');
+
+      // HUD static texts
+      const g1 = document.getElementById('gear-btn-1');
+      if (g1) {
+        g1.querySelector('.gear-title').textContent = t('g1Title');
+        g1.querySelector('.gear-sub').textContent = t('g1Sub');
+      }
+      const g2 = document.getElementById('gear-btn-2');
+      if (g2) {
+        g2.querySelector('.upshift-tag').textContent = t('g2Tag');
+        g2.querySelector('.gear-title').textContent = t('g2Title');
+        g2.querySelector('.gear-sub').textContent = t('g2Sub');
+      }
+      const g3 = document.getElementById('gear-btn-3');
+      if (g3) {
+        g3.querySelector('.upshift-tag').textContent = t('g3Tag');
+        g3.querySelector('.gear-title').textContent = t('g3Title');
+        g3.querySelector('.gear-sub').textContent = t('g3Sub');
+      }
+      const shortcutHint = document.querySelector('.shift-shortcut-hint');
+      if (shortcutHint) shortcutHint.textContent = t('shortcutHint');
+      if (ui.hazardAlert) ui.hazardAlert.textContent = t('hazardAlert');
+
+      // Result static texts
+      const metricLabels = document.querySelectorAll('#result-screen .metric-label');
+      if (metricLabels[0]) metricLabels[0].textContent = t('metricTime');
+      if (metricLabels[1]) metricLabels[1].textContent = t('metricAvg');
+      if (metricLabels[2]) metricLabels[2].textContent = t('metricAcc');
+      if (metricLabels[3]) metricLabels[3].textContent = t('metricCombo');
+      if (ui.createPkBtn) ui.createPkBtn.textContent = t('createPkBtn');
+      if (ui.shareScoreBtn && !ui.shareScoreBtn.classList.contains('copied')) {
+        ui.shareScoreBtn.textContent = t('copyUrlBtn');
+      }
+      const shareLineBtn = document.getElementById('share-line-btn');
+      if (shareLineBtn) shareLineBtn.textContent = t('lineShareBtn');
+      const posterTip = document.querySelector('.poster-tip');
+      if (posterTip) posterTip.textContent = t('posterTip');
+      if (ui.savePosterBtn) ui.savePosterBtn.textContent = t('savePosterBtn');
+      if (ui.webShareBtn) ui.webShareBtn.textContent = t('webShareBtn');
+      if (ui.resPkRefreshBtn && !ui.resPkRefreshBtn.disabled) {
+        ui.resPkRefreshBtn.textContent = t('liveRefreshBtn');
+      }
+
+      // PK Lobby static texts
+      if (ui.pkLobbyStoragePill) ui.pkLobbyStoragePill.textContent = t('pkLobbyLocalPill');
+      if (ui.pkJoinRaceBtn) ui.pkJoinRaceBtn.textContent = t('pkLobbyJoinBtn');
+      if (ui.pkExpiredNewBtn) ui.pkExpiredNewBtn.textContent = t('pkLobbyNewBtn');
+      if (ui.pkCopyUrlBtn) ui.pkCopyUrlBtn.textContent = t('copyUrlBtn');
+      if (ui.pkCopyInviteBtn) ui.pkCopyInviteBtn.textContent = t('pkLobbyLineBtn') || t('lineShareBtn');
+      if (ui.pkRefreshBtn && !ui.pkRefreshBtn.disabled) ui.pkRefreshBtn.textContent = t('pkLobbyRefreshBtn');
+      if (ui.pkExitSoloBtn) ui.pkExitSoloBtn.textContent = t('pkLobbyExitBtn');
+
+      // Modals static texts
+      const adTitle = document.getElementById('ad-title');
+      if (adTitle) adTitle.textContent = t('adTitle');
+      const adDesc = document.querySelector('#ad-modal .ad-desc');
+      if (adDesc) adDesc.innerHTML = t('adDescHtml');
+      if (ui.nameModalTitle && !ui.nameModal.classList.contains('active')) {
+        ui.nameModalTitle.textContent = t('nameModalTitle');
+      }
+      if (ui.nameModalDesc && !ui.nameModal.classList.contains('active')) {
+        ui.nameModalDesc.textContent = t('nameModalDesc');
+      }
+      if (ui.playerNameInput) ui.playerNameInput.placeholder = t('namePlaceholder');
+      if (ui.saveNameBtn) ui.saveNameBtn.textContent = t('nameSaveBtn');
+      const chPill = document.querySelector('.challenge-alert-pill');
+      if (chPill) chPill.textContent = t('challengePill');
+      if (ui.declineChallengeBtn) ui.declineChallengeBtn.textContent = t('challengeDecline');
+      const cpkTitle = document.getElementById('create-track-title');
+      if (cpkTitle) cpkTitle.textContent = t('createPkTitle');
+      const cpkSub = document.querySelector('.create-track-sub');
+      if (cpkSub) cpkSub.textContent = t('createPkSub');
+      const cpkLabels = document.querySelectorAll('#create-track-modal .pk-field-label');
+      if (cpkLabels[0]) cpkLabels[0].textContent = t('createPkLabel1');
+      if (cpkLabels[1]) cpkLabels[1].textContent = t('createPkLabel2');
+      if (ui.confirmCreateTrackBtn && !ui.confirmCreateTrackBtn.disabled) {
+        ui.confirmCreateTrackBtn.textContent = t('createPkBtnGo');
+      }
+
+      // Re-render active dynamic views
+      syncPlayerNameUI();
+      if (typeof renderStageSelect === 'function') renderStageSelect();
+      if (typeof renderGarage === 'function' && ui.garageScreen && ui.garageScreen.classList.contains('active')) renderGarage();
+      if (typeof renderRoomBoard === 'function') renderRoomBoard();
+      if (typeof renderPkLobby === 'function' && activePkTrack) renderPkLobby();
+      if (typeof renderResPkLiveBoard === 'function' && activePkTrack) renderResPkLiveBoard();
+      if (typeof updateGearButtonsUI === 'function') updateGearButtonsUI();
+      if (typeof updatePowerUpUI === 'function') updatePowerUpUI();
+      if (typeof updateHud === 'function' && player) updateHud();
+      if (typeof currentQuestion === 'object' && currentQuestion && ui.tierBadge) {
+        ui.tierBadge.textContent = currentQuestion.tier === 1 ? t('badge1') : currentQuestion.tier === 2 ? t('badge2') : t('badge3');
+      }
+      if (typeof lastPosterInfo === 'object' && lastPosterInfo && ui.resultScreen && ui.resultScreen.classList.contains('active')) {
+        const aw = getAwardLocale(lastPosterInfo.stageId, lastPosterInfo.isWin, lastPosterInfo.loseIdx || 0);
+        lastPosterInfo.awardTitle = aw.title;
+        lastPosterInfo.awardQuote = aw.quote;
+        lastPosterInfo.carName = getCarLocale(lastPosterInfo.carSpec.id).name;
+        lastPosterInfo.rankText = t('rankText', { n: lastPosterInfo.rankNum || 1, ord: ordinal(lastPosterInfo.rankNum || 1) });
+        lastPosterDataUrl = generateTauntPoster(lastPosterInfo);
+        if (ui.posterImg) ui.posterImg.src = lastPosterDataUrl;
+        if (ui.awardTitleText) ui.awardTitleText.textContent = aw.title;
+        if (ui.awardQuoteText) ui.awardQuoteText.textContent = aw.quote;
+        if (typeof lastResultRenderStandingsFn === 'function') lastResultRenderStandingsFn();
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = (lang === 'en') ? 'en' : 'zh';
+      try { window.localStorage.setItem('mtr_lang', currentLang); } catch (e) {}
+      applyLanguageUI();
     }
 
     function getPkTrackStateKey(code) {
@@ -2611,7 +3257,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       p.font = '900 26px system-ui, sans-serif';
       p.textAlign = 'center';
       p.fillText(
-        isWin ? `🏆 冠軍戰報：${info.playerName} 稱霸本關！` : `🔥 翻車求救：${info.playerName} 請求支援！`,
+        isWin ? t('posterWinHeader', { name: info.playerName }) : t('posterLoseHeader', { name: info.playerName }),
         360,
         66
       );
@@ -2626,11 +3272,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       p.stroke();
       p.fillStyle = isWin ? '#fde047' : '#fecaca';
       p.font = '900 20px ui-monospace, monospace';
-      p.fillText(`第 ${info.stageId} 關 • 腦力評級 ${info.grade || 'S'} • ${info.rankText || '第 1 名'}`, 360, 141);
+      p.fillText(t('posterBadge', { id: info.stageId, grade: info.grade || 'S', rank: info.rankText || t('rankText', { n: 1, ord: '1ST' }) }), 360, 141);
 
       // Exaggerated Title
       p.fillStyle = '#ffffff';
-      p.font = '900 33px system-ui, sans-serif';
+      p.font = '900 32px system-ui, sans-serif';
       p.fillText(info.awardTitle, 360, 204);
 
       // Spotlight Halo + Chibi Car Close-Up
@@ -2646,10 +3292,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       // 4 Key Flex Stat Cards
       const stats = [
-        ['完賽時間', `${info.timeStr}s`],
-        ['平均反應', `${info.avgStr} 秒/題`],
-        ['最高連擊', `${info.maxCombo} 連擊`],
-        ['全球大腦 PR', `超越 ${info.prStr}% 人類`]
+        [t('posterStatTime'), `${info.timeStr}s`],
+        [t('posterStatAvg'), `${info.avgStr}s/Q`],
+        [t('posterStatCombo'), currentLang === 'en' ? `${info.maxCombo}x` : `${info.maxCombo} 連擊`],
+        [t('posterStatPr'), t('posterPrVal', { pr: info.prStr })]
       ];
       stats.forEach(([lbl, val], i) => {
         const col = i % 2, row = Math.floor(i / 2);
@@ -2695,26 +3341,26 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       p.textAlign = 'left';
       p.fillStyle = '#fde047';
       p.font = '900 22px system-ui, sans-serif';
-      p.fillText(isWin ? '🔥 敢不敢來破我的紀錄？' : '🆘 誰來幫我把電腦電爆！', 210, 828);
+      p.fillText(isWin ? t('posterQrTitleWin') : t('posterQrTitleLose'), 210, 828);
 
       if (info.pkCode) {
         p.fillStyle = '#7dd3fc';
         p.font = '900 24px ui-monospace, monospace';
-        p.fillText(`PK 賽道碼：#${info.pkCode}`, 210, 866);
+        p.fillText(t('posterQrCode', { code: info.pkCode }), 210, 866);
       } else {
         p.fillStyle = '#7dd3fc';
         p.font = '800 19px system-ui, sans-serif';
-        p.fillText('📱 掃描左側 QR Code 直接開戰', 210, 866);
+        p.fillText(t('posterQrScan'), 210, 866);
       }
 
       p.fillStyle = '#cbd5e1';
       p.font = '700 16px system-ui, sans-serif';
-      p.fillText('極速心算賽車 • 免費免下載即開即飆', 210, 904);
+      p.fillText(t('posterQrSub'), 210, 904);
 
       p.textAlign = 'center';
       p.fillStyle = 'rgba(148, 163, 184, 0.75)';
       p.font = '700 14px ui-monospace, monospace';
-      p.fillText(`MATH TURBO RUSH • ${info.carSpec.name}`, 360, 964);
+      p.fillText(`MATH TURBO RUSH • ${info.carName || info.carSpec.name}`, 360, 964);
 
       return pCanvas.toDataURL('image/png');
     }
@@ -2737,17 +3383,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
       sortRoomBoard(roomLeaderboard);
       ui.roomBoardPanel.classList.add('visible');
-      ui.roomBoardCount.textContent = `${roomLeaderboard.length} 位車手參戰`;
+      ui.roomBoardCount.textContent = t('roomBoardCount', { n: roomLeaderboard.length });
       const myName = getPlayerName();
       ui.roomBoardList.innerHTML = roomLeaderboard.map((r, idx) => {
         const isTop = idx === 0;
         const isMe = r.name === myName;
         const rankStr = isTop ? '👑' : `#${idx + 1}`;
-        const stageText = r.uncleared ? `挑戰 S${r.stage}` : `已破 S${r.stage}`;
+        const stageText = r.uncleared ? t('roomUncleared', { s: r.stage }) : t('roomCleared', { s: r.stage });
         return `
           <div class="room-row ${isTop ? 'top1' : ''} ${isMe ? 'me' : ''}">
             <span class="room-rank">${rankStr}</span>
-            <span class="room-name">${escapeHtml(r.name)}${isMe ? ' (你)' : ''}</span>
+            <span class="room-name">${escapeHtml(r.name)}${isMe ? t('youTag') : ''}</span>
             <span class="room-stage">${stageText}</span>
             <span class="room-time">${r.time.toFixed(1)}s</span>
           </div>
@@ -2756,7 +3402,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     }
 
     function upsertRoomRecord(name, stage, totalTimeSec, uncleared = false) {
-      const cleanName = String(name || '極速菜鳥').trim().slice(0, 12) || '極速菜鳥';
+      const defName = t('defaultPlayerName');
+      const cleanName = String(name || defName).trim().slice(0, 12) || defName;
       const cleanStage = Math.max(1, Math.min(10, parseInt(stage, 10) || 1));
       const cleanTime = Math.max(1, Number((Number(totalTimeSec) || 30).toFixed(1)));
       const idx = roomLeaderboard.findIndex((r) => r.name === cleanName);
@@ -2779,10 +3426,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       let maxCleared = 0;
       let sumBest = 0;
       for (let s = 1; s <= 10; s++) {
-        const t = progress.stageBest[String(s)];
-        if (typeof t === 'number' && t > 0) {
+        const tm = progress.stageBest[String(s)];
+        if (typeof tm === 'number' && tm > 0) {
           maxCleared = s;
-          sumBest += t;
+          sumBest += tm;
         }
       }
       if (maxCleared > 0) {
@@ -2821,6 +3468,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       '計算機殺手', '氮氣噴太猛', '數學老師驕傲', '漂移小精靈',
       '極速小籠包', '超車不眨眼', '算術鬼才', '尾燈看不到'
     ];
+    const FUNNY_RACER_NAMES_EN = [
+      'TurboWizard', 'MathDemon', 'NitroKitty', 'DriftKing',
+      'ZeroBrakes', 'SpeedGenius', 'ApexRacer', 'CalcMaster',
+      'HyperFox', 'SonicBrain', 'PixelBolt', 'NoMercyGT'
+    ];
 
     function openNameModal(prefill = true, isRoomKickIn = false, duplicateMsg = '') {
       ui.lineUaHint.classList.toggle('visible', isLineInAppBrowser());
@@ -2831,13 +3483,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.nameErrorMsg.classList.remove('visible');
       }
       if (isRoomKickIn) {
-        ui.nameModalTitle.textContent = '⚔️ 輸入你的大名，準備踢館！';
+        ui.nameModalTitle.textContent = t('nameKickTitle');
         ui.nameModalDesc.textContent = activePkTrack
-          ? `準備挑戰「${activePkTrack.name}」！請輸入不重複的暱稱開戰！`
-          : '已載入好友排行榜！輸入你的暱稱即可挑戰冠軍幽靈車！';
+          ? t('nameKickDescPk', { name: activePkTrack.name })
+          : t('nameKickDescRoom');
       } else {
-        ui.nameModalTitle.textContent = '🏎️ 車手登錄';
-        ui.nameModalDesc.textContent = '取個響亮的賽車代號（最多 12 字），會印在車頂與戰報海報上！';
+        ui.nameModalTitle.textContent = t('nameModalTitle');
+        ui.nameModalDesc.textContent = t('nameModalDesc');
       }
       ui.playerNameInput.value = prefill ? (progress.playerName || '') : '';
       ui.nameModal.classList.add('active');
@@ -2848,11 +3500,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.unlock();
       SoundFX.click();
       const raw = (ui.playerNameInput.value || '').trim().slice(0, 12);
-      const finalName = raw.length > 0 ? raw : '極速菜鳥';
+      const finalName = raw.length > 0 ? raw : t('defaultPlayerName');
       const dup = findDuplicateNameEntry(finalName);
       if (dup) {
         SoundFX.stall();
-        ui.nameErrorMsg.textContent = `⚠️ 此賽道已經有「${dup.name}」了，請換一個不重複的名字！`;
+        ui.nameErrorMsg.textContent = currentLang === 'en'
+          ? `⚠️ "${dup.name}" is already taken on this track! Pick another name.`
+          : `⚠️ 此賽道已經有「${dup.name}」了，請換一個不重複的名字！`;
         ui.nameErrorMsg.classList.add('visible');
         try { ui.playerNameInput.focus(); } catch (e) {}
         return;
@@ -3025,8 +3679,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const remMs = Math.max(0, activePkTrack.expiresAt - getPkNowMs());
       ui.pkStripTitle.textContent = `🏁 ${activePkTrack.name} (#${activePkTrack.code})`;
       ui.pkStripMeta.textContent = expired
-        ? '🏆 已封館結算（唯讀榮譽榜）'
-        : `⏳ 剩餘 ${formatCountdown(remMs)} • ${activePkTrack.leaderboard.length} 人參戰`;
+        ? t('pkStripExpired')
+        : t('pkStripLive', { rem: formatCountdown(remMs), n: activePkTrack.leaderboard.length });
     }
 
     function renderPkLobby() {
@@ -3045,13 +3699,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       if (expired) {
         ui.pkLobbyStatusPill.className = 'pk-pill closed';
-        ui.pkLobbyStatusPill.textContent = '🏆 賽道已封館結算（最終榮譽榜）';
+        ui.pkLobbyStatusPill.textContent = t('pkLobbyClosedPill');
         ui.pkCountdownBox.className = 'pk-countdown-box expired';
-        ui.pkCountdownBox.textContent = '🔒 已封館結算 • 成績鎖定唯讀';
-        ui.pkBoardHeadTitle.textContent = '🏆 最終榮譽榜（封館結算）';
+        ui.pkCountdownBox.textContent = currentLang === 'en' ? '🔒 Closed • Hall of Fame Locked' : '🔒 已封館結算 • 成績鎖定唯讀';
+        ui.pkBoardHeadTitle.textContent = currentLang === 'en' ? '🏆 Final Hall of Fame' : '🏆 最終榮譽榜（封館結算）';
         const champ = board[0];
         if (champ) {
-          ui.pkChampionBanner.textContent = `👑 最終總冠軍：${champ.name}（Stage ${champ.stage}｜${Number(champ.time).toFixed(1)}s）`;
+          ui.pkChampionBanner.textContent = currentLang === 'en'
+            ? `👑 Grand Champion: ${champ.name} (Stage ${champ.stage} | ${Number(champ.time).toFixed(1)}s)`
+            : `👑 最終總冠軍：${champ.name}（第 ${champ.stage} 關｜${Number(champ.time).toFixed(1)}s）`;
           ui.pkChampionBanner.classList.add('visible');
         } else {
           ui.pkChampionBanner.classList.remove('visible');
@@ -3060,19 +3716,25 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.pkExpiredNewBtn.style.display = 'block';
       } else {
         ui.pkLobbyStatusPill.className = 'pk-pill live';
-        ui.pkLobbyStatusPill.textContent = '🔥 限時踢館開放中';
+        ui.pkLobbyStatusPill.textContent = t('pkLobbyLivePill');
         ui.pkCountdownBox.className = 'pk-countdown-box';
-        ui.pkCountdownBox.textContent = `⏳ 距離封館結算還剩：${formatCountdown(remMs)}`;
-        ui.pkBoardHeadTitle.textContent = '🏆 即時排行榜（已破關數高優先 → 累計總秒數少勝）';
+        ui.pkCountdownBox.textContent = currentLang === 'en'
+          ? `⏳ Closes in: ${formatCountdown(remMs)}`
+          : `⏳ 距離封館結算還剩：${formatCountdown(remMs)}`;
+        ui.pkBoardHeadTitle.textContent = currentLang === 'en'
+          ? '🏆 Live Leaderboard (Stages Cleared > Total Time)'
+          : '🏆 即時排行榜（已破關數高優先 → 累計總秒數少勝）';
         ui.pkChampionBanner.classList.remove('visible');
         ui.pkJoinRaceBtn.style.display = 'block';
         ui.pkExpiredNewBtn.style.display = 'none';
       }
 
-      ui.pkBoardCount.textContent = `${board.length} 位車手參戰`;
+      ui.pkBoardCount.textContent = t('roomBoardCount', { n: board.length });
       const myName = getPlayerName();
       if (board.length === 0) {
-        ui.pkLobbyBoardList.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:16px;font-size:13px;">尚無車手紀錄，快來搶下首殺！</div>';
+        ui.pkLobbyBoardList.innerHTML = currentLang === 'en'
+          ? '<div style="text-align:center;color:#94a3b8;padding:16px;font-size:13px;">No racers yet — claim #1 now!</div>'
+          : '<div style="text-align:center;color:#94a3b8;padding:16px;font-size:13px;">尚無車手紀錄，快來搶下首殺！</div>';
       } else {
         ui.pkLobbyBoardList.innerHTML = board.map((r, idx) => {
           const isTop = idx === 0;
@@ -3081,11 +3743,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             <div class="pk-row ${isTop ? 'top1' : ''} ${isMe ? 'is-me' : ''}">
               <div class="pk-row-left">
                 <span class="pk-rank-num">${isTop ? '👑' : `#${idx + 1}`}</span>
-                <span class="pk-player-name">${escapeHtml(r.name)}${isMe ? ' (你)' : ''}</span>
+                <span class="pk-player-name">${escapeHtml(r.name)}${isMe ? t('youTag') : ''}</span>
               </div>
               <div class="pk-row-right">
-                <span class="pk-stage-tag">Stage ${r.stage}</span>
-                <span class="pk-time-val" title="各關累計總秒數">累計 ${Number(r.time).toFixed(1)}s</span>
+                <span class="pk-stage-tag">${t('stagePrefix', { id: r.stage })}</span>
+                <span class="pk-time-val">${Number(r.time).toFixed(1)}s</span>
               </div>
             </div>
           `;
@@ -3103,12 +3765,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const board = sortRoomBoard((activePkTrack.leaderboard || []).slice());
       activePkTrack.leaderboard = board;
       ui.resPkLiveBoard.classList.add('visible');
-      ui.resPkBoardTitle.textContent = `🏆 「${activePkTrack.name}」即時 PK 榜`;
-      ui.resPkBoardCount.textContent = `${board.length} 位車手`;
+      ui.resPkBoardTitle.textContent = t('liveBoardTitle', { name: activePkTrack.name });
+      ui.resPkBoardCount.textContent = t('liveBoardCount', { n: board.length });
       const myName = getPlayerName();
       const lowerMe = String(myName || '').trim().toLowerCase();
       if (board.length === 0) {
-        ui.resPkBoardList.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:12px;font-size:12.5px;">尚無真人車手紀錄</div>';
+        ui.resPkBoardList.innerHTML = currentLang === 'en'
+          ? '<div style="text-align:center;color:#94a3b8;padding:12px;font-size:12.5px;">No human racers yet</div>'
+          : '<div style="text-align:center;color:#94a3b8;padding:12px;font-size:12.5px;">尚無真人車手紀錄</div>';
         return;
       }
       ui.resPkBoardList.innerHTML = board.map((r, idx) => {
@@ -3118,25 +3782,27 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           <div class="pk-row ${isTop ? 'top1' : ''} ${isMe ? 'me' : ''}">
             <div class="pk-row-left">
               <span class="pk-rank-num">${isTop ? '👑' : `#${idx + 1}`}</span>
-              <span class="pk-player-name">${escapeHtml(r.name)}${isMe ? ' (你)' : ''}</span>
+              <span class="pk-player-name">${escapeHtml(r.name)}${isMe ? t('youTag') : ''}</span>
             </div>
             <div class="pk-row-right">
-              <span class="pk-stage-tag">第 ${r.stage} 關</span>
-              <span class="pk-time-val" title="各關累計總秒數">${Number(r.time).toFixed(1)}s</span>
+              <span class="pk-stage-tag">${t('stagePrefix', { id: r.stage })}</span>
+              <span class="pk-time-val">${Number(r.time).toFixed(1)}s</span>
             </div>
           </div>
         `;
       }).join('');
     }
 
+    let lastResultRefreshLangFn = null;
     let lastResultRenderStandingsFn = null;
     let pkRefreshInFlight = false;
-    async function refreshActivePkTrack(triggerBtn = null, defaultLabel = '🔄 立即更新') {
+    async function refreshActivePkTrack(triggerBtn = null, defaultLabel = null) {
       if (!activePkTrack || pkRefreshInFlight) return false;
+      const btnLabel = defaultLabel || t('liveRefreshBtn');
       pkRefreshInFlight = true;
       if (triggerBtn) {
         triggerBtn.disabled = true;
-        triggerBtn.textContent = '⏳ 更新中...';
+        triggerBtn.textContent = t('updatingBtn');
       }
       try {
         const res = await TrackAPI.getTrack(activePkTrack.code);
@@ -3156,7 +3822,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         pkRefreshInFlight = false;
         if (triggerBtn) {
           triggerBtn.disabled = false;
-          triggerBtn.textContent = defaultLabel;
+          triggerBtn.textContent = btnLabel;
         }
       }
     }
@@ -3181,7 +3847,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           renderPkLobby();
           stopPkCountdown();
         } else {
-          ui.pkCountdownBox.textContent = `⏳ 距離封館結算還剩：${formatCountdown(remMs)}`;
+          ui.pkCountdownBox.textContent = currentLang === 'en'
+            ? `⏳ Closes in: ${formatCountdown(remMs)}`
+            : `⏳ 距離封館結算還剩：${formatCountdown(remMs)}`;
           renderPkActiveStrip();
         }
       }, 1000);
@@ -3359,6 +4027,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const bestSec = progress.stageBest[String(st.id)];
         const cleared = typeof bestSec === 'number';
         const isSelected = st.id === selectedStageId;
+        const stLoc = getStageLocale(st.id);
 
         const card = document.createElement('button');
         card.type = 'button';
@@ -3369,13 +4038,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         card.innerHTML = `
           <div class="stage-accent-bar" style="background:${st.theme.accent}"></div>
           <div class="stage-top-row">
-            <span class="stage-num">第 ${st.id} 關</span>
+            <span class="stage-num">${t('stagePrefix', { id: st.id })}</span>
             <span class="stage-status">${statusIcon}</span>
           </div>
-          <div class="stage-name">${st.name}</div>
+          <div class="stage-name">${stLoc.name}</div>
           <div class="stage-meta">
             <span>${st.lengthM.toLocaleString()}m</span>
-            ${cleared ? `<span class="stage-best">${bestSec.toFixed(1)}s</span>` : `<span>${st.tag}</span>`}
+            ${cleared ? `<span class="stage-best">${bestSec.toFixed(1)}s</span>` : `<span>${unlocked ? stLoc.tag : t('stageLocked')}</span>`}
           </div>
         `;
 
@@ -3391,29 +4060,33 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       });
 
       const car = getSelectedCarSpec();
-      ui.briefStageTitle.textContent = `第 ${currentStage.id} 關：${currentStage.name} (${currentStage.lengthM.toLocaleString()}m)`;
-      ui.briefStageDesc.textContent = currentStage.desc;
+      const curLoc = getStageLocale(currentStage.id);
+      const carLoc = getCarLocale(car.id);
+      const sep = currentLang === 'en' ? ': ' : '：';
+      ui.briefStageTitle.textContent = `${t('stagePrefix', { id: currentStage.id })}${sep}${curLoc.name} (${currentStage.lengthM.toLocaleString()}m)`;
+      ui.briefStageDesc.textContent = curLoc.desc;
       ui.briefCarDot.style.background = car.bodyColor;
-      ui.briefCarName.textContent = car.name;
-      ui.startStageBtn.textContent = `開始第 ${currentStage.id} 關 🏁`;
+      ui.briefCarName.textContent = carLoc.name;
+      ui.startStageBtn.textContent = t('startStageBtn', { id: currentStage.id });
     }
 
     function renderGarage() {
       syncPlayerNameUI();
       ui.garageCoinsPill.textContent = `🪙 ${progress.coins.toLocaleString()}`;
-      ui.garageRaceBtn.textContent = `出戰第 ${selectedStageId} 關 🏁`;
+      ui.garageRaceBtn.textContent = t('garageRaceBtn', { id: selectedStageId });
 
       ui.carsGrid.innerHTML = '';
       CAR_CATALOG.forEach((car) => {
+        const cLoc = getCarLocale(car.id);
         const card = document.createElement('div');
         card.className = 'car-card' + (car.id === progress.selectedCarId ? ' selected' : '') + (car.locked ? ' locked' : '');
         card.innerHTML = `
-          <span class="selected-tag">已裝備</span>
-          ${car.locked ? '<span class="locked-tag">🔒 廣告解鎖</span>' : ''}
+          <span class="selected-tag">${t('carSelected')}</span>
+          ${car.locked ? `<span class="locked-tag">${t('carAdUnlock')}</span>` : ''}
           <canvas class="car-preview-canvas" width="96" height="128"></canvas>
-          <div class="car-name">${car.name}</div>
-          <div class="car-role" style="color:${car.roleColor}">${car.role}</div>
-          <div class="car-perk">${car.perk}</div>
+          <div class="car-name">${cLoc.name}</div>
+          <div class="car-role" style="color:${car.roleColor}">${cLoc.role}</div>
+          <div class="car-perk">${cLoc.perk}</div>
         `;
         const pCtx = card.querySelector('canvas').getContext('2d');
         drawCar(pCtx, 48, 64, 52, 70, car, { flameTier: car.id === 'viper' ? 3 : car.id === 'prototype' ? 3 : 1, flameIntensity: 0.72 });
@@ -3437,6 +4110,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       ui.upgradesGrid.innerHTML = '';
       UPGRADE_DEFS.forEach((def) => {
+        const uLoc = getUpgradeLocale(def.key);
         const lv = progress.upgrades[def.key] || 0;
         const isMax = lv >= 5;
         const cost = isMax ? 0 : def.costs[lv];
@@ -3446,11 +4120,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         el.className = 'upgrade-card';
         const pips = Array.from({ length: 5 }, (_, i) => `<div class="upg-pip ${i < lv ? 'filled' : ''}"></div>`).join('');
         el.innerHTML = `
-          <div class="upg-head"><span>${def.name}</span><span class="upg-lvl">LV.${lv}/5</span></div>
-          <div class="upg-desc">${def.desc}</div>
+          <div class="upg-head"><span>${uLoc.name}</span><span class="upg-lvl">LV.${lv}/5</span></div>
+          <div class="upg-desc">${uLoc.desc}</div>
           <div class="upg-pips">${pips}</div>
           <button class="btn-upg" type="button" ${!canAfford ? 'disabled' : ''}>
-            ${isMax ? '已滿級 ✓' : `升級 • 🪙 ${cost}`}
+            ${isMax ? t('upgMax') : t('upgBtn', { cost })}
           </button>
         `;
         el.querySelector('.btn-upg').addEventListener('click', () => {
@@ -3511,15 +4185,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.powerupBtn.classList.remove('ready-emp', 'ready-nitro', 'active-shield');
       if (heldPowerUp === 'emp') {
         ui.powerupBtn.classList.add('ready-emp');
-        ui.powerupBtn.textContent = '⚡ FIRE EMP! [F]';
+        ui.powerupBtn.textContent = t('puEmpReady');
       } else if (heldPowerUp === 'nitro') {
         ui.powerupBtn.classList.add('ready-nitro');
-        ui.powerupBtn.textContent = '🔥 INSTANT NITRO! [F]';
+        ui.powerupBtn.textContent = t('puNitroReady');
       } else if (shieldActive) {
         ui.powerupBtn.classList.add('active-shield');
-        ui.powerupBtn.textContent = `🛡️ SHIELD ON (${powerCharge}/4)`;
+        ui.powerupBtn.textContent = t('puShieldOn', { n: powerCharge });
       } else {
-        ui.powerupBtn.textContent = `⚡ POWER-UP: ${powerCharge}/4`;
+        ui.powerupBtn.textContent = t('puCharge', { n: powerCharge });
       }
     }
 
@@ -3527,13 +4201,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const roll = Math.random();
       if (!shieldActive && roll < 0.34) {
         shieldActive = true;
-        spawnFloatingText('🛡️ ERROR SHIELD READY!', '#4ade80', 21, -104);
+        spawnFloatingText(t('floatShieldReady'), '#4ade80', 21, -104);
       } else if (roll < 0.68) {
         heldPowerUp = 'emp';
-        spawnFloatingText('⚡ EMP PULSE READY! [F]', '#38bdf8', 21, -104);
+        spawnFloatingText(t('floatEmpReady'), '#38bdf8', 21, -104);
       } else {
         heldPowerUp = 'nitro';
-        spawnFloatingText('🔥 INSTANT NITRO READY! [F]', '#f0abfc', 21, -104);
+        spawnFloatingText(t('floatNitroReady'), '#f0abfc', 21, -104);
       }
       SoundFX.combo();
       updatePowerUpUI();
@@ -3554,7 +4228,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             ai.speedKmh = Math.max(45, ai.speedKmh * 0.68);
           }
         });
-        spawnFloatingText('⚡ EMP SHOCKWAVE!', '#38bdf8', 26, -70);
+        spawnFloatingText(t('floatEmpCast'), '#38bdf8', 26, -70);
       } else if (heldPowerUp === 'nitro') {
         heldPowerUp = null;
         SoundFX.correct(3);
@@ -3567,7 +4241,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         cameraShake = 11;
         screenFlash = { color: 'rgba(217, 70, 239, 0.28)', alpha: 1 };
         spawnSpeedLines(28);
-        spawnFloatingText('🔥 INSTANT NITRO!!', '#f0abfc', 28, -70);
+        spawnFloatingText(t('floatNitroCast'), '#f0abfc', 28, -70);
       }
       updatePowerUpUI();
     }
@@ -3581,7 +4255,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (userInitiated && gameState === 'racing') {
         SoundFX.gearShift(activeGear);
         const gearColors = { 1: '#7dd3fc', 2: '#fde047', 3: '#f0abfc' };
-        spawnFloatingText(`GEAR ${activeGear}!`, gearColors[activeGear], 22, -60);
+        spawnFloatingText(t('floatGearShift', { g: activeGear }), gearColors[activeGear], 22, -60);
         if (!questionLocked) loadNextQuestion();
       } else if (gameState === 'countdown') {
         SoundFX.gearShift(activeGear);
@@ -3685,7 +4359,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         finishTimeSec: null, swayPhase: idx * 2.1
       }));
 
-      ui.hudStageLabel.textContent = `第 ${currentStage.id} 關 • ${currentStage.name}`;
+      ui.hudStageLabel.textContent = `${t('stagePrefix', { id: currentStage.id })} • ${getStageLocale(currentStage.id).name}`;
       ui.pinPlayer.style.background = carSpec.bodyColor;
       aiCars.forEach((ai, i) => { ui.pinAis[i].style.background = ai.spec.pinColor; });
 
@@ -3725,15 +4399,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (currentQuestion.tier === 1) {
         ui.mathConsole.classList.add('lv1');
         ui.tierBadge.classList.add('lv1');
-        ui.tierBadge.textContent = '1 檔 • 加減巡航';
+        ui.tierBadge.textContent = t('badge1');
       } else if (currentQuestion.tier === 2) {
         ui.mathConsole.classList.add('lv2');
         ui.tierBadge.classList.add('lv2');
-        ui.tierBadge.textContent = '2 檔 • 1.5倍渦輪';
+        ui.tierBadge.textContent = t('badge2');
       } else {
         ui.mathConsole.classList.add('lv3');
         ui.tierBadge.classList.add('lv3');
-        ui.tierBadge.textContent = '3 檔 • 超級氮氣';
+        ui.tierBadge.textContent = t('badge3');
       }
 
       ui.answerBtns.forEach((btn, idx) => {
@@ -3767,7 +4441,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           activeHazard.dodged = true;
           ui.hazardAlert.classList.remove('visible');
           player.speedKmh += 24;
-          spawnFloatingText('🚧 閃避成功！+24 KM/H', '#4ade80', 20, -108);
+          spawnFloatingText(t('floatDodged'), '#4ade80', 20, -108);
         }
 
         // Charge Power-Up (every 4 correct answers)
@@ -3799,7 +4473,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         SoundFX.correct(currentQuestion.tier);
         ui.answerBtns[btnIdx].classList.add('correct');
 
-        const label = currentQuestion.tier === 3 ? '超級氮氣暴衝！' : currentQuestion.tier === 2 ? '1.5倍渦輪加速！' : '加速！';
+        const label = currentQuestion.tier === 3 ? t('floatBoost3') : currentQuestion.tier === 2 ? t('floatBoost2') : t('floatBoost1');
         const color = currentQuestion.tier === 3 ? '#f0abfc' : currentQuestion.tier === 2 ? '#fde047' : '#7dd3fc';
         spawnFloatingText(label, color, currentQuestion.tier === 3 ? 28 : 21, -40);
 
@@ -3814,8 +4488,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
         if (player.combo > 0 && player.combo % 3 === 0) {
           SoundFX.combo();
-          const upshiftNudge = activeGear < 3 ? ' • 按空白鍵升檔！' : ' • 極速解放！';
-          spawnFloatingText(`🔥 ${player.combo}連擊！${upshiftNudge}`, '#facc15', 21, -82);
+          const msg = activeGear < 3
+            ? t('floatComboUpshift', { n: player.combo })
+            : t('floatComboMax', { n: player.combo });
+          spawnFloatingText(msg, '#facc15', 21, -82);
         }
 
         updateGearButtonsUI();
@@ -3835,7 +4511,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           ui.answerBtns[btnIdx].classList.add('wrong');
           const correctIdx = currentQuestion.options.indexOf(currentQuestion.answer);
           if (correctIdx >= 0) ui.answerBtns[correctIdx].classList.add('correct');
-          spawnFloatingText('🛡️ 護盾成功擋下！', '#4ade80', 22, -46);
+          spawnFloatingText(t('floatShieldBlock'), '#4ade80', 22, -46);
           setButtonsEnabled(false);
           setTimeout(() => {
             if (gameState === 'racing') {
@@ -3864,7 +4540,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const correctIdx = currentQuestion.options.indexOf(currentQuestion.answer);
         if (correctIdx >= 0) ui.answerBtns[correctIdx].classList.add('correct');
 
-        spawnFloatingText(currentQuestion.tier === 3 ? '💥 嚴重熄火！' : '⚠️ 引擎熄火！', '#f87171', 23, -44);
+        spawnFloatingText(currentQuestion.tier === 3 ? t('floatStallHeavy') : t('floatStallNormal'), '#f87171', 23, -44);
 
         updateGearButtonsUI();
         setButtonsEnabled(false);
@@ -4129,10 +4805,11 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const beatGhost = ghostCar ? player.finishTimeSec < ghostCar.targetTimeSec : false;
       const showVictoryCelebration = isCleared || beatGhost;
 
-      const winAward = STAGE_AWARDS[currentStage.id] || STAGE_AWARDS[1];
-      const defeatAward = DEFEAT_AWARDS[(playerRank + currentStage.id) % DEFEAT_AWARDS.length];
-      const activeAward = showVictoryCelebration ? winAward : defeatAward;
+      const loseIdx = (playerRank + currentStage.id) % 3;
+      const activeAward = getAwardLocale(currentStage.id, showVictoryCelebration, loseIdx);
       const brainGrade = getBrainGrade(prVal, isCleared);
+      const curStageLoc = getStageLocale(currentStage.id);
+      const curCarLoc = getCarLocale(player.spec.id);
 
       // Coin rewards
       const rankCoinMult = playerRank === 1 ? 1.0 : playerRank === 2 ? 0.65 : playerRank === 3 ? 0.45 : 0.35;
@@ -4161,19 +4838,19 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         const diffSec = Math.abs(player.finishTimeSec - ghostCar.targetTimeSec).toFixed(2);
         if (beatGhost) {
           ui.resBannerMsg.className = 'result-banner-msg champion';
-          ui.resBannerMsg.textContent = `🔥 復仇成功！換你回去嗆爆 ${ghostCar.name}！（快了 ${diffSec}s）🏆`;
+          ui.resBannerMsg.textContent = t('revengeWinBanner', { name: ghostCar.name, diff: diffSec });
         } else {
           ui.resBannerMsg.className = 'result-banner-msg failed';
-          ui.resBannerMsg.textContent = `💀 挑戰失敗！你果然追不上 ${ghostCar.name} 的車尾燈（慢了 ${diffSec}s），再練練吧！`;
+          ui.resBannerMsg.textContent = t('revengeFailBanner', { name: ghostCar.name, diff: diffSec });
         }
       } else {
         ui.resBannerMsg.className = 'result-banner-msg ' + (isGrandChampionWin ? 'champion' : isCleared ? 'cleared' : 'failed');
         if (isGrandChampionWin) {
-          ui.resBannerMsg.textContent = `👑 ${playerName} 全破制霸！榮登殿堂級宇宙車神！🏆`;
+          ui.resBannerMsg.textContent = t('grandChampBanner', { name: playerName });
         } else if (isCleared) {
-          ui.resBannerMsg.textContent = `第 ${currentStage.id} 關破關！🏆 已解鎖第 ${currentStage.id + 1} 關`;
+          ui.resBannerMsg.textContent = t('stageClearBanner', { id: currentStage.id, next: currentStage.id + 1 });
         } else {
-          ui.resBannerMsg.textContent = `第 ${playerRank} 名 — 必須奪得第 1 名才能解鎖下一關！（差 ${gapToFirst.toFixed(2)}s）`;
+          ui.resBannerMsg.textContent = t('stageFailBanner', { rank: playerRank, ord: ordinal(playerRank), gap: gapToFirst.toFixed(2) });
         }
       }
 
@@ -4191,7 +4868,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.togglePosterBtn.classList.remove('active');
       ui.standingsWrap.classList.remove('visible');
       ui.toggleStandingsBtn.classList.remove('active');
-      ui.toggleStandingsBtn.textContent = activePkTrack ? '📊 賽道排行榜' : '📊 本場單局名次';
+      ui.toggleStandingsBtn.textContent = activePkTrack ? t('viewPkBoard') : t('viewStandings');
 
       ui.awardTauntBox.classList.add('visible');
       ui.awardTitleText.textContent = activeAward.title;
@@ -4199,13 +4876,16 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       lastPosterInfo = {
         isWin: showVictoryCelebration,
+        loseIdx,
+        rankNum: playerRank,
         playerName,
         stageId: currentStage.id,
-        rankText: `第 ${playerRank} 名`,
+        rankText: t('rankText', { n: playerRank, ord: ordinal(playerRank) }),
         grade: brainGrade.grade,
         awardTitle: activeAward.title,
         awardQuote: activeAward.quote,
         carSpec: player.spec,
+        carName: curCarLoc.name,
         timeStr: finishTimeStr,
         avgStr,
         maxCombo: player.bestCombo,
@@ -4216,7 +4896,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       lastPosterDataUrl = generateTauntPoster(lastPosterInfo);
       ui.posterImg.src = lastPosterDataUrl;
       ui.togglePosterBtn.style.display = 'inline-block';
-      ui.togglePosterBtn.textContent = showVictoryCelebration ? '🖼️ 查看戰報海報 (含QR碼)' : '🖼️ 查看翻車求救海報';
+      ui.togglePosterBtn.textContent = showVictoryCelebration ? t('viewPosterWin') : t('viewPosterLose');
       ui.savePosterBtn.style.display = 'block';
       if (ui.webShareBtn) {
         ui.webShareBtn.style.display = (typeof navigator.share === 'function') ? 'block' : 'none';
@@ -4230,7 +4910,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       const ord = ordinal(playerRank);
       const medal = isGrandChampionWin ? ' 👑' : playerRank === 1 ? ' 🏆' : playerRank === 2 ? ' 🥈' : playerRank === 3 ? ' 🥉' : '';
-      const rankLabel = `${ord}${medal}`;
+      const rankLabel = currentLang === 'en' ? `${ord} PLACE${medal}` : `${ord}${medal}`;
 
       if (ui.resBrainGrade) {
         ui.resBrainGrade.textContent = brainGrade.grade;
@@ -4238,17 +4918,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       }
       ui.resRankTitle.textContent = rankLabel;
       ui.resRankTitle.style.color = playerRank === 1 ? '#facc15' : playerRank === 2 ? '#e2e8f0' : playerRank === 3 ? '#fb923c' : '#94a3b8';
-      ui.resStageSub.textContent = `車手：${playerName} • 第 ${currentStage.id} 關：${currentStage.name} (${trackLen.toLocaleString()}m)`;
+      ui.resStageSub.textContent = t('resDriverSub', { name: playerName, id: currentStage.id, stage: curStageLoc.name, len: trackLen.toLocaleString() });
       ui.resCarDot.style.background = player.spec.bodyColor;
-      ui.resCarName.textContent = player.spec.name;
+      ui.resCarName.textContent = curCarLoc.name;
 
       ui.resTime.textContent = `${finishTimeStr}s`;
       ui.resTopSpeed.textContent = `${avgStr}s`;
       ui.resAccuracy.textContent = `${accuracy}%`;
-      ui.resMaxCombo.textContent = `${player.bestCombo} 連擊`;
-      ui.resPercentileText.textContent = `超越全球 ${prStr}% 的人類大腦`;
+      ui.resMaxCombo.textContent = t('resComboVal', { n: player.bestCombo });
+      ui.resPercentileText.textContent = t('prText', { pr: prStr });
       ui.resPercentileFill.style.width = '0%';
-      ui.resCoinsEarned.textContent = `+${coinsEarned} 金幣入手 🪙（錢包：${progress.coins.toLocaleString()}）`;
+      ui.resCoinsEarned.textContent = t('coinsEarned', { coins: coinsEarned, wallet: progress.coins.toLocaleString() });
 
       // Viral Relay Room Leaderboard Share URL (?room=...) OR Active PK Track Share URL (?track=...)
       const topLeader = roomLeaderboard[0] || { name: playerName, stage: myCum.stage, time: myCum.time };
@@ -4257,7 +4937,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.createPkBtn.style.display = 'none';
         ui.resShareSplit.style.display = 'grid';
         ui.pkSubmitStatus.className = 'pk-submit-status visible';
-        ui.pkSubmitStatus.textContent = `⏳ 正在將成績同步至「${activePkTrack.name}」排行榜...`;
+        ui.pkSubmitStatus.textContent = t('syncingStatus', { name: activePkTrack.name });
         renderResPkLiveBoard();
         lastShareUrl = buildTrackUrl(activePkTrack.code);
         lastShareText = buildPkTauntText(activePkTrack, activePkTrack.expiresAt - getPkNowMs());
@@ -4287,7 +4967,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             ) || myCum;
             if (res.updated) {
               ui.pkSubmitStatus.className = 'pk-submit-status visible success';
-              if (isCleared) {
+              if (currentLang === 'en') {
+                ui.pkSubmitStatus.textContent = `🏆 Synced to "${activePkTrack.name}"! Rank #${res.rank} (Stage ${myBoardEntry.stage} | ${Number(myBoardEntry.time).toFixed(1)}s)`;
+              } else if (isCleared) {
                 ui.pkSubmitStatus.textContent = `🏆 破關成功！已更新「${activePkTrack.name}」PK 總榜！目前第 ${res.rank} 名（已破 Stage ${myBoardEntry.stage}｜各關累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
               } else if (prevPkEntry) {
                 ui.pkSubmitStatus.textContent = `⚡ 雖然未破關，但本關秒數有進步！已更新「${activePkTrack.name}」PK 總榜（Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s，目前第 ${res.rank} 名）`;
@@ -4296,21 +4978,23 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
               }
             } else {
               ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
-              ui.pkSubmitStatus.textContent = `😅 可惜了，這次秒數沒有變好，再加油！（目前「${activePkTrack.name}」PK 總榜第 ${res.rank} 名：Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
+              ui.pkSubmitStatus.textContent = currentLang === 'en'
+                ? `😅 Not a new PB! Still #${res.rank} on "${activePkTrack.name}" (Stage ${myBoardEntry.stage} | ${Number(myBoardEntry.time).toFixed(1)}s)`
+                : `😅 可惜了，這次秒數沒有變好，再加油！（目前「${activePkTrack.name}」PK 總榜第 ${res.rank} 名：Stage ${myBoardEntry.stage}｜累計 ${Number(myBoardEntry.time).toFixed(1)}s）`;
             }
           } else if (res && res.duplicateName) {
             ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
-            ui.pkSubmitStatus.textContent = res.error || '⚠️ 此賽道已經有一樣的名字了，請更換暱稱！';
-            openNameModal(true, true, res.error || '⚠️ 此賽道已經有一樣的名字了，請更換不重複的暱稱！');
+            ui.pkSubmitStatus.textContent = res.error || (currentLang === 'en' ? '⚠️ Name already taken on this track!' : '⚠️ 此賽道已經有一樣的名字了，請更換暱稱！');
+            openNameModal(true, true, ui.pkSubmitStatus.textContent);
           } else if (res && res.expired) {
             if (res.track) activePkTrack = res.track;
             renderPkLobby();
             renderResPkLiveBoard();
             ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
-            ui.pkSubmitStatus.textContent = '🔒 此 PK 賽道已封館結算，本次成績不計入最終榮譽榜';
+            ui.pkSubmitStatus.textContent = currentLang === 'en' ? '🔒 This PK track is closed!' : '🔒 此 PK 賽道已封館結算，本次成績不計入最終榮譽榜';
           } else {
             ui.pkSubmitStatus.className = 'pk-submit-status visible expired';
-            ui.pkSubmitStatus.textContent = (res && res.error) || '⚠️ 排行榜同步失敗，請稍後再試';
+            ui.pkSubmitStatus.textContent = (res && res.error) || (currentLang === 'en' ? '⚠️ Sync failed, try again later' : '⚠️ 排行榜同步失敗，請稍後再試');
           }
         });
       } else {
@@ -4319,7 +5003,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         ui.resShareSplit.style.display = 'none';
         ui.pkSubmitStatus.className = 'pk-submit-status';
         lastShareUrl = roomShareUrl;
-        if (ghostCar && beatGhost && !ghostCar.isRoomLeader) {
+        if (currentLang === 'en') {
+          lastShareText = `🏎️ ${playerName} crushed Stage ${currentStage.id} in Math Turbo Rush in ${finishTimeStr}s (Top Speed: ${topSpeedRounded} KM/H)! Beat ${prStr}% of global drivers! Think you're faster? Accept the challenge: ${roomShareUrl}`;
+        } else if (ghostCar && beatGhost && !ghostCar.isRoomLeader) {
           lastShareText = `⚔️🔥 復仇成功！我（${playerName}）剛剛在《極速心算賽車》第 ${currentStage.id} 關用 ${finishTimeStr}s（超越全球 ${prStr}% 人類）直接把 ${ghostCar.name} 甩到不見車尾燈！\n🏆 目前霸主：👑 ${topLeader.name}（Stage ${topLeader.stage}｜${topLeader.time.toFixed(1)}s）\n點連結進來踢館洗榜 👉 ${roomShareUrl}`;
         } else {
           lastShareText = `🏆🔥《極速心算賽車》好友戰績榜洗榜戰帖！\n👑 目前霸主：${topLeader.name}（Stage ${topLeader.stage}｜${topLeader.time.toFixed(1)}s）\n🏎️💨 我（${playerName}）剛衝上第 ${myRoomRank} 名（Stage ${myRec.stage}｜${myRec.time.toFixed(1)}s，超越全球 ${prStr}% 人類）獲得${activeAward.title}！\n群組裡誰敢點連結進來踢館？破不了的請喝飲料 👉 ${roomShareUrl}`;
@@ -4331,13 +5017,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         if (activePkTrack) {
           const pkBoard = sortRoomBoard((activePkTrack.leaderboard || []).slice());
           if (ui.standingsCaption) {
-            ui.standingsCaption.textContent = `🏆 「${activePkTrack.name}」賽道排行榜（僅真人玩家｜關卡高優先 → 累計秒數少勝）`;
+            ui.standingsCaption.textContent = t('standingsCapPk', { name: activePkTrack.name });
           }
           if (ui.standingsTheadRow) {
-            ui.standingsTheadRow.innerHTML = '<th>名次</th><th>車手</th><th>已破關卡</th><th>累計秒數</th>';
+            ui.standingsTheadRow.innerHTML = `<th>${t('thPos')}</th><th>${t('thRacer')}</th><th>${t('thPkStage')}</th><th>${t('thPkTime')}</th>`;
           }
           if (pkBoard.length === 0) {
-            ui.resStandingsBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8;">尚無真人車手紀錄</td></tr>';
+            ui.resStandingsBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#94a3b8;">${currentLang === 'en' ? 'No human racers yet' : '尚無真人車手紀錄'}</td></tr>`;
             return;
           }
           const lowerMe = String(pName || '').trim().toLowerCase();
@@ -4346,8 +5032,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
             return `
             <tr class="${isMe ? 'player-row' : ''}">
               <td>${ordinal(idx + 1)}</td>
-              <td>${escapeHtml(r.name)}${isMe ? ' (你)' : ''}</td>
-              <td style="font-family:var(--font-mono)">第 ${r.stage} 關</td>
+              <td>${escapeHtml(r.name)}${isMe ? t('youTag') : ''}</td>
+              <td style="font-family:var(--font-mono)">${t('stagePrefix', { id: r.stage })}</td>
               <td style="font-family:var(--font-mono)">${Number(r.time).toFixed(1)}s</td>
             </tr>
           `;
@@ -4356,23 +5042,24 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         }
 
         if (ui.standingsCaption) {
-          ui.standingsCaption.textContent = '⏱️ 本場單局對戰成績';
+          ui.standingsCaption.textContent = t('standingsCapSingle');
         }
         if (ui.standingsTheadRow) {
-          ui.standingsTheadRow.innerHTML = '<th>名次</th><th>車手</th><th>車款</th><th>狀態</th><th>秒數</th>';
+          ui.standingsTheadRow.innerHTML = `<th>${t('thPos')}</th><th>${t('thRacer')}</th><th>${t('thCar')}</th><th>${t('thStatus')}</th><th>${t('thTime')}</th>`;
         }
-        const playerStatusLabel = isCleared ? '🏆 破關' : '💨 未過關';
+        const playerStatusLabel = isCleared ? t('statusCleared') : t('statusFailed');
 
         ui.resStandingsBody.innerHTML = racersList.map((r, idx) => {
-          const cleanName = r.isPlayer ? `${escapeHtml(playerName)} (你)` : escapeHtml(r.name);
+          const cleanName = r.isPlayer ? `${escapeHtml(playerName)}${t('youTag')}` : escapeHtml(r.name);
           const statusCell = r.isPlayer
             ? playerStatusLabel
-            : r.isGhost ? '👻 殘影紀錄' : '🏁 完賽';
+            : r.isGhost ? t('statusGhost') : t('statusFinished');
+          const carDisp = r.isPlayer ? getCarLocale(player.spec.id).name : r.carName;
           return `
           <tr class="${r.isPlayer ? 'player-row' : ''}">
             <td>${ordinal(idx + 1)}</td>
             <td>${cleanName}</td>
-            <td>${escapeHtml(r.carName)}</td>
+            <td>${escapeHtml(carDisp)}</td>
             <td style="font-family:var(--font-mono)">${statusCell}</td>
             <td style="font-family:var(--font-mono)">${r.timeSec.toFixed(2)}s</td>
           </tr>
@@ -4383,27 +5070,74 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       renderResultStandings(allRacers, playerName);
       lastResultRenderStandingsFn = () => renderResultStandings(allRacers, playerName);
 
+      function renderResultDynamicTexts() {
+        const stLoc = getStageLocale(currentStage.id);
+        const cLoc = getCarLocale(player.spec.id);
+        if (ghostCar && !isSelfGhost) {
+          const diffSec = Math.abs(player.finishTimeSec - ghostCar.targetTimeSec).toFixed(2);
+          ui.resBannerMsg.textContent = beatGhost
+            ? t('revengeWinBanner', { name: ghostCar.name, diff: diffSec })
+            : t('revengeFailBanner', { name: ghostCar.name, diff: diffSec });
+        } else if (isGrandChampionWin) {
+          ui.resBannerMsg.textContent = t('grandChampBanner', { name: playerName });
+        } else if (isCleared) {
+          ui.resBannerMsg.textContent = t('stageClearBanner', { id: currentStage.id, next: currentStage.id + 1 });
+        } else {
+          ui.resBannerMsg.textContent = t('stageFailBanner', { rank: playerRank, ord: ordinal(playerRank), gap: gapToFirst.toFixed(2) });
+        }
+
+        const curOrd = ordinal(playerRank);
+        ui.resRankTitle.textContent = currentLang === 'en' ? `${curOrd} PLACE${medal}` : `${curOrd}${medal}`;
+        ui.resStageSub.textContent = t('resDriverSub', { name: playerName, id: currentStage.id, stage: stLoc.name, len: trackLen.toLocaleString() });
+        ui.resCarName.textContent = cLoc.name;
+        ui.resMaxCombo.textContent = t('resComboVal', { n: player.bestCombo });
+        ui.resPercentileText.textContent = t('prText', { pr: prStr });
+        ui.resCoinsEarned.textContent = t('coinsEarned', { coins: coinsEarned, wallet: progress.coins.toLocaleString() });
+
+        const posterOpen = ui.posterWrap.classList.contains('visible');
+        ui.togglePosterBtn.textContent = posterOpen ? t('hidePoster') : (showVictoryCelebration ? t('viewPosterWin') : t('viewPosterLose'));
+        const standingsOpen = ui.standingsWrap.classList.contains('visible');
+        ui.toggleStandingsBtn.textContent = activePkTrack
+          ? (standingsOpen ? t('hidePkBoard') : t('viewPkBoard'))
+          : (standingsOpen ? t('hideStandings') : t('viewStandings'));
+
+        const btns = ui.resultActions.querySelectorAll('button');
+        btns.forEach((b) => {
+          const role = b.dataset.role;
+          if (role === 'rematch') b.textContent = t('rematchBtn');
+          else if (role === 'next') b.textContent = t('nextStageBtn', { next: currentStage.id + 1 });
+          else if (role === 'retry') b.textContent = isGrandChampionWin ? t('replay10Btn') : t('retryStageBtn');
+          else if (role === 'pklobby') b.textContent = t('pkLobbyBtn');
+          else if (role === 'garage') b.textContent = t('garageBtn');
+          else if (role === 'stages') b.textContent = t('stagesBtn');
+        });
+      }
+      lastResultRefreshLangFn = renderResultDynamicTexts;
+
       // Action Buttons
       ui.resultActions.innerHTML = '';
       if (ghostCar && !beatGhost) {
         const rematchBtn = document.createElement('button');
         rematchBtn.type = 'button';
+        rematchBtn.dataset.role = 'rematch';
         rematchBtn.className = 'btn-primary';
-        rematchBtn.textContent = '⚔️ 再戰一次！雪恥復仇';
+        rematchBtn.textContent = t('rematchBtn');
         rematchBtn.addEventListener('click', () => startRace(currentStage.id));
         ui.resultActions.appendChild(rematchBtn);
       } else if (isCleared && currentStage.id < 10) {
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
+        nextBtn.dataset.role = 'next';
         nextBtn.className = 'btn-primary';
-        nextBtn.textContent = `挑戰第 ${currentStage.id + 1} 關 ➔`;
+        nextBtn.textContent = t('nextStageBtn', { next: currentStage.id + 1 });
         nextBtn.addEventListener('click', () => { activeChallenge = null; startRace(currentStage.id + 1); });
         ui.resultActions.appendChild(nextBtn);
       } else {
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
+        retryBtn.dataset.role = 'retry';
         retryBtn.className = 'btn-primary';
-        retryBtn.textContent = isGrandChampionWin ? '重溫第 10 關 🏆' : '再戰本關 🔄';
+        retryBtn.textContent = isGrandChampionWin ? t('replay10Btn') : t('retryStageBtn');
         retryBtn.addEventListener('click', () => startRace(currentStage.id));
         ui.resultActions.appendChild(retryBtn);
       }
@@ -4411,8 +5145,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       if (activePkTrack) {
         const pkLobbyBtn = document.createElement('button');
         pkLobbyBtn.type = 'button';
+        pkLobbyBtn.dataset.role = 'pklobby';
         pkLobbyBtn.className = 'btn-secondary';
-        pkLobbyBtn.textContent = '🏆 PK 賽道大廳';
+        pkLobbyBtn.textContent = t('pkLobbyBtn');
         pkLobbyBtn.addEventListener('click', () => {
           SoundFX.unlock();
           SoundFX.click();
@@ -4426,8 +5161,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       const garageBtn = document.createElement('button');
       garageBtn.type = 'button';
+      garageBtn.dataset.role = 'garage';
       garageBtn.className = 'btn-secondary';
-      garageBtn.textContent = '改裝車庫 🔧';
+      garageBtn.textContent = t('garageBtn');
       garageBtn.addEventListener('click', () => {
         SoundFX.unlock();
         SoundFX.click();
@@ -4441,8 +5177,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       const stagesBtn = document.createElement('button');
       stagesBtn.type = 'button';
+      stagesBtn.dataset.role = 'stages';
       stagesBtn.className = 'btn-secondary';
-      stagesBtn.textContent = '關卡總覽 🏁';
+      stagesBtn.textContent = t('stagesBtn');
       stagesBtn.addEventListener('click', () => {
         SoundFX.unlock();
         SoundFX.click();
@@ -4467,7 +5204,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
     function resetShareButtonState() {
       if (copyResetTimer) { clearTimeout(copyResetTimer); copyResetTimer = null; }
       ui.shareScoreBtn.classList.remove('copied');
-      ui.shareScoreBtn.textContent = '🔗 複製戰帖網址';
+      ui.shareScoreBtn.textContent = t('copyUrlBtn');
     }
 
     function copyTextToClipboard(text) {
@@ -4499,13 +5236,19 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       copyTextToClipboard(target).then(() => {
         ui.shareScoreBtn.classList.add('copied');
-        ui.shareScoreBtn.textContent = '✅ 已複製戰帖網址！';
+        ui.shareScoreBtn.textContent = t('copiedUrlBtn');
         if (copyResetTimer) clearTimeout(copyResetTimer);
         copyResetTimer = setTimeout(resetShareButtonState, 2000);
       });
     }
 
     function ordinal(n) {
+      if (currentLang === 'en') {
+        if (n === 1) return '1ST';
+        if (n === 2) return '2ND';
+        if (n === 3) return '3RD';
+        return `${n}TH`;
+      }
       return `第 ${n} 名`;
     }
 
@@ -4533,8 +5276,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
           const diffM = Math.round(player.distM - ghostCar.distM);
           ui.hudGhostGap.className = 'ghost-gap-pill visible ' + (diffM >= 0 ? 'ahead' : 'behind');
           ui.hudGhostGap.textContent = diffM >= 0
-            ? `👻 領先 ${ghostCar.name} +${diffM}m`
-            : `👻 落後 ${ghostCar.name} ${diffM}m`;
+            ? t('ghostAhead', { name: ghostCar.name, m: diffM })
+            : t('ghostBehind', { name: ghostCar.name, m: diffM });
         }
       } else if (ui.hudGhostGap) {
         ui.hudGhostGap.className = 'ghost-gap-pill';
@@ -4545,7 +5288,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       ui.hudRank.style.color = rank === 1 ? '#facc15' : rank === 2 ? '#e2e8f0' : rank === 3 ? '#fb923c' : '#f87171';
 
       const kmh = Math.round(player.speedKmh);
-      ui.hudSpeed.textContent = `時速 ${kmh} KM/H`;
+      ui.hudSpeed.textContent = t('speedPrefix', { kmh });
       ui.hudSpeed.className = 'speed-val' + (
         player.stallTimer > 0 ? ' stall'
         : player.flameTier === 3 && player.flameTimer > 0 ? ' mega'
@@ -4555,7 +5298,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
       if (player.combo >= 3) {
         ui.hudCombo.classList.add('visible');
-        ui.hudCombo.textContent = `🔥 ${player.combo}連擊`;
+        ui.hudCombo.textContent = t('comboText', { n: player.combo });
       } else {
         ui.hudCombo.classList.remove('visible');
       }
@@ -4563,13 +5306,13 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const graceFrac = Math.max(0, Math.min(1, 1 - player.timeSinceAnswer / 1.5));
       ui.throttleFill.style.width = `${Math.round(graceFrac * 100)}%`;
       if (player.stallTimer > 0) {
-        ui.throttleLabel.textContent = '熄火!';
+        ui.throttleLabel.textContent = t('throttleStall');
         ui.throttleFill.style.background = '#ef4444';
       } else if (graceFrac <= 0.02) {
-        ui.throttleLabel.textContent = '滑行中';
+        ui.throttleLabel.textContent = t('throttleCoast');
         ui.throttleFill.style.background = '#f97316';
       } else {
-        ui.throttleLabel.textContent = '油門';
+        ui.throttleLabel.textContent = t('throttleOn');
         ui.throttleFill.style.background = graceFrac > 0.35 ? '#22c55e' : '#facc15';
       }
     }
@@ -5108,17 +5851,17 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.unlock();
       if (!ui.resetProgressBtn.classList.contains('confirming')) {
         ui.resetProgressBtn.classList.add('confirming');
-        ui.resetProgressBtn.textContent = '再按一次確認重置！';
+        ui.resetProgressBtn.textContent = t('resetConfirm');
         if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
         resetConfirmTimer = setTimeout(() => {
           ui.resetProgressBtn.classList.remove('confirming');
-          ui.resetProgressBtn.textContent = '重置紀錄';
+          ui.resetProgressBtn.textContent = t('resetBtn');
         }, 3000);
         return;
       }
       if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
       ui.resetProgressBtn.classList.remove('confirming');
-      ui.resetProgressBtn.textContent = '重置紀錄';
+      ui.resetProgressBtn.textContent = t('resetBtn');
       ['mtr_player_name', 'mtr_unlocked_stage', 'mtr_stage_best', 'mtr_coins', 'mtr_upgrades', 'mtr_selected_car', 'mtr_proto_unlocked'].forEach((k) => SafeStorage.remove(k));
       CAR_CATALOG.find((c) => c.id === 'prototype').locked = true;
       progress = { playerName: '', unlockedStage: 1, stageBest: {}, coins: 0, upgrades: { engine: 0, turbo: 0, grip: 0 }, selectedCarId: 'blaze' };
@@ -5286,14 +6029,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       SoundFX.click();
       const open = ui.posterWrap.classList.toggle('visible');
       ui.togglePosterBtn.classList.toggle('active', open);
-      ui.togglePosterBtn.textContent = open ? '🖼️ 收起戰報海報' : '🖼️ 查看戰報海報 (含QR碼)';
+      const isWin = !lastPosterInfo || lastPosterInfo.isWin !== false;
+      ui.togglePosterBtn.textContent = open ? t('hidePoster') : (isWin ? t('viewPosterWin') : t('viewPosterLose'));
     });
 
     if (ui.resPkRefreshBtn) {
       ui.resPkRefreshBtn.addEventListener('click', () => {
         SoundFX.unlock();
         SoundFX.click();
-        refreshActivePkTrack(ui.resPkRefreshBtn, '🔄 立即更新');
+        refreshActivePkTrack(ui.resPkRefreshBtn);
       });
     }
 
@@ -5303,10 +6047,10 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       const open = ui.standingsWrap.classList.toggle('visible');
       ui.toggleStandingsBtn.classList.toggle('active', open);
       ui.toggleStandingsBtn.textContent = activePkTrack
-        ? (open ? '📊 收起排行榜' : '📊 賽道排行榜')
-        : (open ? '📊 收起單局名次' : '📊 本場單局名次');
+        ? (open ? t('hidePkBoard') : t('viewPkBoard'))
+        : (open ? t('hideStandings') : t('viewStandings'));
       if (open && activePkTrack) {
-        refreshActivePkTrack(ui.resPkRefreshBtn, '🔄 立即更新');
+        refreshActivePkTrack(ui.resPkRefreshBtn);
       }
     });
 
@@ -5315,6 +6059,15 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         refreshActivePkTrack();
       }
     });
+
+    const langBtnEl = document.getElementById('lang-btn');
+    if (langBtnEl) {
+      langBtnEl.addEventListener('click', () => {
+        SoundFX.unlock();
+        SoundFX.click();
+        setLanguage(currentLang === 'zh' ? 'en' : 'zh');
+      });
+    }
 
     ui.savePosterBtn.addEventListener('click', () => {
       SoundFX.unlock();
@@ -5335,8 +6088,8 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         if (typeof navigator.share !== 'function') return;
         try {
           const shareData = {
-            title: '極速心算賽車 Math Turbo Rush',
-            text: lastShareText || '來跟我 PK 心算賽車！看誰先破關！',
+            title: currentLang === 'en' ? 'Math Turbo Rush' : '極速心算賽車 Math Turbo Rush',
+            text: lastShareText || (currentLang === 'en' ? 'Race me in Math Turbo Rush!' : '來跟我 PK 心算賽車！看誰先破關！'),
             url: lastShareUrl || window.location.href
           };
           if (lastPosterDataUrl && typeof navigator.canShare === 'function') {
@@ -5357,8 +6110,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         SoundFX.unlock();
         SoundFX.click();
         const cur = (ui.playerNameInput.value || '').trim();
-        const pool = FUNNY_RACER_NAMES.filter((n) => n !== cur);
-        ui.playerNameInput.value = pool[Math.floor(Math.random() * pool.length)] || FUNNY_RACER_NAMES[0];
+        const list = currentLang === 'en' ? FUNNY_RACER_NAMES_EN : FUNNY_RACER_NAMES;
+        const pool = list.filter((n) => n !== cur);
+        ui.playerNameInput.value = pool[Math.floor(Math.random() * pool.length)] || list[0];
       });
     }
 
@@ -5405,7 +6159,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
       requestAnimationFrame(gameLoop);
     }
 
-    renderStageSelect();
+    applyLanguageUI();
 
     // 0. Check for incoming Time-Limited PK Track (?track=CODE)
     const incomingTrackCode = parseTrackCodeFromUrl();
@@ -5426,15 +6180,20 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
         if (incoming) {
           activeChallenge = incoming;
           const st = STAGES[incoming.stage - 1] || STAGES[0];
-          const aw = STAGE_AWARDS[incoming.stage] || STAGE_AWARDS[1];
-          ui.challengeModalTitle.textContent = `⚔️ 收到來自 ${incoming.challenger} 的下戰書！`;
-          ui.challengeModalStats.innerHTML = `
-            <div>🏁 關卡：<b>STAGE ${incoming.stage} • ${st.name}</b>（${st.lengthM.toLocaleString()}m）</div>
-            <div>⏱️ 對方紀錄：<b>${incoming.time.toFixed(2)} 秒</b>（平均 ${incoming.avg.toFixed(2)} 秒/題 • ${incoming.combo}x 連擊）</div>
-            <div>🏆 對方封號：<b style="color:#fde047">${aw.title}</b></div>
-          `;
+          const stLoc = getStageLocale(incoming.stage);
+          const aw = getAwardLocale(incoming.stage, true);
+          ui.challengeModalTitle.textContent = t('challengeTitle', { name: incoming.challenger });
+          ui.challengeModalStats.innerHTML = t('challengeStatsHtml', {
+            id: incoming.stage,
+            stage: stLoc.name,
+            len: st.lengthM.toLocaleString(),
+            time: incoming.time.toFixed(2),
+            avg: incoming.avg.toFixed(2),
+            combo: incoming.combo,
+            award: aw.title
+          });
           ui.challengeModalTaunt.textContent = aw.quote;
-          ui.acceptChallengeBtn.textContent = `🔥 接受挑釁！直接開戰（第 ${incoming.stage} 關）`;
+          ui.acceptChallengeBtn.textContent = t('challengeAccept', { id: incoming.stage });
           ui.challengeModal.classList.add('active');
         } else if (!progress.playerName) {
           openNameModal(false, false);
